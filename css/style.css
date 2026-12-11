@@ -61,7 +61,7 @@ body.mobile-play #brand{max-width:52vw;padding:9px 11px;left:10px;top:max(10px,e
 body.mobile-play #brand h1{font-size:17px}body.mobile-play #subtitle,body.mobile-play #status{display:none}
 body.mobile-play #quick{top:max(10px,env(safe-area-inset-top));right:10px;max-width:46vw}
 body.mobile-play #quick button{padding:9px 11px;font-size:12px}
-body.mobile-play #quick #nightBtn,body.mobile-play #quick #tableBtn,body.mobile-play #quick #curtainBtn,body.mobile-play #quick #tvBtn{display:none}
+body.mobile-play #quick #nightBtn,body.mobile-play #quick #tableBtn,body.mobile-play #quick #deskBtn,body.mobile-play #quick #bedBoxBtn,body.mobile-play #quick #tvBtn{display:none}
 body.mobile-play #mapWrap{top:65px;right:10px;padding:5px;pointer-events:none}
 body.mobile-play #map{width:62px;height:80px}body.mobile-play #mapWrap small{font-size:9px}
 body.mobile-play #bottom{left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom))}

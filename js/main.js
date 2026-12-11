@@ -1,17 +1,20 @@
 
 'use strict';
+if(!document.getElementById('deskBtn')){const u=new URL(location.href);if(u.searchParams.get('v')!=='fix3'){u.searchParams.set('v','fix3');location.replace(u.href);}throw new Error('Interface desatualizada: recarregue a página.');}
 window.addEventListener('error',e=>{const el=document.getElementById('error');el.style.display='block';el.textContent='Erro ao iniciar o tour: '+e.message;});
-const canvas = document.getElementById('scene');
-const gl = canvas.getContext('webgl',{antialias:true,alpha:false});
-const ctx = gl ? null : canvas.getContext('2d');
-if(!gl && !ctx){ document.getElementById('error').style.display='block'; throw new Error('No WebGL/2D context'); }
+let canvas = document.getElementById('scene');
+let gl=null,ctx=null;
+const forceSoftware=new URLSearchParams(location.search).get('render')==='2d';
+if(!forceSoftware){try{gl=canvas.getContext('webgl',{antialias:!matchMedia('(pointer:coarse)').matches,alpha:false});}catch(e){console.warn('WebGL indisponível',e);}}
+function useSoftware(replace=false){if(replace){const next=canvas.cloneNode(false);canvas.replaceWith(next);canvas=next;}gl=null;ctx=canvas.getContext('2d');if(!ctx)throw new Error('Renderização 2D indisponível');}
+if(!gl)useSoftware();
 
-const vs = `attribute vec3 a,n; attribute vec2 uv; uniform mat4 vp; varying vec3 p,N; varying vec2 U; void main(){ p=a; N=n; U=uv; gl_Position = vp*vec4(a,1.0); }`;
+const vs = `precision mediump float; attribute vec3 a,n; attribute vec2 uv; uniform mat4 vp; varying vec3 p,N; varying vec2 U; void main(){ p=a; N=n; U=uv; gl_Position = vp*vec4(a,1.0); }`;
 const fs = `precision mediump float; varying vec3 p,N; varying vec2 U; uniform vec3 col,eye; uniform float mat,night; float hash(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);} float shadowRect(vec2 q,vec2 lo,vec2 hi){vec2 d=max(max(lo-q,q-hi),vec2(0.));return 1.-smoothstep(0.,.22,length(d));} void main(){vec3 n=normalize(N),c=col;vec2 q=p.xz;float noise=hash(floor(vec2(p.x+p.y*.73,p.z+p.y*.37)*520.));if(mat>.5&&mat<1.5){float g=sin((p.x+p.z*.17+p.y*.09)*370.+sin((p.z+p.y)*19.)*1.5);c*=.97+.022*g+.028*noise;}if(mat>1.5&&mat<2.5)c*=.97+.05*noise;if(mat>2.5&&mat<3.5)c*=.96+.055*noise+.018*sin((p.x+p.z+p.y)*720.);if(mat>3.5&&mat<4.5){gl_FragColor=vec4(c,1.);return;}vec3 light=vec3(mix(.55,.29,night));vec3 d=vec3(1.62,1.9,-.45)-p;vec3 L=normalize(d);light+=mix(vec3(.65,.66,.68),vec3(.02,.025,.04),night)*max(dot(n,L),0.)/(1.+dot(d,d)*.11);for(int i=0;i<3;i++){vec3 d2=vec3(2.45,2.5,.85+float(i)*1.4)-p;light+=vec3(1.,.83,.62)*max(dot(n,normalize(d2)),0.)*(.15+.52*night)/(1.+dot(d2,d2)*.55);}float ao=.87+.13*smoothstep(0.,.55,p.y);if(p.y<.04){float sh=max(shadowRect(q,vec2(.06,1.43),vec2(1.95,2.84)),shadowRect(q,vec2(.05,.03),vec2(2.45,.58)));sh=max(sh,shadowRect(q,vec2(2.89,2.89),vec2(3.56,4.64)));ao*=1.-.28*sh;}vec3 v=normalize(eye-p);float spec=mat>4.5?pow(max(dot(n,normalize(L+v)),0.),32.)*.19:pow(max(dot(n,normalize(L+v)),0.),16.)*.024;vec3 outc=c*light*ao+spec;gl_FragColor=vec4(clamp(outc,0.,1.),1.);}`;
 
 function compileShader(type,src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
 let prog=null, loc={};
-if(gl){ prog=gl.createProgram(); gl.attachShader(prog,compileShader(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,compileShader(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog); if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog)); gl.useProgram(prog); for(const k of ['a','n','uv']) loc[k]=gl.getAttribLocation(prog,k); for(const k of ['vp','col','mat','night','eye']) loc[k]=gl.getUniformLocation(prog,k); }
+if(gl){ try{prog=gl.createProgram(); gl.attachShader(prog,compileShader(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,compileShader(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog); if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog)); gl.useProgram(prog); for(const k of ['a','n','uv']) loc[k]=gl.getAttribLocation(prog,k); for(const k of ['vp','col','mat','night','eye']) loc[k]=gl.getUniformLocation(prog,k); }catch(e){console.warn('Falha no shader; usando renderização alternativa.',e);useSoftware(true);} }
 
 const C={ wall:'#ece7de', oak:'#b4875d', oak2:'#c69d74', floor:'#c8ab88', white:'#f6f2ea', cream:'#ddd0bb', linen:'#d3c1aa', olive:'#74806a', dark:'#2f3530', black:'#1d201d', stone:'#bcb8ad', metal:'#8f948c', glass:'#a8c7c8', warm:'#ffdc9a', rug:'#cab79d', beige:'#c3b49e', taupe:'#a59a89', soft:'#e8e1d5', clay:'#b88d71', green:'#7b8d70', mirror:'#dbe4e7', brown:'#72523a' };
 function rgb(s){ if(s[0] !== '#') s = C[s] || '#b5a38c'; return [1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255); }
@@ -98,7 +101,7 @@ current='furniture';beam([.65,2.52,.12],[2.58,2.52,.12],.014,'dark',5);
 function curtain(x0,x1,z,top,bottom,color){let N=64;function pt(i,j){let x=x0+(x1-x0)*i/N,y=bottom+(top-bottom)*j/10;return[x,y,z+.028*Math.sin(i/N*Math.PI*16)+.009*Math.sin(y*3+i*.4)]}for(let i=0;i<N;i++)for(let j=0;j<10;j++){let a=pt(i,j),b=pt(i+1,j),c=pt(i+1,j+1),d=pt(i,j+1);quad(a,b,c,d,color,3);quad(d,c,b,a,color,3)}}
 curtain(.67,.94,.12,2.48,.80,'linen');curtain(2.31,2.58,.12,2.48,.80,'linen');
 // Sleeping zone: long side against bathroom wall, headboard on left wall.
-current='furniture';
+current='bedBase';
 // base, headboard and inner baú cavity
 RB(1.00,.21,.79,1.90,.30,1.40,.055,'taupe',3); RB(1.00,.27,.79,1.72,.13,1.18,.028,'#b59d80',1); RB(.10,.84,.79,.16,1.24,1.45,.075,'beige',3);
 RB(1.00,.33,.79,1.66,.015,1.12,.012,'#907b62',1);
@@ -108,12 +111,15 @@ for(let s=0;s<=8;s++){ let a=-1.05*(s/8); current='bedLid'+s;
   boxTiltZ(1.00,.51,.79,1.16,.08,1.40,'#ded7c9',3,a,1.92,.31); 
   boxTiltZ(1.35,.57,.79,.44,.05,1.39,'olive',3,a,1.92,.31);
   for(let z of [.45,1.12]){ boxTiltZ(.40,.63,z,.48,.17,.58,'soft',3,a,1.92,.31); boxTiltZ(.63,.62,z,.30,.14,.45,'linen',3,a,1.92,.31);} }
-for(let z of [.42,1.12]){beam([.19,1.39,z],[.33,1.39,z],.012,'dark',5);ell(.35,1.37,z,.065,.039,.065,'warm',4)}
+current='bedBase';for(let z of [.42,1.12]){beam([.19,1.39,z],[.33,1.39,z],.012,'dark',5);ell(.35,1.37,z,.065,.039,.065,'warm',4)}
+for(const [k,a] of groups)if(k.startsWith('bedBase|')||k.startsWith('bedLid'))for(let i=0;i<a.length;i+=8)a[i+2]+=1.34;
+current='furniture';
 // Compact L-shaped overhead cabinets over the bed: long run + short return.
-RB(.92,2.25,2.69,1.73,.65,.32,.012,'cream',2); RB(1.56,2.25,1.92,.44,.65,.96,.012,'cream',2); box(.92,1.919,2.64,1.64,.014,.035,'warm',4); box(1.56,1.919,1.92,.38,.014,.92,'warm',4);
+RB(.92,2.25,2.69,1.73,.65,.32,.012,'cream',2); RB(.21,2.25,2.02,.32,.65,1.02,.012,'cream',2); box(.92,1.919,2.64,1.64,.014,.035,'warm',4); box(.21,1.919,2.02,.28,.014,.98,'warm',4);
 for(let s=0;s<=6;s++){ let lift=.22*(s/6), out=.07*(s/6); current='bedUpper'+s;
   for(let x of [.27,.70,1.13,1.555]){ RB(x,2.25+lift,2.518-out,.415,.60,.025,.008,'oak2',1);} 
-  for(let z of [1.68,2.16]){ RB(1.77,2.25+lift,z-out,.025,.60,.44,.008,'oak2',1);} }
+  for(let z of [1.77,2.27]){ RB(.384+out,2.25+lift,z,.025,.60,.48,.008,'oak2',1);} }
+current='furniture';
 // Padded side panel against the bathroom wall and two small suspended niches.
 RB(.915,1.09,2.842,1.73,.94,.040,.016,'linen',3);for(let x of [.23,1.46]){beam([x,1.64,2.83],[x,1.64,2.70],.012,'dark',5);ell(x,1.61,2.68,.055,.04,.055,'warm',4);} 
 // Compact L desk, facing left wall. Main 1.10 x .52; return with articulated extension toward the window.
@@ -121,6 +127,7 @@ current='furniture';RB(.305,.738,.60,.52,.055,1.10,.024,'oak',1);RB(.74,.738,.23
 RB(.285,.35,.18,.49,.68,.29,.018,'cream',2);for(let y of [.17,.36,.55]){faceX(.54,y,.18,.17,.27,'oak2',1);handleX(.56,y+.035,.18,.15);}
 beam([.53,.05,1.07],[.53,.70,1.07],.017,'dark',5);
 for(let s=0;s<=6;s++){ let ext=.27*(s/6); current='deskLeaf'+s; RB(.95+ext/2,.738,.23+ext/2,.38+ext,.048,.24+ext,.020,'oak',1); RB(1.12+ext,.37,.40+ext,.028,.68,.028,.012,'oak2',1); }
+current='furniture';
 // Monitor faces the left wall, with keyboard, mouse and PC on the left.
 RB(.13,1.035,.77,.045,.33,.55,.016,'black',5);RB(.158,1.035,.77,.008,.299,.52,.009,'#29434c',5);RB(.13,.829,.77,.04,.15,.043,.008,'metal',5);RB(.17,.78,.77,.17,.022,.24,.010,'metal',5);
 RB(.43,.776,.77,.135,.018,.42,.007,'dark',5);for(let row=0;row<4;row++)for(let i=0;i<13;i++)box(.377+row*.027,.787,.581+i*.029,.021,.004,.023,'#68716e',5);
@@ -134,6 +141,7 @@ current='furniture';
 current='furniture';
 RB(3.25,1.31,.64,.60,2.54,1.24,.013,'cream',2); faceX(2.93,2.43,.64,.15,1.20,'oak2',1); 
 for(let s=0;s<=6;s++){ let slide=.32*(s/6); current='wardrobeDoor'+s; faceX(2.94,1.24,.31+slide,2.30,.60,'#e9e2d5',2); beam([2.923,.98,.09+slide],[2.923,1.36,.09+slide],.009,'dark',5); faceX(2.965,1.24,.97-slide*.35,2.30,.60,'#e9e2d5',2); beam([2.948,.98,.75-slide*.35],[2.948,1.36,.75-slide*.35],.009,'dark',5);} 
+current='furniture';
 // TV + independent floating console, facing the bed, between wardrobe and refrigerator.
 box(3.535,1.42,1.92,.035,2.36,1.28,'oak2',1);for(let z=1.28;z<2.56;z+=.085)box(3.511,1.42,z,.014,2.36,.028,'oak',1);
 RB(3.44,1.43,1.92,.047,.656,1.13,.012,'black',5);current='tvLiving';RB(3.413,1.43,1.92,.008,.623,1.107,.004,'#20272a',5);current='tvBed';RB(3.413,1.43,1.92,.008,.623,1.107,.004,'#36575d',4);current='furniture';
@@ -144,7 +152,7 @@ for(let z of [1.47,1.65]){RB(3.47,.742,z,.025,.18,.13,.006,'brown',1);RB(3.454,.
 // Extension of the wardrobe above the TV.
 RB(3.38,2.19,1.92,.34,.48,1.24,.010,'cream',2); 
 for(let s=0;s<=6;s++){ let lift=.17*(s/6), out=.06*(s/6); current='tvUpper'+s; for(let z of [1.60,2.24]){ RB(3.195,2.19+lift,z-out,.012,.44,.56,.008,'oak2',1);} }
-box(3.38,1.92,1.92,.29,.014,1.18,'warm',4);
+current='furniture';box(3.38,1.92,1.92,.29,.014,1.18,'warm',4);
 // Refrigerator with small gap after the media wall.
 RB(3.19,1.19,2.60,.70,2.38,.030,.006,'oak',1);
 RB(3.165,.94,2.98,.72,1.85,.70,.038,'#aeb3b2',5);faceX(2.795,1.40,2.98,.84,.65,'#bfc4c2',5);faceX(2.795,.51,2.98,.89,.65,'#bfc4c2',5);beam([2.77,1.13,2.75],[2.77,1.58,2.75],.013,'dark',5);beam([2.77,.59,2.75],[2.77,.94,2.75],.013,'dark',5);
@@ -271,10 +279,10 @@ window.addEventListener('keydown',e=>{ const k=moveMap[e.key.toLowerCase()]; if(
 window.addEventListener('keyup',e=> keys.delete(moveMap[e.key.toLowerCase()]));
 document.querySelectorAll('[data-move]').forEach(btn=>{ btn.onpointerdown=e=>{ e.preventDefault(); btn.setPointerCapture(e.pointerId); keys.add(btn.dataset.move); }; for(const evt of ['pointerup','pointercancel','lostpointercapture']) btn.addEventListener(evt,()=>keys.delete(btn.dataset.move)); });
 
-function clearPoint(x,z){if(x<.15||x>3.41||z<.15||z>4.52)return false;const r=.10;const rects=[[.02,1.97,1.42,2.86],[.03,.58,.03,1.28],[.58,1.03,.03,.43],[2.92,3.56,.02,1.26],[3.24,3.56,1.28,2.56],[2.75,3.56,2.56,3.28],[2.89,3.56,3.32,4.67],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.425],[1.83,1.90,4.15,4.67],[0,.88,3.80,4.67],[.14,.54,3.03,3.72],[.93,1.68,4.14,4.67],[1.90,2.10,4.14,4.62]];if(chairAnim>.5)rects.push([.68,1.18,.53,1.01]);else rects.push([.36,.86,.53,1.01]); if(deskAnim>.08) rects.push([.78,1.42,.18,.82]); return !rects.some(a=>x>a[0]-r&&x<a[1]+r&&z>a[2]-r&&z<a[3]+r)}
+function clearPoint(x,z){if(x<.15||x>3.41||z<.15||z>4.52)return false;const r=.10;const rects=[[.02,1.97,1.42,2.86],[.03,.58,.03,1.15],[.55,1.14,.03,.43],[2.92,3.56,.02,1.26],[3.24,3.56,1.28,2.56],[2.75,3.56,2.56,3.28],[2.89,3.56,3.32,4.67],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.425],[1.83,1.90,4.15,4.67],[0,.88,3.80,4.67],[.14,.54,3.03,3.72],[.93,1.68,4.14,4.67],[1.90,2.10,4.14,4.62]];if(chairAnim>.5)rects.push([.68,1.18,.53,1.01]);else rects.push([.36,.86,.53,1.01]); rects.push([.76,1.14+.27*deskAnim,.11,.35+.27*deskAnim]); return !rects.some(a=>x>a[0]-r&&x<a[1]+r&&z>a[2]-r&&z<a[3]+r)}
 const map=document.getElementById('map'), mc=map.getContext('2d');
 function drawMap(){ const sx=39, sz=39, ox=10, oz=10; mc.clearRect(0,0,160,210); mc.fillStyle='#ebe3d4'; mc.fillRect(ox,oz,W*sx,D*sz); function r(x,z,w,d,c){ mc.fillStyle=c; mc.fillRect(ox+x*sx,oz+z*sz,w*sx,d*sz); }
-  r(.05,1.43,1.90,1.40,'#baa486');if(curtainShut)r(.07,1.42,1.92,.035,'#96816a');r(.03,.03,.52,1.10,'#b88d71');r(.55,.03,.38,.40,'#b88d71');r(.69+(deskAnim*.105),.06,.38+(deskAnim*.27),.24+(deskAnim*.27),'#b88d71');r((chairAnim>.5)?.68:.36,.54,.48,.46,'#8b9180');r(.05,2.53,1.73,.32,'#b38b65aa'); r(1.34,1.70,.44,.96,'#d9cfbf88'); r(0,2.94,1.83,1.73,'#adb5ae');r(2.94,.02,.62,1.24,'#d7cbb9');r(3.26,1.30,.28,1.20,'#b88d71');r(2.80,2.58,.72,.70,'#9fa9a8');r(2.94,3.32,.62,1.32,'#c3a079');r(1.9,4.14,.19,.47,'#b88d71');r(.05,2.53,1.73,.32,'#b38b65aa');
+  r(.05,1.43,1.90,1.40,'#baa486');if(curtainShut)r(.07,1.42,1.92,.035,'#96816a');r(.03,.03,.52,1.10,'#b88d71');r(.55,.03,.38,.40,'#b88d71');r(.69+(deskAnim*.105),.06,.38+(deskAnim*.27),.24+(deskAnim*.27),'#b88d71');r((chairAnim>.5)?.68:.36,.54,.48,.46,'#8b9180');r(.05,2.53,1.73,.32,'#b38b65aa'); r(.05,1.51,.32,1.02,'#d9cfbf88'); r(0,2.94,1.83,1.73,'#adb5ae');r(2.94,.02,.62,1.24,'#d7cbb9');r(3.26,1.30,.28,1.20,'#b88d71');r(2.80,2.58,.72,.70,'#9fa9a8');r(2.94,3.32,.62,1.32,'#c3a079');r(1.9,4.14,.19,.47,'#b88d71');r(.05,2.53,1.73,.32,'#b38b65aa');
   mc.strokeStyle='#51584d'; mc.lineWidth=2; mc.strokeRect(ox,oz,W*sx,D*sz);
   mc.fillStyle='#88b7be'; mc.fillRect(ox+0.92*sx,oz-1,1.4*sx,3);
   mc.fillStyle='#ead4b1'; mc.fillRect(ox+2.0*sx,oz+D*sz-1,0.8*sx,3);
@@ -304,4 +312,5 @@ function frame(t){ const dt=Math.min(0.05, (t-last)/1000 || 0); last=t; chairAni
   if(gl){ gl.uniformMatrix4fv(loc.vp,false,mul(persp(fov,w/h,0.035,50),look(e,target))); gl.uniform1f(loc.night, night?1:0); gl.uniform3fv(loc.eye,e); for(const m of meshes){ if(overview && ['ceiling','leftwall','rightwall','windowwall','entrywall','bathwalls'].includes(m.group)) continue; if(hiddenGroup(m.group)) continue; gl.bindBuffer(gl.ARRAY_BUFFER,m.b); gl.vertexAttribPointer(loc.a,3,gl.FLOAT,false,32,0); gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,32,12); if(loc.uv>=0)gl.vertexAttribPointer(loc.uv,2,gl.FLOAT,false,32,24); gl.enableVertexAttribArray(loc.a); gl.enableVertexAttribArray(loc.n); if(loc.uv>=0)gl.enableVertexAttribArray(loc.uv); gl.uniform3fv(loc.col,m.col); gl.uniform1f(loc.mat,m.mat); gl.drawArrays(gl.TRIANGLES,0,m.count); } } else { renderSoftware(e,target,fov,w,h); }
   drawMap(); requestAnimationFrame(frame);
 }
+if(gl)canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();const u=new URL(location.href);u.searchParams.set('render','2d');location.replace(u.href);},{once:true});
 selectStop(0,false); updateToggleButtons(); openMenu(false); requestAnimationFrame(frame);
