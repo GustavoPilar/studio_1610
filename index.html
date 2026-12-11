@@ -12,18 +12,18 @@
   <div id="brand" class="glass">
     <div class="eyebrow">Interior design · Carvalho & Linho</div>
     <h1>Studio 18,48 m²</h1>
-    <div id="subtitle">Escritório compacto · TV 50″ independente · rack flutuante · marcenaria aérea.</div>
+    <div id="subtitle">Escritório articulado · TV 50″ com armário superior · cama baú · marcenaria aérea em L.</div>
   </div>
   <div id="quick">
     <button id="overviewBtn">Visão geral</button>
     <button id="nightBtn">☾ Noite</button>
     <button id="tableBtn">Puxar cadeira</button>
-    <button id="curtainBtn">Fechar cortina</button><button id="tvBtn">TV: Desligada</button><button id="tourBtn" style="display:none">▶ Tour</button>
+    <button id="deskBtn">Expandir mesa</button><button id="tvBtn">TV: Desligada</button><button id="bedBoxBtn">Abrir cama baú</button><button id="tourBtn" style="display:none">▶ Tour</button>
     <button id="menuBtn">Menu</button>
   </div>
   <div id="status" class="glass"><b>Controles:</b> clique em <b>Entrar</b> para capturar o mouse como em um jogo. <span class="desktopOnly">WASD anda · ESC abre o menu e libera o cursor.</span></div>
   <div id="mapWrap" class="glass"><canvas id="map" width="160" height="210"></canvas><small>Planta conceitual</small></div>
-  <div id="crosshair"></div><div id="fpsHelp" class="glass">WASD · E cadeira · C cortina · T TV · N luz · ESC menu</div>
+  <div id="crosshair"></div><div id="fpsHelp" class="glass">WASD · E cadeira · R mesa · O armário · P aéreo TV · L aéreo cama · B cama baú · T TV · N luz · ESC menu</div>
   <div id="bottom">
     <div id="poiPanel" class="glass">
       <div class="eyebrow">Pontos de visita</div>
@@ -53,11 +53,11 @@
       <div class="card">
         <h3>Estratégia de layout</h3>
         <ul>
-          <li>Cama junto ao banheiro; armário aéreo e roupeiro de 1,24 m junto à parede superior.</li>
-          <li>Mesa em L reduzida; computador na parede esquerda e TV de 50 polegadas de frente para a cama.</li>
-          <li>Cozinha linear de 1,32 m com cooktop de duas zonas e micro-ondas.</li>
-          <li>Rack flutuante entre roupeiro e geladeira, com painel separador; personagem feminina de 1,61 m e cachorro salsicha para leitura de escala.</li>
-          <li>Hall de entrada com espelho e sapateira estreita.</li>
+          <li>Roupeiro encostado na parede superior, com extensão suspensa acima da TV para ampliar o armazenamento.</li>
+          <li>Mesa do escritório mais enxuta, com folha articulada que amplia o canto voltado para a janela quando necessário.</li>
+          <li>TV de 50 polegadas de frente para a cama, com rack flutuante para Xbox, TV box e decoração.</li>
+          <li>Armários aéreos sobre a cama em formato de L, deixando o piso livre e a cabeceira mais acolhedora.</li>
+          <li>Personagem feminina de 1,61 m e cachorro salsicha preservados para leitura de escala.</li>
         </ul>
       </div>
       <div class="card">
@@ -67,7 +67,7 @@
           <li><b>Mouse</b>: olha ao redor com rotação livre.</li>
           <li><b>W A S D</b>: anda pelo ambiente.</li>
           <li><b>ESC</b>: pausa e libera o cursor.</li>
-          <li><b>E / C / T / N</b>: cadeira, cortina, ligar/desligar TV e luz.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
+          <li><b>E / R / O / P / L / B</b>: cadeira, mesa articulada, roupeiro, armário sobre a TV, armário sobre a cama e cama baú.</li><li><b>T / N</b>: TV e iluminação.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
         </ul>
       </div>
     </div>
@@ -77,7 +77,12 @@
       <button id="menuOverviewBtn">Alternar visão geral</button>
       <button id="menuNightBtn">Alternar dia/noite</button>
       <button id="menuTableBtn">Recolher ou puxar cadeira</button>
-      <button id="menuCurtainBtn">Fechar cortina</button><button id="menuTvBtn">TV: Desligada</button><button id="menuTourBtn" style="display:none">Iniciar tour guiado</button>
+      <button id="menuDeskBtn">Expandir mesa articulada</button>
+      <button id="menuWardrobeBtn">Abrir roupeiro</button>
+      <button id="menuTvCabBtn">Abrir armário da TV</button>
+      <button id="menuBedCabBtn">Abrir armário da cama</button>
+      <button id="menuBedBoxBtn">Abrir cama baú</button>
+      <button id="menuTvBtn">TV: Desligada</button><button id="menuTourBtn" style="display:none">Iniciar tour guiado</button>
     </div>
     <div id="menuFoot"><b>Observação técnica:</b> para um navegador capturar o cursor no centro da tela, ele exige uma ação inicial do usuário. Por isso o tour começa com o botão <b>Entrar</b>. Depois disso, o comportamento fica igual ao de um jogo: mouse preso ao centro e <b>ESC</b> para sair.</div>
   </div>

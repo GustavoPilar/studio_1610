@@ -16,3 +16,10 @@ Abra `index.html` em um navegador moderno ou sirva a pasta com `python -m http.s
 Em Settings > Pages, selecione Deploy from a branch, `main` e `/ (root)`.
 
 Projeto conceitual de interiores, sujeito à verificação das medidas e instalações.
+
+## Atualização V2
+
+- Armário suspenso acima da TV e armários aéreos em L na cama.
+- Sem divisória entre quarto e escritório.
+- Mesa extensível, roupeiro, armários e cama baú interativos.
+- Atalhos: E cadeira, R mesa, O roupeiro, P aéreo TV, L aéreo cama, B cama baú, T TV, N luz. No celular, use o menu.
