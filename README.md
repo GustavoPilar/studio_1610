@@ -27,3 +27,7 @@ Projeto conceitual de interiores, sujeito à verificação das medidas e instala
 ## Corredor de studios
 
 O simulador agora reúne duas unidades de 18,48 m²: 1610 (layout original) e 1611 (alternativa com sofá de 1,80 × 1,08 m). Um corredor compartilhado conecta as unidades. Aproxime-se de uma porta e pressione F ou use o botão de interação no celular. As portas possuem animação e colisão. A planta é conceitual, e as folgas do escritório da segunda unidade ainda precisam ser revistas.
+
+## Studio 1611 residencial
+
+O 1611 agora não tem escritório: cama horizontal, roupeiro no canto esquerdo com portas de correr, sofá original de costas para a janela, rack flutuante, armários aéreos e mesa de apoio móvel. V gira a TV entre sofá e cama; E movimenta a mesa de apoio. Os botões do menu se adaptam à unidade. O 1610 e o corredor foram preservados. A passagem entre sofá e cama permanece estreita (aproximadamente 35 cm); o projeto é conceitual e requer verificação física.
