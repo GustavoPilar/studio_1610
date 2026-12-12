@@ -23,3 +23,7 @@ Projeto conceitual de interiores, sujeito à verificação das medidas e instala
 - Sem divisória entre quarto e escritório.
 - Mesa extensível, roupeiro, armários e cama baú interativos.
 - Atalhos: E cadeira, R mesa, O roupeiro, P aéreo TV, L aéreo cama, B cama baú, T TV, N luz. No celular, use o menu.
+
+## Corredor de studios
+
+O simulador agora reúne duas unidades de 18,48 m²: 1610 (layout original) e 1611 (alternativa com sofá de 1,80 × 1,08 m). Um corredor compartilhado conecta as unidades. Aproxime-se de uma porta e pressione F ou use o botão de interação no celular. As portas possuem animação e colisão. A planta é conceitual, e as folgas do escritório da segunda unidade ainda precisam ser revistas.

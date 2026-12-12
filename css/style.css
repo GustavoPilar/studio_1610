@@ -72,3 +72,6 @@ body.mobile-play #joystick{display:block;width:96px;height:96px;left:64px;top:ca
 body.mobile-play.overview-mode #joystick,body.mobile-play.overview-mode #touchGuide{display:none}
 body.mobile-play #menu .badge{display:none}
 @media (orientation:landscape) and (max-height:550px){body.mobile-play #brand .eyebrow{display:none}body.mobile-play #mapWrap{display:none}body.mobile-play #poiPanel{max-width:62vw;margin:auto}body.mobile-play #desc{display:none}body.mobile-play #touchGuide{bottom:58px}body.mobile-play #joystick{top:calc(100% - 118px)}body.mobile-play #menu{max-height:92dvh}body.mobile-play #heroGrid{grid-template-columns:1fr 1fr}body.mobile-play #menu h2{font-size:21px}}
+
+#doorBtn{display:none;position:fixed;z-index:8;pointer-events:auto;left:50%;top:61%;transform:translateX(-50%);padding:12px 19px;background:#dec095;color:#282a24;border:1px solid #f0d6ae;font-weight:700;box-shadow:0 4px 18px #0005;touch-action:none;white-space:nowrap}
+#map{width:91px;height:244px}body.mobile-play #map{width:48px;height:129px}#fpsHelp{max-width:95vw;white-space:normal;text-align:center}#zoneLabel{margin-top:4px}body.mobile-play #doorBtn{top:60%}body.mobile-play #menuActions{gap:7px}body.mobile-play #menuActions button{padding:8px 10px}

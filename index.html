@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Studio 18,48 m² · Tour FPS</title>
-<link rel="stylesheet" href="./css/style.css?v=fix3">
+<title>Studios 1610 e 1611 · Tour FPS</title>
+<link rel="stylesheet" href="./css/style.css?v=duplo1">
 </head>
 <body>
 <canvas id="scene"></canvas>
 <div id="hud">
   <div id="brand" class="glass">
     <div class="eyebrow">Interior design · Carvalho & Linho</div>
-    <h1>Studio 18,48 m²</h1>
-    <div id="subtitle">Escritório articulado · TV 50″ com armário superior · cama baú · marcenaria aérea em L.</div>
+    <h1>Studios 1610 / 1611</h1><div id="zoneLabel" class="eyebrow">Corredor</div>
+    <div id="subtitle">Dois layouts · um corredor · portas independentes.</div>
   </div>
   <div id="quick">
     <button id="overviewBtn">Visão geral</button>
@@ -22,8 +22,8 @@
     <button id="menuBtn">Menu</button>
   </div>
   <div id="status" class="glass"><b>Controles:</b> clique em <b>Entrar</b> para capturar o mouse como em um jogo. <span class="desktopOnly">WASD anda · ESC abre o menu e libera o cursor.</span></div>
-  <div id="mapWrap" class="glass"><canvas id="map" width="160" height="210"></canvas><small>Planta conceitual</small></div>
-  <div id="crosshair"></div><div id="fpsHelp" class="glass">WASD · E cadeira · R mesa · O armário · P aéreo TV · L aéreo cama · B cama baú · T TV · N luz · ESC menu</div>
+  <div id="mapWrap" class="glass"><canvas id="map" width="110" height="295"></canvas><small>Duas unidades</small></div>
+  <button id="doorBtn" type="button">Abrir porta</button><div id="crosshair"></div><div id="fpsHelp" class="glass">WASD · F porta · E cadeira · R mesa · O armário · P aéreo TV · L aéreo cama · B cama baú · T TV · N luz · ESC menu</div>
   <div id="bottom">
     <div id="poiPanel" class="glass">
       <div class="eyebrow">Pontos de visita</div>
@@ -43,8 +43,8 @@
     <div id="menuHeader">
       <div>
         <div class="eyebrow">Conceito residencial</div>
-        <h2>Studio · Carvalho &amp; Linho · Layout em L</h2>
-        <p>Reorganizei o studio pensando como um projeto de interiores para casal: sensação de apartamento completo, mais armazenamento e menos aparência de “cama no meio de tudo”.</p>
+        <h2>Corredor de studios · Compare dois layouts</h2>
+        <p>Explore duas unidades com as mesmas dimensões: 1610 com escritório articulado, 1611 com o sofá original de costas para a janela. Ambas se conectam por um corredor.</p>
         <div class="meta">Navegação em primeira pessoa · clique em Entrar para capturar o cursor no centro da tela.</div>
       </div>
       <div class="badge">ESC abre menu</div>
@@ -67,14 +67,14 @@
           <li><b>Mouse</b>: olha ao redor com rotação livre.</li>
           <li><b>W A S D</b>: anda pelo ambiente.</li>
           <li><b>ESC</b>: pausa e libera o cursor.</li>
-          <li><b>E / R / O / P / L / B</b>: cadeira, mesa articulada, roupeiro, armário sobre a TV, armário sobre a cama e cama baú.</li><li><b>T / N</b>: TV e iluminação.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
+          <li><b>F</b>: abrir ou fechar a porta mais próxima.</li><li><b>E / R / O / P / L / B</b>: cadeira, mesa articulada, roupeiro, armário sobre a TV, armário sobre a cama e cama baú.</li><li><b>T / N</b>: TV e iluminação.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
         </ul>
       </div>
     </div>
     <div id="menuActions">
       <button id="enterBtn">Entrar no studio</button>
       <button id="resumeBtn">Retomar</button>
-      <button id="menuOverviewBtn">Alternar visão geral</button>
+      <button id="menuDoorA">Abrir 1610</button><button id="menuDoorB">Abrir 1611</button><button id="menuOverviewBtn">Alternar visão geral</button>
       <button id="menuNightBtn">Alternar dia/noite</button>
       <button id="menuTableBtn">Recolher ou puxar cadeira</button>
       <button id="menuDeskBtn">Expandir mesa articulada</button>
@@ -88,6 +88,6 @@
   </div>
 </div>
 <div id="error" class="glass">Este navegador não disponibilizou WebGL. Abra o arquivo em Chrome, Edge ou Safari com WebGL habilitado.</div>
-<script src="./js/main.js?v=fix3"></script>
+<script src="./js/main.js?v=duplo1"></script>
 </body>
 </html>
