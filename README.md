@@ -35,3 +35,7 @@ O 1611 agora não tem escritório: cama horizontal, roupeiro no canto esquerdo c
 ## 1611 — Referência Planner5D
 
 Sofá preto de 1,80 × 1,08 m junto à janela e cama na mesma lateral, piso claro, armários contínuos em L, roupeiro deslizante, nicho da TV, cooktop de quatro bocas com forno, pia e geladeira junto à entrada. Sem escritório ou mesa de apoio. Portas dos aéreos e TV com rotação contínua; cama baú com abertura reduzida para evitar os armários. 1610 e corredor preservados. Medidas da marcenaria estimadas; não é projeto executivo.
+
+## 1612 — Japandi quente
+
+Terceira unidade ao lado do 1611, ligada ao corredor estendido. Mantém sofá e cama pretos; aplica carvalho, greige, nogueira, sálvia e off-white, aéreos de 32–37 cm (módulo sobre geladeira dimensionado à geladeira), nicho aberto, cabeceira estofada, apoios suspensos, porta espelhada ilustrativa, sapateira, mesa retrátil e despensa extraível de 16 cm. LED quente é uma aproximação visual de 3000 K, não cálculo luminotécnico. R: mesa; G: despensa; J: LED; F: porta; O/P/L/B/T/V: roupeiro, aéreos, cama e TV. Recolha mesa e despensa para liberar circulação. A reflexão do espelho é representada por material claro, não ray tracing. Medidas conceituais, conferir ferragens, ventilação e execução. 1610 e 1611 preservados.

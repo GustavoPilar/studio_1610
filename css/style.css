@@ -75,3 +75,6 @@ body.mobile-play #menu .badge{display:none}
 
 #doorBtn{display:none;position:fixed;z-index:8;pointer-events:auto;left:50%;top:61%;transform:translateX(-50%);padding:12px 19px;background:#dec095;color:#282a24;border:1px solid #f0d6ae;font-weight:700;box-shadow:0 4px 18px #0005;touch-action:none;white-space:nowrap}
 #map{width:91px;height:244px}body.mobile-play #map{width:48px;height:129px}#fpsHelp{max-width:95vw;white-space:normal;text-align:center}#zoneLabel{margin-top:4px}body.mobile-play #doorBtn{top:60%}body.mobile-play #menuActions{gap:7px}body.mobile-play #menuActions button{padding:8px 10px}
+
+/* Three-unit minimap */
+#map{width:166px;height:244px}body.mobile-play #map{width:88px;height:129px}@media(max-width:640px){#map{width:108px;height:158px}} 

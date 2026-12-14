@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Studios 1610 e 1611 · Tour FPS</title>
-<link rel="stylesheet" href="./css/style.css?v=referencia1611v1">
+<title>Studios 1610, 1611 e 1612 · Tour FPS</title>
+<link rel="stylesheet" href="./css/style.css?v=japandi1612v1">
 </head>
 <body>
 <canvas id="scene"></canvas>
 <div id="hud">
   <div id="brand" class="glass">
     <div class="eyebrow">Interior design · Carvalho & Linho</div>
-    <h1>Studios 1610 / 1611</h1><div id="zoneLabel" class="eyebrow">Corredor</div>
-    <div id="subtitle">Dois layouts · um corredor · portas independentes.</div>
+    <h1>Studios 1610 / 1611 / 1612</h1><div id="zoneLabel" class="eyebrow">Corredor</div>
+    <div id="subtitle">Três layouts · um corredor · portas independentes.</div>
   </div>
   <div id="quick">
     <button id="overviewBtn">Visão geral</button>
     <button id="nightBtn">☾ Noite</button>
     <button id="tableBtn">Puxar cadeira</button>
-    <button id="deskBtn">Expandir mesa</button><button id="tvBtn">TV: Desligada</button><button id="bedBoxBtn">Abrir cama baú</button><button id="tourBtn" style="display:none">▶ Tour</button>
+    <button id="deskBtn">Expandir mesa</button><button id="pantryBtn">Despensa</button><button id="lightBtn">LED 3000 K</button><button id="tvBtn">TV: Desligada</button><button id="bedBoxBtn">Abrir cama baú</button><button id="tourBtn" style="display:none">▶ Tour</button>
     <button id="menuBtn">Menu</button>
   </div>
   <div id="status" class="glass"><b>Controles:</b> clique em <b>Entrar</b> para capturar o mouse como em um jogo. <span class="desktopOnly">WASD anda · ESC abre o menu e libera o cursor.</span></div>
-  <div id="mapWrap" class="glass"><canvas id="map" width="110" height="295"></canvas><small>Duas unidades</small></div>
-  <button id="doorBtn" type="button">Abrir porta</button><div id="crosshair"></div><div id="fpsHelp" class="glass">WASD · F porta · E cadeira · R mesa · O armário · P aéreo TV · L aéreo cama · B cama baú · T TV · V girar TV (1611) · N luz · ESC menu</div>
+  <div id="mapWrap" class="glass"><canvas id="map" width="202" height="295"></canvas><small>Três unidades</small></div>
+  <button id="doorBtn" type="button">Abrir porta</button><div id="crosshair"></div><div id="fpsHelp" class="glass">WASD · F porta · E cadeira · R mesa · O armário · P aéreo TV · L aéreo cama · B cama baú · T TV · V girar TV (1611/1612) · G despensa · J LED · N luz · ESC menu</div>
   <div id="bottom">
     <div id="poiPanel" class="glass">
       <div class="eyebrow">Pontos de visita</div>
@@ -43,8 +43,8 @@
     <div id="menuHeader">
       <div>
         <div class="eyebrow">Conceito residencial</div>
-        <h2>Corredor de studios · Compare dois layouts</h2>
-        <p>Explore duas unidades com as mesmas dimensões: 1610 com escritório articulado, 1611 com sofá preto, cama e marcenaria contínua, conforme as imagens. Ambas se conectam por um corredor.</p>
+        <h2>Corredor de studios · Compare três layouts</h2>
+        <p>Explore três unidades: 1610 escritório, 1611 referência Planner5D e 1612 Japandi quente. Todas conectadas por um corredor.</p>
         <div class="meta">Navegação em primeira pessoa · clique em Entrar para capturar o cursor no centro da tela.</div>
       </div>
       <div class="badge">ESC abre menu</div>
@@ -57,7 +57,7 @@
           <li>Mesa do escritório mais enxuta, com folha articulada que amplia o canto voltado para a janela quando necessário.</li>
           <li>TV de 50 polegadas de frente para a cama, com rack flutuante para Xbox, TV box e decoração.</li>
           <li>Armários aéreos sobre a cama em formato de L, deixando o piso livre e a cabeceira mais acolhedora.</li>
-          <li>1611: sofá preto, armários em L, roupeiro, TV, cooktop com forno, pia e geladeira em linha.</li>
+          <li>1611: sua referência. 1612: carvalho, greige, nogueira, sálvia, LED quente, cabeceira e mesa retrátil.</li>
         </ul>
       </div>
       <div class="card">
@@ -67,17 +67,17 @@
           <li><b>Mouse</b>: olha ao redor com rotação livre.</li>
           <li><b>W A S D</b>: anda pelo ambiente.</li>
           <li><b>ESC</b>: pausa e libera o cursor.</li>
-          <li><b>F</b>: abrir ou fechar a porta mais próxima.</li><li><b>E / R / O / P / L / B</b>: cadeira, mesa articulada, roupeiro, armário sobre a TV, armário sobre a cama e cama baú.</li><li><b>T / V / N</b>: TV, giro da TV no 1611 e iluminação.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
+          <li><b>F</b>: abrir ou fechar a porta mais próxima.</li><li><b>E / R / O / P / L / B</b>: cadeira, mesa articulada, roupeiro, armário sobre a TV, armário sobre a cama e cama baú.</li><li><b>T / V / N</b>: TV, giro da TV no 1611/1612 e iluminação. <b>G / J</b>: despensa e LED no 1612.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
         </ul>
       </div>
     </div>
     <div id="menuActions">
       <button id="enterBtn">Entrar no studio</button>
       <button id="resumeBtn">Retomar</button>
-      <button id="menuDoorA">Abrir 1610</button><button id="menuDoorB">Abrir 1611</button><button id="menuOverviewBtn">Alternar visão geral</button>
+      <button id="menuDoorA">Abrir 1610</button><button id="menuDoorB">Abrir 1611</button><button id="menuDoorC">Abrir 1612</button><button id="menuOverviewBtn">Alternar visão geral</button>
       <button id="menuNightBtn">Alternar dia/noite</button>
       <button id="menuTableBtn">Recolher ou puxar cadeira</button>
-      <button id="menuDeskBtn">Expandir mesa articulada</button>
+      <button id="menuDeskBtn">Expandir mesa articulada</button><button id="menuPantryBtn">Despensa</button><button id="menuLightBtn">LED 3000 K</button>
       <button id="menuWardrobeBtn">Abrir roupeiro</button>
       <button id="menuTvCabBtn">Abrir armário da TV</button>
       <button id="menuBedCabBtn">Abrir armário da cama</button>
@@ -88,6 +88,6 @@
   </div>
 </div>
 <div id="error" class="glass">Este navegador não disponibilizou WebGL. Abra o arquivo em Chrome, Edge ou Safari com WebGL habilitado.</div>
-<script src="./js/main.js?v=referencia1611v1"></script>
+<script src="./js/main.js?v=japandi1612v1"></script>
 </body>
 </html>
