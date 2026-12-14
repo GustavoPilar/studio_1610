@@ -31,3 +31,7 @@ O simulador agora reúne duas unidades de 18,48 m²: 1610 (layout original) e 16
 ## Studio 1611 residencial
 
 O 1611 agora não tem escritório: cama horizontal, roupeiro no canto esquerdo com portas de correr, sofá original de costas para a janela, rack flutuante, armários aéreos e mesa de apoio móvel. V gira a TV entre sofá e cama; E movimenta a mesa de apoio. Os botões do menu se adaptam à unidade. O 1610 e o corredor foram preservados. A passagem entre sofá e cama permanece estreita (aproximadamente 35 cm); o projeto é conceitual e requer verificação física.
+
+## 1611 — Referência Planner5D
+
+Sofá preto de 1,80 × 1,08 m junto à janela e cama na mesma lateral, piso claro, armários contínuos em L, roupeiro deslizante, nicho da TV, cooktop de quatro bocas com forno, pia e geladeira junto à entrada. Sem escritório ou mesa de apoio. Portas dos aéreos e TV com rotação contínua; cama baú com abertura reduzida para evitar os armários. 1610 e corredor preservados. Medidas da marcenaria estimadas; não é projeto executivo.
