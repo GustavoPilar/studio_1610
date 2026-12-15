@@ -1,6 +1,9 @@
 
 'use strict';
-if(!document.getElementById('doorBtn'))throw new Error('Interface desatualizada: recarregue a página.');
+// Validate the current contextual UI, not the removed legacy action buttons.
+const requiredUI=['scene','overlay','menu','crosshair','interactionHint','enterBtn','resumeBtn','freeMouseBtn','error'];
+const missingUI=requiredUI.filter(id=>!document.getElementById(id));
+if(missingUI.length){const msg='Interface incompleta: '+missingUI.join(', ');const error=document.getElementById('error');if(error){error.style.display='block';error.textContent=msg;}throw new Error(msg);}
 window.addEventListener('error',e=>{const el=document.getElementById('error');el.style.display='block';el.textContent='Erro ao iniciar o tour: '+e.message;});
 let canvas = document.getElementById('scene');
 let gl=null,ctx=null;
@@ -595,7 +598,7 @@ function pickRay(o,d,limit=2.75){let best=limit,hit=null;const poses=new Map();f
 function cameraRay(u,v){const w=canvas.clientWidth||1,h=canvas.clientHeight||1,fov=w<h?Math.PI*.46:Math.PI*.39;const forward=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)],right=normalize(cross(forward,[0,1,0])),up=cross(right,forward),sx=(u*2-1)*Math.tan(fov/2)*w/h,sy=(1-v*2)*Math.tan(fov/2);return normalize(forward.map((x,i)=>x+sx*right[i]+sy*up[i]));}
 function pickAt(u,v){if(overview||!overlay.classList.contains('hidden'))return null;return pickRay(eye,cameraRay(u,v))?.action||null;}
 let actionInProgress=false,actionMessage='',feedbackUntil=0,feedbackText='',lastAimAt=-Infinity,lastAimKey='';
-function showFeedback(text,ms=1500){feedbackText=text;feedbackUntil=performance.now()+ms;const el=$('#interactionHint');el.textContent=text;el.classList.add('shown');}
+function showFeedback(text,ms=1500){lastAimKey='';feedbackText=text;feedbackUntil=performance.now()+ms;const el=$('#interactionHint');el.textContent=text;el.classList.add('shown');}
 function executeAction(a){if(!a)return false;actionMessage='';actionInProgress=true;try{a.run();}finally{actionInProgress=false;}showFeedback(actionMessage||a.label);lastAimKey='';return true;}
 function interactAt(u,v){const a=pickAt(u,v);if(a)return executeAction(a);showFeedback('Aproxime-se e aponte para um objeto interativo.',900);return false;}
 function handleSceneTap(tap,x,y){const rect=canvas.getBoundingClientRect(),u=(x-rect.left)/rect.width,v=(y-rect.top)/rect.height;if(u<0||u>1||v<0||v>1)return;const a=pickAt(u,v);if(tap.type!=='touch'){if(a)executeAction(a);return;}const now=performance.now();if(a&&lastTap&&a.key===lastTap.key&&now-lastTap.t<=360&&Math.hypot(x-lastTap.x,y-lastTap.y)<=38){lastTap=null;executeAction(a);return;}lastTap=a?{key:a.key,x,y,t:now}:null;if(a)showFeedback('Toque novamente · '+a.label,700);}

@@ -55,3 +55,7 @@ Substitui o banco por uma cadeira deslizante de marcenaria, com painel externo e
 ## Interações contextuais — todos os studios
 
 Desktop: WASD, mouse para olhar, mira + central; E ou clique esquerdo aciona a superfície visível apontada. No menu, “Entrar com mouse livre” permite arrastar para olhar e clicar diretamente no objeto, mantendo E para a mira central. Celular: dois toques rápidos no mesmo objeto, em qualquer metade da tela; arraste à esquerda para andar e à direita para olhar. Sem botões específicos no HUD ou menu. Visão geral, dia/noite, menu e pontos de visita continuam como controles de navegação. Portas, TV, armários, cama, cadeira, bancada, mesa do sofá, despensa e monitor usam raycasting CPU sobre os triângulos reais (incluindo obstáculos e transformações animadas) em WebGL e fallback 2D; alcance máximo de 2,75 m. O botão físico junto à TV gira a tela do 1611/1612; interruptores físicos perto da entrada controlam iluminação, incluindo os cinco circuitos no 1613. Ações agrupadas em armários continuam agrupadas como na versão anterior. Os intertravamentos da cadeira do 1613 foram preservados.
+
+### Correção de inicialização (v2)
+
+Removida a validação obsoleta do botão `doorBtn`, excluído na migração para interações contextuais. A validação passa a verificar os elementos atuais. Testes de inicialização com IDs estritamente extraídos do HTML, sem criar elementos ausentes automaticamente, em modo desktop e celular.
