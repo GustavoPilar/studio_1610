@@ -71,3 +71,7 @@ O 1610 recebe cópia independente das malhas finais de mobiliário do 1613, em c
 ## Versão exclusiva do Studio 1610
 
 Somente o 1610 e o corredor original completo são exibidos e navegáveis. As unidades 1611, 1612 e 1613 e suas portas foram removidas da cena; as antigas aberturas foram fechadas com paredes. Os pontos de visita, minimapa, limites de colisão e enquadramento geral foram atualizados. Mobiliário, estrutura e interações do 1610 permanecem. Os modelos históricos continuam disponíveis no histórico Git; os trechos de geração usados como referência não são enviados à GPU nem participam das interações.
+
+## 1611 de frente para o 1610
+
+A unidade 1611 foi recriada como reflexo longitudinal (Z) de toda a geometria final do 1610, com porta alinhada no outro lado do corredor e banheiro à direita de quem entra. O 1610 permanece intacto. Animações, iluminação e estados independentes; colisões, minimapa, pontos de visita e destaque verde preservados. Unidades 1612/1613 não são exibidas. Também corrigido o uso do estado independente nas dobradiças do 1610.

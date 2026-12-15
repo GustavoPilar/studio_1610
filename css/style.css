@@ -98,3 +98,5 @@ body.overview-mode #objectHighlight{display:none}
 
 /* Single studio with the full corridor, minimap at the actual aspect ratio. */
 #map{width:166px;height:149px}body.mobile-play #map{width:88px;height:79px}@media(max-width:640px){#map{width:108px;height:97px}body.mobile-play #map{width:88px;height:79px}}
+
+#map{width:166px;height:244px}body.mobile-play #map{width:88px;height:129px}@media(max-width:640px){#map{width:108px;height:158px}body.mobile-play #map{width:88px;height:129px}}
