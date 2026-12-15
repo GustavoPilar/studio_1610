@@ -63,3 +63,7 @@ Removida a validação obsoleta do botão `doorBtn`, excluído na migração par
 ### Destaque contextual verde (v3)
 
 Uma caixa verde semitransparente envolve o grupo de geometria interativo atingido pelo raycast. No mouse livre segue o cursor; com pointer lock segue a mira central. No celular, aparece no primeiro toque para indicar a ação disponível. Projeção usa a câmera e matriz de modelo reais, acompanha as animações e recorta as arestas no plano próximo. Sem destaque em superfícies não interativas, fora do alcance, com menu aberto ou na visão geral. E permanece ligado à mira central; o clique com mouse livre usa a posição do cursor.
+
+## 1610 — Layout residencial do 1613
+
+O 1610 recebe cópia independente das malhas finais de mobiliário do 1613, em coordenadas locais, sem substituir a geometria estrutural do 1610 (banheiro, paredes, piso, janela e porta de entrada). Inclui cadeira retrátil sem baú, bancada, PC, monitor, sofá, mesa giratória, painel TV, armários, cama baú, nicho pet e cinco interruptores. Estados e animações independentes; minimapa, colisões, pontos de visita e destaque verde atualizados. 1611, 1612 e 1613 permanecem com sua geometria anterior. A estrutura foi preservada conforme a maquete existente, sem nova conferência de planta executiva.
