@@ -39,3 +39,7 @@ Sofá preto de 1,80 × 1,08 m junto à janela e cama na mesma lateral, piso clar
 ## 1612 — Japandi quente
 
 Terceira unidade ao lado do 1611, ligada ao corredor estendido. Mantém sofá e cama pretos; aplica carvalho, greige, nogueira, sálvia e off-white, aéreos de 32–37 cm (módulo sobre geladeira dimensionado à geladeira), nicho aberto, cabeceira estofada, apoios suspensos, porta espelhada ilustrativa, sapateira, mesa retrátil e despensa extraível de 16 cm. LED quente é uma aproximação visual de 3000 K, não cálculo luminotécnico. R: mesa; G: despensa; J: LED; F: porta; O/P/L/B/T/V: roupeiro, aéreos, cama e TV. Recolha mesa e despensa para liberar circulação. A reflexão do espelho é representada por material claro, não ray tracing. Medidas conceituais, conferir ferragens, ventilação e execução. 1610 e 1611 preservados.
+
+## 1613 — Quarto separado
+
+Nova unidade em frente ao 1612. Divisória de 1,83 m de comprimento e 2,24 m de altura, passagem junto à janela, TV voltada ao sofá, prateleira com face inferior a 2,10 m, mini escritório de 67 × 55 cm com gabinete elevado, tampo retrátil, banco recolhível, separação ilustrativa do cooktop, cama baú, roupeiro de correr, aéreos em L, cabeceira e módulo pet. R/E/M: extensão, banco, monitor; J: LEDs; menu: cinco circuitos. Quadro com imagens abstratas, espelho ilustrativo. A passagem lateral à cama e nicho pet requerem revisão real; marcenaria, fixação, calor, ventilação e iluminação são conceituais, não projeto executivo.
