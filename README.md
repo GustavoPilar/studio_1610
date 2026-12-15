@@ -79,3 +79,7 @@ A unidade 1611 foi recriada como reflexo longitudinal (Z) de toda a geometria fi
 ## Studio 1610 definitivo — planta espelhada e ripado até o teto
 
 Mantém somente a geometria espelhada do antigo 1611, na posição original do outro lado do corredor, renumerada para 1610 (incluindo placa, menu, minimapa e pontos de visita). A antiga unidade 1610 foi removida e sua entrada fechada. Pé-direito da maquete ajustado de 2,60 m para 2,70 m a pedido do usuário; divisória sólida, fundo em nogueira e ripas passam de 2,24 m para 2,70 m, sem vão superior. Verga de portas e janela e luminárias de teto ajustadas para não deixar aberturas. Passagem lateral, móveis e interações mantidos. Altura é uma configuração do simulador, não uma nova conferência da planta executiva.
+
+## Paleta fendi
+
+A unidade 1610 recebe paredes base #E7E0D5, parede do sofá #9D8F80, parede do quarto #BDB2A2, teto #F4EFE7, frentes da marcenaria #C3B6A5 e cortinas #DAD0BD. Carvalho #CDB38F, ripado de nogueira #79513C e sofá preto #202222 preservados. Cabeceira, enxoval e backsplash em tons neutros quentes. Reduzida a intensidade da dominante amarela do shader para preservar a leitura de fendi; controles de luz existentes mantidos. As cores são referências digitais, não especificações de tintas nem simulação fotométrica calibrada. Geometria e dimensões mantidas.
