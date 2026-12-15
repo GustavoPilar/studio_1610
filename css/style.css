@@ -95,3 +95,6 @@ body.mobile-play #interactionHint{top:calc(50% + 26px);font-size:12px}
 #objectHighlight{position:fixed;display:none;pointer-events:none;box-sizing:border-box;border:2px solid #4cff6a;border-radius:3px;background:rgba(76,255,106,.065);box-shadow:0 0 8px rgba(76,255,106,.66),inset 0 0 7px rgba(76,255,106,.18)}
 #objectHighlight.shown{display:block}
 body.overview-mode #objectHighlight{display:none}
+
+/* Single studio with the full corridor, minimap at the actual aspect ratio. */
+#map{width:166px;height:149px}body.mobile-play #map{width:88px;height:79px}@media(max-width:640px){#map{width:108px;height:97px}body.mobile-play #map{width:88px;height:79px}}

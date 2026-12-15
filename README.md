@@ -67,3 +67,7 @@ Uma caixa verde semitransparente envolve o grupo de geometria interativo atingid
 ## 1610 — Layout residencial do 1613
 
 O 1610 recebe cópia independente das malhas finais de mobiliário do 1613, em coordenadas locais, sem substituir a geometria estrutural do 1610 (banheiro, paredes, piso, janela e porta de entrada). Inclui cadeira retrátil sem baú, bancada, PC, monitor, sofá, mesa giratória, painel TV, armários, cama baú, nicho pet e cinco interruptores. Estados e animações independentes; minimapa, colisões, pontos de visita e destaque verde atualizados. 1611, 1612 e 1613 permanecem com sua geometria anterior. A estrutura foi preservada conforme a maquete existente, sem nova conferência de planta executiva.
+
+## Versão exclusiva do Studio 1610
+
+Somente o 1610 e o corredor original completo são exibidos e navegáveis. As unidades 1611, 1612 e 1613 e suas portas foram removidas da cena; as antigas aberturas foram fechadas com paredes. Os pontos de visita, minimapa, limites de colisão e enquadramento geral foram atualizados. Mobiliário, estrutura e interações do 1610 permanecem. Os modelos históricos continuam disponíveis no histórico Git; os trechos de geração usados como referência não são enviados à GPU nem participam das interações.
