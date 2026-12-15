@@ -47,3 +47,7 @@ Nova unidade em frente ao 1612. Divisória de 1,83 m de comprimento e 2,24 m de 
 ## Revisão do 1613 — sofá e computador invertidos
 
 Somente o 1613: PC próximo à janela, sem girar mesa/monitor, sofá deslocado 68 cm em direção à cozinha; TV, prateleira e quadro reposicionados. H ou menu: mesa giratória 55 × 40 cm com tampo a cerca de 86 cm para passar sobre o braço do sofá. E/R/M preservam as funções do PC. Pia e cooktop invertidos conceitualmente, com painel separador. Passagem estreita (aprox. 50 cm entre sofá e tela); verificar conforto, instalações, afastamentos dos eletrodomésticos, calor e fixação antes de executar. Demais unidades preservadas.
+
+## Revisão 3 do 1613 — cadeira retrátil integrada
+
+Substitui o banco por uma cadeira deslizante de marcenaria, com painel externo em carvalho alinhado ao tampo quando recolhida, encosto e assento cinza, pedestal sólido e plataforma inferior. Sem baú, tampa ou compartimento de armazenamento. E abre/recolhe a cadeira com curso de 66 cm; R só estende o tampo depois de a cadeira abrir, e a cadeira só fecha após recolher o tampo. Colisões e minimapa acompanham o deslocamento. Dimensões ilustrativas estimadas pelas referências (assento 45 × 39 cm, altura 45 cm); conferir passagem lateral, ferragens e resistência no móvel real. Nenhuma alteração nos outros studios.
