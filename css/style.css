@@ -90,3 +90,8 @@ body.overview-mode #crosshair,body.mobile-play #crosshair{opacity:0}
 #interactionHint.shown{opacity:1}
 body.mobile-play #interactionHint{top:calc(50% + 26px);font-size:12px}
 @media(pointer:coarse){#freeMouseBtn{display:none}}
+
+/* Green contextual bounding box, rendered above the scene but below the HUD. */
+#objectHighlight{position:fixed;display:none;pointer-events:none;box-sizing:border-box;border:2px solid #4cff6a;border-radius:3px;background:rgba(76,255,106,.065);box-shadow:0 0 8px rgba(76,255,106,.66),inset 0 0 7px rgba(76,255,106,.18)}
+#objectHighlight.shown{display:block}
+body.overview-mode #objectHighlight{display:none}

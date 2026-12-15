@@ -59,3 +59,7 @@ Desktop: WASD, mouse para olhar, mira + central; E ou clique esquerdo aciona a s
 ### Correção de inicialização (v2)
 
 Removida a validação obsoleta do botão `doorBtn`, excluído na migração para interações contextuais. A validação passa a verificar os elementos atuais. Testes de inicialização com IDs estritamente extraídos do HTML, sem criar elementos ausentes automaticamente, em modo desktop e celular.
+
+### Destaque contextual verde (v3)
+
+Uma caixa verde semitransparente envolve o grupo de geometria interativo atingido pelo raycast. No mouse livre segue o cursor; com pointer lock segue a mira central. No celular, aparece no primeiro toque para indicar a ação disponível. Projeção usa a câmera e matriz de modelo reais, acompanha as animações e recorta as arestas no plano próximo. Sem destaque em superfícies não interativas, fora do alcance, com menu aberto ou na visão geral. E permanece ligado à mira central; o clique com mouse livre usa a posição do cursor.
