@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Studios 1610, 1611, 1612 e 1613 · Tour FPS</title>
-<link rel="stylesheet" href="./css/style.css?v=quarto1613v1">
+<link rel="stylesheet" href="./css/style.css?v=quarto1613v2">
 </head>
 <body>
 <canvas id="scene"></canvas>
@@ -18,12 +18,12 @@
     <button id="overviewBtn">Visão geral</button>
     <button id="nightBtn">☾ Noite</button>
     <button id="tableBtn">Puxar cadeira</button>
-    <button id="deskBtn">Expandir mesa</button><button id="pantryBtn">Despensa</button><button id="lightBtn">LED 3000 K</button><button id="tvBtn">TV: Desligada</button><button id="bedBoxBtn">Abrir cama baú</button><button id="tourBtn" style="display:none">▶ Tour</button>
+    <button id="deskBtn">Expandir mesa</button><button id="trayBtn">Mesa do sofá</button><button id="pantryBtn">Despensa</button><button id="lightBtn">LED 3000 K</button><button id="tvBtn">TV: Desligada</button><button id="bedBoxBtn">Abrir cama baú</button><button id="tourBtn" style="display:none">▶ Tour</button>
     <button id="menuBtn">Menu</button>
   </div>
   <div id="status" class="glass"><b>Controles:</b> clique em <b>Entrar</b> para capturar o mouse como em um jogo. <span class="desktopOnly">WASD anda · ESC abre o menu e libera o cursor.</span></div>
   <div id="mapWrap" class="glass"><canvas id="map" width="202" height="295"></canvas><small>Quatro unidades</small></div>
-  <button id="doorBtn" type="button">Abrir porta</button><div id="crosshair"></div><div id="fpsHelp" class="glass">WASD · F porta · E cadeira · R mesa · O armário · P aéreo TV · L aéreo cama · B cama baú · T TV · V girar TV (1611/1612) · G despensa · J LED · N luz · ESC menu</div>
+  <button id="doorBtn" type="button">Abrir porta</button><div id="crosshair"></div><div id="fpsHelp" class="glass">WASD · F porta · E cadeira · R mesa · O armário · P aéreo TV · L aéreo cama · B cama baú · T TV · V girar TV (1611/1612) · H mesa sofá (1613) · G despensa · J LED · N luz · ESC menu</div>
   <div id="bottom">
     <div id="poiPanel" class="glass">
       <div class="eyebrow">Pontos de visita</div>
@@ -67,7 +67,7 @@
           <li><b>Mouse</b>: olha ao redor com rotação livre.</li>
           <li><b>W A S D</b>: anda pelo ambiente.</li>
           <li><b>ESC</b>: pausa e libera o cursor.</li>
-          <li><b>F</b>: abrir ou fechar a porta mais próxima.</li><li><b>E / R / O / P / L / B</b>: cadeira, mesa articulada, roupeiro, armário sobre a TV, armário sobre a cama e cama baú.</li><li><b>T / V / N</b>: TV, giro da TV no 1611/1612 e iluminação. <b>G / J</b>: despensa e LED no 1612. No 1613, R estende tampo, E puxa banco, M alterna monitor, J alterna LEDs e o menu permite controle individual.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
+          <li><b>F</b>: abrir ou fechar a porta mais próxima.</li><li><b>E / R / O / P / L / B</b>: cadeira, mesa articulada, roupeiro, armário sobre a TV, armário sobre a cama e cama baú.</li><li><b>T / V / N</b>: TV, giro da TV no 1611/1612 e iluminação. <b>G / J</b>: despensa e LED no 1612. No 1613, R estende tampo, E puxa banco, M alterna monitor, H gira mesa do sofá, J alterna LEDs e o menu permite controle individual.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
         </ul>
       </div>
     </div>
@@ -77,7 +77,7 @@
       <button id="menuDoorA">Abrir 1610</button><button id="menuDoorB">Abrir 1611</button><button id="menuDoorC">Abrir 1612</button><button id="menuDoorD">Abrir 1613</button><button id="menuOverviewBtn">Alternar visão geral</button>
       <button id="menuNightBtn">Alternar dia/noite</button>
       <button id="menuTableBtn">Recolher ou puxar cadeira</button>
-      <button id="menuDeskBtn">Expandir mesa articulada</button><button id="menuPantryBtn">Despensa</button><button id="menuLightBtn">LED 3000 K</button><button id="dMonitor">Monitor</button><button id="dSala">LED sala</button><button id="dTV">LED TV</button><button id="dKitchen">LED cozinha</button><button id="dOffice">LED PC</button><button id="dBedroom">LED quarto</button>
+      <button id="menuDeskBtn">Expandir mesa articulada</button><button id="menuTrayBtn">Mesa do sofá</button><button id="menuPantryBtn">Despensa</button><button id="menuLightBtn">LED 3000 K</button><button id="dMonitor">Monitor</button><button id="dSala">LED sala</button><button id="dTV">LED TV</button><button id="dKitchen">LED cozinha</button><button id="dOffice">LED PC</button><button id="dBedroom">LED quarto</button>
       <button id="menuWardrobeBtn">Abrir roupeiro</button>
       <button id="menuTvCabBtn">Abrir armário da TV</button>
       <button id="menuBedCabBtn">Abrir armário da cama</button>
@@ -88,6 +88,6 @@
   </div>
 </div>
 <div id="error" class="glass">Este navegador não disponibilizou WebGL. Abra o arquivo em Chrome, Edge ou Safari com WebGL habilitado.</div>
-<script src="./js/main.js?v=quarto1613v1"></script>
+<script src="./js/main.js?v=quarto1613v2"></script>
 </body>
 </html>

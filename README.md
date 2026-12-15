@@ -43,3 +43,7 @@ Terceira unidade ao lado do 1611, ligada ao corredor estendido. Mantém sofá e 
 ## 1613 — Quarto separado
 
 Nova unidade em frente ao 1612. Divisória de 1,83 m de comprimento e 2,24 m de altura, passagem junto à janela, TV voltada ao sofá, prateleira com face inferior a 2,10 m, mini escritório de 67 × 55 cm com gabinete elevado, tampo retrátil, banco recolhível, separação ilustrativa do cooktop, cama baú, roupeiro de correr, aéreos em L, cabeceira e módulo pet. R/E/M: extensão, banco, monitor; J: LEDs; menu: cinco circuitos. Quadro com imagens abstratas, espelho ilustrativo. A passagem lateral à cama e nicho pet requerem revisão real; marcenaria, fixação, calor, ventilação e iluminação são conceituais, não projeto executivo.
+
+## Revisão do 1613 — sofá e computador invertidos
+
+Somente o 1613: PC próximo à janela, sem girar mesa/monitor, sofá deslocado 68 cm em direção à cozinha; TV, prateleira e quadro reposicionados. H ou menu: mesa giratória 55 × 40 cm com tampo a cerca de 86 cm para passar sobre o braço do sofá. E/R/M preservam as funções do PC. Pia e cooktop invertidos conceitualmente, com painel separador. Passagem estreita (aprox. 50 cm entre sofá e tela); verificar conforto, instalações, afastamentos dos eletrodomésticos, calor e fixação antes de executar. Demais unidades preservadas.
