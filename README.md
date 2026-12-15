@@ -75,3 +75,7 @@ Somente o 1610 e o corredor original completo são exibidos e navegáveis. As un
 ## 1611 de frente para o 1610
 
 A unidade 1611 foi recriada como reflexo longitudinal (Z) de toda a geometria final do 1610, com porta alinhada no outro lado do corredor e banheiro à direita de quem entra. O 1610 permanece intacto. Animações, iluminação e estados independentes; colisões, minimapa, pontos de visita e destaque verde preservados. Unidades 1612/1613 não são exibidas. Também corrigido o uso do estado independente nas dobradiças do 1610.
+
+## Studio 1610 definitivo — planta espelhada e ripado até o teto
+
+Mantém somente a geometria espelhada do antigo 1611, na posição original do outro lado do corredor, renumerada para 1610 (incluindo placa, menu, minimapa e pontos de visita). A antiga unidade 1610 foi removida e sua entrada fechada. Pé-direito da maquete ajustado de 2,60 m para 2,70 m a pedido do usuário; divisória sólida, fundo em nogueira e ripas passam de 2,24 m para 2,70 m, sem vão superior. Verga de portas e janela e luminárias de teto ajustadas para não deixar aberturas. Passagem lateral, móveis e interações mantidos. Altura é uma configuração do simulador, não uma nova conferência da planta executiva.
