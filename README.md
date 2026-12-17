@@ -99,3 +99,7 @@ Cabeceira contínua em madeira escura, 8 cm de altura frontal e 10 cm de profund
 ## Controle touch no nicho da cama
 
 O interruptor físico do LED do quarto foi removido da entrada e substituído por um botão touch discreto de 32 × 32 mm, acabamento próximo à madeira escura, 2 mm de projeção aparente, na lateral interna do nicho a 94 cm do piso e 7 cm da abertura frontal. Próximo ao celular e à tomada, acessível pela cama; mesmo circuito da cabeceira em L e fita do nicho. E/clique ou duplo toque alterna a iluminação; sem dimmer nesta versão. Os quatro interruptores da entrada (sala, TV, cozinha, escritório) permanecem independentes. Sensor representado visualmente, não especificação elétrica executiva.
+
+## Cortina dupla wave — linho e blackout
+
+Trilho duplo de 180 cm, com avanço nominal de 20 cm para cada lado da janela de 140 cm. Cortineiro branco discreto junto ao teto, tecido a 2 cm do piso, altura modelada de 252 cm, cores linho #E7DFD3 e blackout #B4A494. Duas folhas por camada, abertura central e 21 estágios de recolhimento. Controle por clique/E ou duplo toque diretamente no tecido ou nos dois pequenos comandos à direita da janela (superior: linho; inferior: blackout). Inicialização em modo privacidade (linho fechado, blackout aberto). O tecido de linho simula translucidez por transparência pontilhada e cada camada atenua a luz natural progressivamente em WebGL e software, sem desligar os LEDs. Efeito visual aproximado, não simulação luminotécnica ou de tecido físico. Demais dimensões e mobiliário preservados.
