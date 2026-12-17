@@ -123,3 +123,7 @@ Monitor AOC sem base X, suporte fixo VESA 100 × 100 mm, borda inferior a 10 cm 
 ### Ajuste de altura do monitor
 
 Centro do monitor a 123 cm do piso (3,15 cm acima do centro do vão entre tampo a 76,5 cm e face inferior da prateleira a 163,2 cm). Bordas inferior/superior a 106,895/139,105 cm; elevação de 20,395 cm em relação à posição anterior. Suporte VESA, carcaça, tela e indicadores deslocados em conjunto. Mira inicial sentada recalculada para o centro da tela, mantendo os olhos a 126 cm. Interruptor touch, gabinete, periféricos e mobiliário permanecem nas posições anteriores.
+
+## Sala: sofá detalhado e TV elevada
+
+Sofá de dois lugares com dimensões externas preservadas (180 × 108 × 105 cm), modelado na posição fechada, assento a 48 cm, costuras e vivo discretos, estofado preto e duas almofadas cinza-escuro. Quadro existente preservado, nenhuma prateleira adicional. Assentos independentes interativos (E/clique/duplo toque), olhos a 124 cm do piso, câmera alinhada à TV com rotação livre e caminhada bloqueada até levantar com F ou botão. Ponto de visita Sofá já posiciona no primeiro assento. Altura da TV: centro 138 cm, bordas 105,2 e 170,8 cm; elevação de 14 cm. Estimativa de postura para personagem de 183 cm, não medição individual. Não implementa extensão/reclinação do sofá nesta versão.
