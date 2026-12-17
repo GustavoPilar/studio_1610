@@ -119,3 +119,7 @@ Vidro lateral do gabinete à esquerda de quem está sentado de frente para o mon
 ## Monitor fixo, assento funcional e touch do escritório
 
 Monitor AOC sem base X, suporte fixo VESA 100 × 100 mm, borda inferior a 10 cm do tampo; cabos não aparentes no modelo. Altura de referência do personagem 183 cm, olhos a 172 cm em pé e 126 cm no assento de 44,8 cm. Puxe a cadeira, espere a abertura completa e interaja com a almofada (E/clique/duplo toque) para sentar. Transição de câmera de 550 ms, rotação livre sentado, deslocamento bloqueado. Para levantar use F, botão Levantar ou interaja novamente com o assento; retorno ao corredor livre do escritório. Selecione outro ponto de visita para sair da postura sentada. Interruptor LED do escritório transferido da entrada para o ripado a 105 cm do piso, face 32 × 32 mm, no mesmo acabamento do touch do quarto. PC e monitor independentes. Modelo conceitual de fixação, não projeto estrutural de instalação.
+
+### Ajuste de altura do monitor
+
+Centro do monitor a 123 cm do piso (3,15 cm acima do centro do vão entre tampo a 76,5 cm e face inferior da prateleira a 163,2 cm). Bordas inferior/superior a 106,895/139,105 cm; elevação de 20,395 cm em relação à posição anterior. Suporte VESA, carcaça, tela e indicadores deslocados em conjunto. Mira inicial sentada recalculada para o centro da tela, mantendo os olhos a 126 cm. Interruptor touch, gabinete, periféricos e mobiliário permanecem nas posições anteriores.

@@ -327,8 +327,9 @@ const dz=2.185,officeWood='#302a27',officeIvory='#ddd3c7',deskY=.765;
 current='officeDesk';RB(3.275,.746,dz,.55,.038,.67,.009,officeWood,1);box(3.52,.37,dz,.045,.72,.67,officeWood,1);for(let z of [dz-.322,dz+.322])box(3.27,.37,z,.53,.72,.026,officeWood,1);
 RB(3.275,1.65,dz,.55,.036,.65,.008,officeWood,1);
 current='officeSlats';box(3.545,1.685,dz,.018,1.80,.67,'#292522',1);for(let z=dz-.315;z<dz+.33;z+=.044)box(3.53,1.685,z,.018,1.80,.027,officeWood,1);
-// AOC 24G2E1: 539 x 322.1 x 47.2 mm body, bottom 100 mm above desktop.
-const monX=3.46,monY=deskY+.10+.3221/2;
+// AOC 24G2E1: 539 x 322.1 x 47.2 mm body; center 123 cm above floor,
+// 3.15 cm above the midpoint of the 76.5–163.2 cm desk-to-shelf opening.
+const monX=3.46,monY=1.23;
 current='monitorBody';RB(monX,monY,dz,.0472,.3221,.539,.005,'#202123',5);
 box(monX-.024,monY-.153,dz,.002,.004,.532,'#a42d32',5);
 // Compact fixed VESA 100 x 100 bracket, secured through the slatted backing.
@@ -654,7 +655,7 @@ function toggleOfficeSit(){
  const target=officeSeated?[3.235-.66,SEAT_EYE,END-.36]:[2.13,STAND_EYE,END-.36];
  // Shortest rotation to face the monitor, no camera drift after sitting.
  const goal=Math.PI/2,yawDelta=Math.atan2(Math.sin(goal-yaw),Math.cos(goal-yaw));
- seatMotion={from:eye.slice(),to:target,y0:yaw,y1:yaw+yawDelta,p0:pitch,p1:officeSeated?-.25:-.12,t:performance.now()};
+ seatMotion={from:eye.slice(),to:target,y0:yaw,y1:yaw+yawDelta,p0:pitch,p1:officeSeated?Math.atan2(1.23+.006-SEAT_EYE,3.4355-(3.235-.66)):-.12,t:performance.now()};
  updateToggleButtons();setDesc(officeSeated?'Sentado no PC. Use Levantar ou F para sair.':'Em pé. Recolha a bancada antes da cadeira.');
 }
 $('#standBtn').onclick=toggleOfficeSit;
