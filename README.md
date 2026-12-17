@@ -139,3 +139,7 @@ Carregador duplo e os dois controles transferidos para a prateleira do gabinete,
 ## Galeria vertical ao lado da TV
 
 Três molduras de 18 × 22 cm, espaçamento vertical de 5 cm, centros a 111, 138 e 165 cm, conjunto de 76 cm de altura (100 a 176 cm), alinhado ao centro da TV. Mesmo acabamento escuro e passe-partout claro do quadro anterior. Imagens de paisagens ilustrativas coordenadas, mantendo a foto anterior no meio. Nenhuma prateleira adicional; Xbox permanece sozinho no suporte superior.
+
+## Cozinha funcional
+
+Mantidos bancada de 136 × 61 cm, altura de 95,25 cm, posição da pia/cooktop/forno/geladeira e circulação. Teca #956F4E, marfim #DDD3C7, quartzo bege ilustrativo #E6DFD1, revestimento areia #D8CFC2 e LED COB com touch local. Cuba vazada com ralo e torneira acionável, tábua removível (intertravada com torneira), dois gavetões, lixeira deslizante, gaveta inferior do forno, quatro zonas elétricas ilustrativas independentes, forno com porta basculante e acionamento visual, refrigerador com duas portas e interior, quatro portas superiores independentes e armário da geladeira; escorredor e bandeja interna. Alimentos, água, aquecimento e iluminação dos eletrodomésticos são representações conceituais, sem simulação física real. Modelos e medidas dos eletrodomésticos e pontos hidráulicos/elétricos a confirmar antes de executar marcenaria.
