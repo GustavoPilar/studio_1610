@@ -183,3 +183,7 @@ Correção de renderização sem alterar layout. Precisão de varyings idêntica
 ## Banheiro — marcenaria da bancada V4
 
 Mantido o envelope de 90 × 36 cm. Gabinete de pia de aproximadamente 56 cm, duas portas independentes, prateleira ampla e espaço para sifão; torre lateral de aproximadamente 34 cm até o forro de 230 cm, com armário alto, três prateleiras e cesto basculante inferior preservado (reduzido para cerca de 32 L de volume geométrico bruto). Espelho fixo rente à parede, sem armário atrás, aproximadamente 55 × 95 cm; acabamento ilustrativo, sem reflexo físico. Armário superior com duas portas e prateleira, LEDs integrados na parte inferior e sob o gabinete. Escovas, copo, sabonete líquido e bandeja sobre o tampo. Todas as demais áreas e correções de renderização preservadas. Validar medidas, ferragens, capacidade do cesto e hidráulica antes de fabricação.
+
+## Banheiro — torre compacta V5
+
+Torre lateral com profundidade nominal reduzida de 36 para 26 cm, recuo de 10 cm na entrada; puxador e frente acompanham o recuo. Mantida bancada da pia de 56 × 36 cm, espelho fixo e armários acima do espelho e do vaso. Cesto basculante alto: envelope interno aproximado de 29 × 22 × 79 cm (cerca de 50 L geométricos, capacidade comercial não confirmada), abertura de 0,34 rad para limitar projeção. Armário superior da torre agora com cerca de 117 cm de altura e duas prateleiras internas, até o forro. Colisões, mini-mapa e LED inferior ajustados. Validar ferragens, resistência e retirada do cesto alto, volume útil e folgas na execução real.
