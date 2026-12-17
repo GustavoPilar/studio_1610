@@ -167,3 +167,7 @@ Tampo auxiliar de 84 × 48 cm (40 cm de curso), alinhado à gaveta de talheres, 
 ## Divisória da cozinha até o teto
 
 O painel de proteção entre pia e geladeira agora vai do tampo (95,25 cm) ao teto (260 cm), com 164,75 cm de altura, 61 cm de profundidade e 12 mm de espessura nominal. Mantidos acabamento quartzoso ilustrativo, posição, projeção no piso e folgas existentes. Painel opaco, contínuo, sem nichos. Na execução real, validar material resistente à umidade, estabilidade, fixação superior e ventilação exigida pelo fabricante da geladeira.
+
+## Banheiro Japandi
+
+Planta nominal 183 × 173 cm; porta na parede de 173 cm (60 × 210 cm); forro a 230 cm. Box no recorte de 74 × 96 cm entre os dutos; janela fosca de 60 × 60 cm, peitoril 160 cm, voltada ao duto inferior. Posição exata da porta e profundidade do duto inferior estimadas pela proporção da planta. Porta de enrolar vertical, três folhas telescópicas, vaso compacto, bancada suspensa de 98 × 36 cm, cesto basculante ventilado (~45 L de volume geométrico bruto), gaveta de higiene, armário espelhado, armário de toalhas, metais escuros, ralo linear e quatro circuitos de iluminação. Espelho ilustrativo sem reflexão física. Validar medidas acabadas, mecanismos, hidráulica, impermeabilização, ventilação, elétrica, segurança e manutenção antes da execução real; não perfurar dutos.
