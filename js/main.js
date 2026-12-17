@@ -514,17 +514,18 @@ beam([3.49,.97,sz],faucet[0],.012,steel,5);for(let i=1;i<faucet.length;i++)beam(
 beam([3.49,1.00,sz+.018],[3.49,1.00,sz+.069],.008,steel,5);
 current='kitchenWater';cyl(3.29,.937,sz,.0045,.276,'#a9d4df',7);for(let i=0;i<3;i++)cyl(3.29,.803+i*.004,sz,.014+i*.006,.001,'#badce0',7);
 // Board beside sink, clear of the new appliance storage niche.
-const boardZ=3.705;
+const boardZ=3.680;
 current='kitchenBoardRack';RB(3.522,1.43,boardZ,.010,.45,.40,.004,kd,1);
 for(const z of [boardZ-.195,boardZ+.195])RB(3.502,1.43,z,.040,.43,.012,.003,kd,1);
 RB(3.502,1.208,boardZ,.040,.018,.40,.004,kd,1);
 current='kitchenBoardStored';RB(3.501,1.43,boardZ,.020,.43,.38,.008,'#a9784f',1);
 for(const z of [boardZ-.165,boardZ+.165])box(3.490,1.43,z,.001,.38,.003,'#6e4930',1);
 current='kitchenBoardCover';RB(3.245,.969,sz,.38,.020,.43,.008,'#a9784f',1);for(const z of [sz-.19,sz+.19])box(3.245,.980,z,.33,.001,.003,'#6e4930',1);
-// Pull-out worktop below the permanent preparation zone, above the oven/drawer bays.
-current='kitchenTableRails';for(const z of [2.950,3.410])box(3.245,.803,z,.48,.017,.012,'#727b79',5);
-current='kitchenTableSlide';RB(3.19,.839,3.18,.48,.030,.48,.005,kq,2);RB(2.949,.839,3.18,.024,.040,.48,.004,kt,1);handleX(2.93,.839,3.18,.23);
-for(const z of [2.96,3.40])box(3.19,.810,z,.47,.016,.014,'#9ca4a1',5);
+// Full-width auxiliary worktop, aligned with the 84 cm cutlery drawer.
+// Three conceptual telescoping supports; 40 cm extension.
+current='kitchenTableRails';for(const z of [2.585,2.990,3.395])box(3.245,.803,z,.48,.017,.012,'#727b79',5);
+current='kitchenTableSlide';RB(3.19,.839,2.99,.48,.030,.84,.005,kq,2);RB(2.949,.839,2.99,.024,.040,.84,.004,kt,1);handleX(2.93,.839,2.99,.42);
+for(const z of [2.595,2.990,3.385])box(3.19,.810,z,.47,.016,.014,'#9ca4a1',5);
 // Full-width drawer fronts of 84 cm in nominal 88 cm dry bay.
 function pullDrawer(id,y,z,h,w,depth=.49){
  current=id;RB(2.963,y,z,.023,h,w,.004,kt,1);handleX(2.94,y+h/2-.035,z,Math.min(.42,w*.62));
@@ -558,9 +559,25 @@ function bigPot(x,z,r,h,c){
 }
 bigPot(3.22,2.795,.15,.185,'#949fa0');bigPot(3.22,3.155,.12,.15,'#b7bfbd');
 cyl(3.22,.399,2.795,.025,.012,'#414849',5);ell(3.22,.414,2.795,.013,.009,.013,'#1e2425',5);
-pullDrawer('kitchenBin',.355,3.675,.355,.44,.37);
-current='kitchenBin';RB(3.15,.348,3.675,.26,.29,.32,.014,'#4d5452',5);RB(3.15,.502,3.675,.265,.018,.325,.010,'#242b2a',5);
-current='kitchenCase';faceX(2.963,.685,3.675,.25,.44,kt,1);
+// Closed wet-module facade: removable plumbing fascia, continuous side fillers,
+// lower pull-out bin front and recessed shadow seals. No exposed pipes or bin when closed.
+pullDrawer('kitchenBin',.355,3.667,.380,.456,.37);
+current='kitchenBin';RB(3.15,.348,3.667,.26,.29,.32,.014,'#4d5452',5);RB(3.15,.502,3.667,.265,.018,.325,.010,'#242b2a',5);
+current='kitchenWetFascia';
+box(2.963,.72275,3.667,.023,.3495,.456,kt,1); // y=.548 to .8975, meets underside of countertop
+box(2.978,.5465,3.667,.012,.004,.456,kd,1); // recessed 3 mm joint, visually sealed
+box(2.963,.507,3.425,.023,.781,.022,kt,1);
+box(2.963,.507,3.903,.023,.781,.014,kt,1);
+box(2.963,.157,3.667,.023,.014,.456,kt,1);
+box(2.978,.53,3.438,.016,.73,.005,kd,1);
+box(2.978,.53,3.897,.016,.73,.005,kd,1);
+// Backing and end infills close side-view gaps without filling the pipe service cavity.
+box(3.245,.722,3.901,.60,.35,.018,kt,1);
+box(3.245,.722,3.429,.60,.35,.018,kt,1);
+// Washable 12 mm splash guard, inside the existing counter footprint (no aisle intrusion).
+current='kitchenSplashGuard';RB(3.245,1.2525,3.904,.61,.60,.012,.002,kq,2);
+box(3.245,.9575,3.896,.61,.010,.004,'#b5aa99',2);
+box(3.548,1.2525,3.896,.004,.60,.004,'#b5aa99',2);
 current='kitchenPlumbing';beam([3.30,.79,sz],[3.30,.68,sz],.023,'#c2c6c3',5);beam([3.30,.68,sz],[3.46,.68,sz],.023,'#c2c6c3',5);
 // Domino induction cooktop 30 x 52 cm; two independent full-surface hit areas.
 current='kitchenCooktop';RB(3.245,.958,2.78,.52,.018,.30,.005,'#171b1c',5);
@@ -1025,8 +1042,8 @@ document.querySelectorAll('[data-move]').forEach(btn=>{ btn.onpointerdown=e=>{ e
 function clearA(x,z){return clearD(x,z,aState);}
 
 function clearB(x,z){const r=.10,rects=[[.02,1.97,1.42,2.86],[.04,1.84,.06,1.14],[2.90,3.56,.02,1.26],[2.94,3.56,1.26,2.53],[2.90,3.56,2.53,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.425],[1.83,1.90,4.15,4.67],[0,.88,3.80,4.67],[.14,.54,3.03,3.72],[.93,1.68,4.14,4.67]];return !rects.some(q=>x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r);}
-function clearD(x,z,state=dState){let r=.10,rects=[[0,.51,0,.975],[.02,1.40,.98,2.86],[1.83,1.945,1.035,2.90],[1.42,1.83,2.415,2.865],[3.00,3.56,.025,.70],[2.48,3.56,.72,2.52],[3.00,3.56,2.52,2.55],[2.90,3.56,2.55,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.425],[1.83,1.90,4.15,4.67],[0,.88,3.80,4.67],[.14,.54,3.03,3.72],[.93,1.68,4.14,4.67]];if(state.chairAnim>.03)rects.push([2.9875-.66*state.chairAnim,3.532-.66*state.chairAnim,.05,.67]);if(state.deskAnim>.03)rects.push([3.005-.15*state.deskAnim,3.52,.065,.655]);if(state.kitchenCutleryAnim>.03)rects.push([2.93-.34*state.kitchenCutleryAnim,2.98,2.57,3.41]);if(state.kitchenTableAnim>.03)rects.push([2.93-.40*state.kitchenTableAnim,2.96,2.94,3.42]);
-for(const [k,z0,z1] of [['kitchenDrawer0',2.57,3.41],['kitchenDrawer1',2.57,3.41],['kitchenBin',3.455,3.895]])if(state[k+'Anim']>.03)rects.push([2.93-(k==='kitchenBin'?.28:.34)*state[k+'Anim'],2.96,z0,z1]);
+function clearD(x,z,state=dState){let r=.10,rects=[[0,.51,0,.975],[.02,1.40,.98,2.86],[1.83,1.945,1.035,2.90],[1.42,1.83,2.415,2.865],[3.00,3.56,.025,.70],[2.48,3.56,.72,2.52],[3.00,3.56,2.52,2.55],[2.90,3.56,2.55,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.425],[1.83,1.90,4.15,4.67],[0,.88,3.80,4.67],[.14,.54,3.03,3.72],[.93,1.68,4.14,4.67]];if(state.chairAnim>.03)rects.push([2.9875-.66*state.chairAnim,3.532-.66*state.chairAnim,.05,.67]);if(state.deskAnim>.03)rects.push([3.005-.15*state.deskAnim,3.52,.065,.655]);if(state.kitchenCutleryAnim>.03)rects.push([2.93-.34*state.kitchenCutleryAnim,2.98,2.57,3.41]);if(state.kitchenTableAnim>.03)rects.push([2.93-.40*state.kitchenTableAnim,2.96,2.57,3.41]);
+for(const [k,z0,z1] of [['kitchenDrawer0',2.57,3.41],['kitchenDrawer1',2.57,3.41],['kitchenBin',3.439,3.895]])if(state[k+'Anim']>.03)rects.push([2.93-(k==='kitchenBin'?.28:.34)*state[k+'Anim'],2.96,z0,z1]);
 for(const [k,hx,hz,len,sign] of [['kitchenFridgeLower',2.795,4.625,.69,1],['kitchenFridgeUpper',2.795,4.625,.69,1]])if(state['anim_'+k]>.03){const a=1.24*state['anim_'+k],dx=-len*Math.sin(a),dz=-sign*len*Math.cos(a),t=Math.max(0,Math.min(1,((x-hx)*dx+(z-hz)*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-hx-t*dx,z-hz-t*dz)<.12)return false;}return !rects.some(q=>x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r);}
 function clearPoint(x,z){if(x<.13||x>WORLD_W-.13||z<D+.23||z>END-.13)return false;if(doorDist(x,z,'B')<.145)return false;const inDoor=x>2.15&&x<2.65;if(z>ENTRY_B){if(x>W-.13||z<ENTRY_B+.13&&!inDoor)return false;return clearD(x,END-z,oppositeState);}if(z>ENTRY_B-.23&&!inDoor)return false;return true;}
 function hideOverview(g){return overview&&(/^B:outdoor/.test(g)||['windowFrame','windowFixed','windowSlide','ceiling','leftwall','rightwall','windowwall','entrywall','bathwalls','hallwalls','hallceiling'].includes(g.replace(/^[ABCD]:/,'')));}
@@ -1035,7 +1052,7 @@ const map=document.getElementById('map'), mc=map.getContext('2d');
 function drawMap(){const s=24,ox=12,oz=12-D*s;mc.clearRect(0,0,map.width,map.height);
 function r(x,z,w,d,c,b=false){mc.fillStyle=c;mc.fillRect(ox+x*s,oz+(b?END-z-d:z)*s,w*s,d*s);}
 r(0,D,WORLD_W,ENTRY_B-D,'#c9c0b3');
-for(const id of doors){const b=id==='B',st=b?oppositeState:aState;const R=(x,z,w,d,c)=>r(x,z,w,d,c,b);R(0,0,W,D,'#e8dfd0');R(0,2.94,1.83,1.73,'#aebdb6');R(.92,0,1.4,.05,'#8bbdc7');R(.02,.98,1.38,1.88,'#36383c');R(0,0,.50,.975,'#302a27');R(1.83,1.035,.115,1.83,'#956f4e');R(1.42,2.415,.41,.45,'#302a27');R(2.48,.72,1.08,1.80,'#252728');R(3,.025,.56,.675,'#cdb38f');if(st.chairAnim>.03){R(3.002-.66*st.chairAnim,.08,.53,.56,'#cdb38f');R(3.04-.66*st.chairAnim,.135,.39,.45,'#4a4d4c');R(2.9875-.66*st.chairAnim,.05,.035,.62,'#a78b64');}R(2.94,2.55,.62,1.36,'#e6dfd1');R(2.985,2.63,.52,.30,'#202426');R(3.075,3.43,.34,.40,'#aeb4b3');if(st.kitchenFryerWork)R(3.085,3.04,.34,.28,'#272b2c');if(st.kitchenTableAnim>.03)R(2.93-.40*st.kitchenTableAnim,2.94,.40*st.kitchenTableAnim,.48,'#e6dfd1');R(2.80,3.93,.72,.70,'#a3afb0');mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+(b?ENTRY_B:0)*s,W*s,D*s);mc.font='bold 9px system-ui';mc.fillStyle='#3d473b';mc.fillText(unitName(id),ox+1.15*s,oz+(b?END-.2:.3)*s);const p=doorPose(id);mc.beginPath();mc.moveTo(ox+p.x*s,oz+p.z*s);mc.lineTo(ox+(p.x-.76*Math.cos(p.a))*s,oz+(p.z+.76*Math.sin(p.a))*s);mc.strokeStyle='#805b36';mc.stroke();}
+for(const id of doors){const b=id==='B',st=b?oppositeState:aState;const R=(x,z,w,d,c)=>r(x,z,w,d,c,b);R(0,0,W,D,'#e8dfd0');R(0,2.94,1.83,1.73,'#aebdb6');R(.92,0,1.4,.05,'#8bbdc7');R(.02,.98,1.38,1.88,'#36383c');R(0,0,.50,.975,'#302a27');R(1.83,1.035,.115,1.83,'#956f4e');R(1.42,2.415,.41,.45,'#302a27');R(2.48,.72,1.08,1.80,'#252728');R(3,.025,.56,.675,'#cdb38f');if(st.chairAnim>.03){R(3.002-.66*st.chairAnim,.08,.53,.56,'#cdb38f');R(3.04-.66*st.chairAnim,.135,.39,.45,'#4a4d4c');R(2.9875-.66*st.chairAnim,.05,.035,.62,'#a78b64');}R(2.94,2.55,.62,1.36,'#e6dfd1');R(2.985,2.63,.52,.30,'#202426');R(3.075,3.43,.34,.40,'#aeb4b3');if(st.kitchenFryerWork)R(3.085,3.04,.34,.28,'#272b2c');R(2.94,3.898,.61,.012,'#b5aa99');if(st.kitchenTableAnim>.03)R(2.93-.40*st.kitchenTableAnim,2.57,.40*st.kitchenTableAnim,.84,'#e6dfd1');R(2.80,3.93,.72,.70,'#a3afb0');mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+(b?ENTRY_B:0)*s,W*s,D*s);mc.font='bold 9px system-ui';mc.fillStyle='#3d473b';mc.fillText(unitName(id),ox+1.15*s,oz+(b?END-.2:.3)*s);const p=doorPose(id);mc.beginPath();mc.moveTo(ox+p.x*s,oz+p.z*s);mc.lineTo(ox+(p.x-.76*Math.cos(p.a))*s,oz+(p.z+.76*Math.sin(p.a))*s);mc.strokeStyle='#805b36';mc.stroke();}
 mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+D*s,WORLD_W*s,(ENTRY_B-D)*s);mc.fillStyle='#3d473b';mc.fillText('Corredor',ox+28,oz+(D+.8)*s);const x=ox+eye[0]*s,z=oz+eye[2]*s;mc.fillStyle='#974a2c';mc.beginPath();mc.arc(x,z,3.5,0,Math.PI*2);mc.fill();mc.beginPath();mc.moveTo(x,z);mc.lineTo(x+Math.sin(yaw)*11,z+Math.cos(yaw)*11);mc.strokeStyle='#974a2c';mc.stroke();}
 
 // CPU depth-buffer renderer: correct occlusion even without WebGL.
@@ -1082,10 +1099,10 @@ function actionFor(group){const door=/^door([ABCD])$/.exec(group);if(door){const
  if(k==='kitchenFryerWorkBody')return make('kitchenFryerMove','Guardar Air Fryer no nicho',()=>{if(state.kitchenAirFryer||state.kitchenFryerBasket||state.kitchenFryerBasketAnim>.03){setDesc('Desligue a Air Fryer e feche o cesto antes de guardar.');return;}state.kitchenFryerWork=false;});
  if(k==='kitchenFryerWorkPanel'||k==='kitchenFryerWorkOn')return make('kitchenAirFryer',state.kitchenAirFryer?'Desligar Air Fryer':'Ligar Air Fryer',()=>{if(!state.kitchenFryerWork||state.kitchenFryerBasket||state.kitchenFryerBasketAnim>.03){setDesc('Feche o cesto antes de ligar.');return;}state.kitchenAirFryer=!state.kitchenAirFryer;});
  if(k==='kitchenFryerWorkBasket'||k==='kitchenFryerTray')return make('kitchenFryerBasket',state.kitchenFryerBasket?'Fechar cesto':'Abrir cesto',()=>{if(state.kitchenAirFryer){setDesc('Desligue a Air Fryer primeiro.');return;}state.kitchenFryerBasket=!state.kitchenFryerBasket;});
- if(k==='kitchenTableSlide')return make('kitchenTable',state.kitchenTable?'Recolher bancada auxiliar':'Puxar bancada auxiliar',()=>{if(!state.kitchenTable&&(state.kitchenCutlery||state.kitchenCutleryAnim>.03||state.kitchenDrawer0||state.kitchenDrawer0Anim>.03||state.kitchenDrawer1||state.kitchenDrawer1Anim>.03)){setDesc('Feche os gavetões e a gaveta de talheres antes de puxar a bancada.');return;}if(!state.kitchenTable&&eye[0]>2.43&&Math.abs(END-eye[2]-3.18)<.34){setDesc('Afaste-se para puxar a bancada.');return;}state.kitchenTable=!state.kitchenTable;});
+ if(k==='kitchenTableSlide')return make('kitchenTable',state.kitchenTable?'Recolher bancada auxiliar':'Puxar bancada auxiliar',()=>{if(!state.kitchenTable&&(state.kitchenCutlery||state.kitchenCutleryAnim>.03||state.kitchenDrawer0||state.kitchenDrawer0Anim>.03||state.kitchenDrawer1||state.kitchenDrawer1Anim>.03)){setDesc('Feche os gavetões e a gaveta de talheres antes de puxar a bancada.');return;}if(!state.kitchenTable&&eye[0]>2.43&&Math.abs(END-eye[2]-2.99)<.52){setDesc('Afaste-se para puxar a bancada.');return;}state.kitchenTable=!state.kitchenTable;});
 
  if(/^kitchen(?:Hob|Hot)[01]$/.test(k)){const p='kitchenHob'+k.slice(-1);return make(p,(state[p]?'Desligar':'Ligar')+' zona '+(+k.slice(-1)+1),()=>{state[p]=!state[p];});}
- if(/^kitchen(?:Drawer[01]|Bin)$/.test(k))return make(k,(state[k]?'Recolher ':'Abrir ')+(k==='kitchenBin'?'lixeira':k==='kitchenDrawer1'?'gavetão de panelas':'gavetão de frigideiras'),()=>{if(k!=='kitchenBin'&&!state[k]&&(state.kitchenTable||state.kitchenTableAnim>.03)){setDesc('Recolha a bancada auxiliar primeiro.');return;}const z=k==='kitchenBin'?3.675:2.99,span=k==='kitchenBin'?.32:.52;if(!state[k]&&eye[0]>2.50&&Math.abs(END-eye[2]-z)<span){setDesc('Afaste-se para abrir.');return;}state[k]=!state[k];});
+ if(/^kitchen(?:Drawer[01]|Bin)$/.test(k))return make(k,(state[k]?'Recolher ':'Abrir ')+(k==='kitchenBin'?'lixeira':k==='kitchenDrawer1'?'gavetão de panelas':'gavetão de frigideiras'),()=>{if(k!=='kitchenBin'&&!state[k]&&(state.kitchenTable||state.kitchenTableAnim>.03)){setDesc('Recolha a bancada auxiliar primeiro.');return;}const z=k==='kitchenBin'?3.667:2.99,span=k==='kitchenBin'?.32:.52;if(!state[k]&&eye[0]>2.50&&Math.abs(END-eye[2]-z)<span){setDesc('Afaste-se para abrir.');return;}state[k]=!state[k];});
  if(dHinges[k]){const prop='door_'+k;return make(k,state[prop]?'Fechar esta porta':'Abrir esta porta',()=>{state[prop]=!state[prop];updateToggleButtons();});}
  if(/^bedLid\d+$/.test(k)||k==='bedBase')return make('bed',(state.bed)?'Fechar cama baú':'Abrir cama baú',toggleBedBox);
  if(/^bedUpper\d+$/.test(k)||/^cabLeft|^cabCross|^bedCab|^backCab/.test(k))return make('bedUpper',(state.bedUpper)?'Fechar armários do quarto':'Abrir armários do quarto',toggleBedUpper);
