@@ -305,12 +305,71 @@ groups=fourth;current='furniture';
 const oak='#cdb38f',greige='#c3b6a5',black='#202222',walnut='#79513c',sage='#9d8f80';
 function upper(x,z,w,d,side,id,control,y0=1.97,y1=2.57){let y=(y0+y1)/2,h=y1-y0,f=x+side*(w/2+.012);for(let yy of [y0+.014,y1-.014])box(x,yy,z,w,.028,d,oak,1);for(let zz of [z-d/2+.013,z+d/2-.013])box(x,y,zz,w,h,.026,oak,1);box(x-side*(w/2-.014),y,z,.028,h,d,oak,1);box(x,y,z,w-.04,.024,d-.045,oak,1);current=id;faceX(f,y,z,h-.03,d-.018,greige,1);box(f+side*.017,y0+.06,z,.012,.016,d*.65,'#8b857a',5);dHinges[id]={x:f,z:z-d/2+.009,sign:side===-1?-1:1,control};current='furniture';}
 // Full-height 1.83 m partition: solid wall, backing and slats reach the 2.70 m ceiling.
-current='partition';box(1.865,H/2,1.95,.07,H,1.83,'#c9b79f',2);box(1.905,H/2,1.95,.018,H,1.83,walnut,1);for(let z=1.055;z<2.865;z+=.055)box(1.925,H/2,z,.018,H,.035,'#694b38',1);
+current='partition';box(1.865,H/2,1.95,.07,H,1.83,'#c9b79f',2);box(1.905,H/2,1.95,.018,H,1.83,'#76543b',1);for(let z=1.055;z<2.865;z+=.055)box(1.925,H/2,z,.018,H,.035,'#956f4e',1);
 {const before=new Map([...fourth].map(([k,a])=>[k,a.length]));
 current='tvFrame';RB(1.952,1.38,1.78,.048,.656,1.13,.012,black,5);
 current='tvLiving';box(1.979,1.38,1.78,.009,.623,1.107,'#1c2528',5);current='tvBed';box(1.979,1.38,1.78,.009,.623,1.107,'#456c70',4);
-current='furniture';RB(2.036,2.115,1.78,.22,.03,1.24,.008,oak,1);RB(2.032,2.285,1.34,.15,.30,.275,.009,'white',5);cyl(2.112,2.31,1.34,.058,.004,black,5);RB(2.032,2.17,1.72,.10,.085,.16,.008,'white',5);RB(2.035,2.23,2.20,.045,.19,.16,.008,black,5);box(2.062,2.23,2.20,.008,.15,.12,'#c4b7a1',2);
-current='ledTV';box(2.01,2.099,1.78,.008,.002,1.18,'#ffe0a5',4);
+// Existing upper media shelf, 124 x 32 cm, dark wood. No additional shelf.
+const mediaTop=2.13,mediaWood='#302a27';
+current='mediaShelf';RB(2.094,2.11,1.78,.32,.04,1.24,.004,mediaWood,1);
+// Horizontal Series S Robot White: 275 x 151 x 65 mm, front points +X.
+const xbX=2.112,xbZ=1.78,xbY=mediaTop+.0325,xbFront=xbX+.0755,xbTop=mediaTop+.065;
+current='xboxBody';RB(xbX,xbY,xbZ,.151,.065,.275,.003,'#eeeef0',5);
+for(const x of [xbX-.052,xbX+.052])for(const z of [xbZ-.108,xbZ+.108])box(x,mediaTop+.001,z,.015,.002,.021,'#c4c5c6',5);
+current='xboxVent';cyl(xbX,xbTop+.0009,xbZ+.060,.067,.0018,'#17191b',5,.067,48);
+for(let i=-10;i<=10;i++)for(let j=-10;j<=10;j++){const dx=i*.0058,dz=j*.0058;if(dx*dx+dz*dz<.061*.061)cyl(xbX+dx,xbTop+.002,xbZ+.060+dz,.00155,.0008,'#343739',5,.00155,6);}
+current='xboxBody';
+// Vent holes on both end faces, represented by recessed dark perforations.
+for(const side of [-1,1])for(let row=0;row<7;row++)for(let k=0;k<23;k++)box(xbX-.064+k*.0058,mediaTop+.010+row*.0072,xbZ+side*.1378,.0023,.0024,.0007,'#93989b',5);
+current='xboxPower';ell(xbFront+.0008,xbY,xbZ+.114,.0013,.009,.009,'#d0d2d3',5);
+for(const sign of [-1,1])beam([xbFront+.002,xbY-.005,xbZ+.114-sign*.004],[xbFront+.002,xbY+.005,xbZ+.114+sign*.004],.00085,'#62676a',5);
+current='xboxBody';RB(xbFront+.001,mediaTop+.014,xbZ-.112,.002,.006,.013,.0006,'#454a4c',5);box(xbFront+.0022,mediaTop+.014,xbZ-.112,.001,.0018,.008,'#99a0a3',5);ell(xbFront+.001,mediaTop+.014,xbZ-.092,.001,.003,.003,'#b8bcbf',5);
+// Rear connectors face wall, no optical disc slot.
+for(const [z,w,h] of [[-.109,.018,.008],[-.077,.015,.008],[-.046,.015,.008],[-.012,.018,.01],[.025,.026,.007],[.073,.018,.008]])box(xbX-.076,xbY,xbZ+z,.001,w*.0+h,w,'#464b50',5);
+// Compact two-controller dock, two white controllers in separate cradles.
+const dockX=2.088,dockZ=2.216,dockY=mediaTop+.017;
+current='xboxDock';RB(dockX,dockY,dockZ,.152,.034,.33,.009,'#28292b',5);
+for(const z of [dockZ-.081,dockZ+.081]){
+ RB(dockX,mediaTop+.043,z,.087,.024,.125,.012,'#3c3d3f',5);
+ box(dockX+.073,mediaTop+.019,z,.002,.004,.018,'#a0a3a1',5);
+}
+function controller(z,id){
+ current=id;const x=dockX-.002,y=mediaTop+.106;
+ // Face outward and slightly upward; body, rounded handles and shoulders.
+ RB(x,y,z,.046,.079,.137,.019,'#eeeef0',5);
+ for(const sign of [-1,1]){
+  ell(x-.002,y-.032,z+sign*.054,.027,.046,.027,'#ededee',5,sign*.14);
+  RB(x-.004,y+.041,z+sign*.048,.042,.020,.038,.006,'#323537',5);
+  RB(x-.019,y+.029,z+sign*.049,.020,.026,.033,.007,'#202326',5);
+ }
+ // Offset analog sticks, textured caps, hybrid D-pad, ABXY, menu and Xbox button.
+ for(const [dy,dz] of [[.012,-.041],[-.017,.022]]){
+  ell(x+.026,y+dy,z+dz,.005,.012,.012,'#25272a',5);ell(x+.032,y+dy,z+dz,.006,.009,.009,'#151719',5);
+  for(let i=0;i<8;i++){const t=i*Math.PI/4;ell(x+.036,y+dy+.006*Math.cos(t),z+dz+.006*Math.sin(t),.0009,.0011,.0011,'#4c4e50',5);}
+ }
+ ell(x+.025,y-.017,z-.025,.004,.012,.012,'#242628',5);box(x+.030,y-.017,z-.025,.003,.005,.019,'#3b3d40',5);box(x+.031,y-.017,z-.025,.003,.019,.005,'#3b3d40',5);
+ for(const [dy,dz,c] of [[.025,.043,'#d3b95b'],[.004,.043,'#65aa68'],[.014,.054,'#bf5558'],[.014,.032,'#638fc9']])ell(x+.027,y+dy,z+dz,.004,.005,.005,c,5);
+ for(const dz of [-.012,0,.012])ell(x+.026,y-.002,z+dz,.003,.003,.003,'#616365',5);
+ ell(x+.026,y+.029,z,.004,.008,.008,'#dedfe0',5);
+ for(const sign of [-1,1])beam([x+.031,y+.025,z-sign*.0035],[x+.031,y+.033,z+sign*.0035],.0007,'#55595a',5);
+}
+controller(dockZ-.081,'xboxController0');controller(dockZ+.081,'xboxController1');
+// Small 18 x 22 cm portrait frame, layered mat, illustrated landscape and rear easel.
+const photoZ=1.29,photoY=mediaTop+.112,photoX=2.045;
+current='mediaPhoto';RB(photoX,photoY,photoZ,.024,.22,.18,.002,'#242426',1);
+box(photoX+.013,photoY,photoZ,.003,.196,.156,'#e5ded2',2);
+box(photoX+.015,photoY,photoZ,.001,.164,.124,'#a8a5a1',2);
+const fx=photoX+.016,py=photoY-.082,pz=photoZ-.062;
+function photoQuad(y0,y1,z0,z1,c){quad([fx,y0,z1],[fx,y0,z0],[fx,y1,z0],[fx,y1,z1],c,2);}
+photoQuad(py+.075,py+.164,pz,pz+.124,'#d0a783');photoQuad(py,py+.075,pz,pz+.124,'#66736b');
+ell(fx+.001,py+.122,pz+.082,.0004,.014,.014,'#f0d7a2',2);
+tri([fx+.002,py+.048,pz+.124],[fx+.002,py+.048,pz],[fx+.002,py+.120,pz+.035],'#7e8177',2);
+tri([fx+.003,py+.030,pz+.124],[fx+.003,py+.030,pz+.017],[fx+.003,py+.104,pz+.099],'#565f59',2);
+photoQuad(py,py+.027,pz,pz+.124,'#4d625f');
+for(const z of [photoZ-.077,photoZ+.077])box(photoX+.016,photoY,z,.004,.208,.008,'#35302d',1);
+for(const y of [photoY-.104,photoY+.104])box(photoX+.016,y,photoZ,.004,.008,.162,'#35302d',1);
+beam([photoX-.013,photoY+.023,photoZ],[photoX-.057,mediaTop+.004,photoZ],.006,'#383431',1);
+current='ledTV';box(2.01,2.089,1.78,.008,.002,1.18,'#ffe0a5',4);
 
 for(const [k,a] of fourth){for(let i=before.get(k)||0;i<a.length;i+=8)a[i+2]+=-0.16;}}
 {const before=new Map([...fourth].map(([k,a])=>[k,a.length]));
@@ -782,7 +841,7 @@ const map=document.getElementById('map'), mc=map.getContext('2d');
 function drawMap(){const s=24,ox=12,oz=12-D*s;mc.clearRect(0,0,map.width,map.height);
 function r(x,z,w,d,c,b=false){mc.fillStyle=c;mc.fillRect(ox+x*s,oz+(b?END-z-d:z)*s,w*s,d*s);}
 r(0,D,WORLD_W,ENTRY_B-D,'#c9c0b3');
-for(const id of doors){const b=id==='B',st=b?oppositeState:aState;const R=(x,z,w,d,c)=>r(x,z,w,d,c,b);R(0,0,W,D,'#e8dfd0');R(0,2.94,1.83,1.73,'#aebdb6');R(.92,0,1.4,.05,'#8bbdc7');R(.02,.98,1.38,1.88,'#36383c');R(0,0,.50,.975,'#302a27');R(1.83,1.035,.115,1.83,'#79513c');R(1.42,2.415,.41,.45,'#302a27');R(2.48,.72,1.08,1.80,'#252728');R(3,.025,.56,.675,'#cdb38f');if(st.chairAnim>.03){R(3.002-.66*st.chairAnim,.08,.53,.56,'#cdb38f');R(3.04-.66*st.chairAnim,.135,.39,.45,'#4a4d4c');R(2.9875-.66*st.chairAnim,.05,.035,.62,'#a78b64');}R(2.94,2.55,.62,1.36,'#cdb38f');R(2.80,3.93,.72,.70,'#a3afb0');mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+(b?ENTRY_B:0)*s,W*s,D*s);mc.font='bold 9px system-ui';mc.fillStyle='#3d473b';mc.fillText(unitName(id),ox+1.15*s,oz+(b?END-.2:.3)*s);const p=doorPose(id);mc.beginPath();mc.moveTo(ox+p.x*s,oz+p.z*s);mc.lineTo(ox+(p.x-.76*Math.cos(p.a))*s,oz+(p.z+.76*Math.sin(p.a))*s);mc.strokeStyle='#805b36';mc.stroke();}
+for(const id of doors){const b=id==='B',st=b?oppositeState:aState;const R=(x,z,w,d,c)=>r(x,z,w,d,c,b);R(0,0,W,D,'#e8dfd0');R(0,2.94,1.83,1.73,'#aebdb6');R(.92,0,1.4,.05,'#8bbdc7');R(.02,.98,1.38,1.88,'#36383c');R(0,0,.50,.975,'#302a27');R(1.83,1.035,.115,1.83,'#956f4e');R(1.42,2.415,.41,.45,'#302a27');R(2.48,.72,1.08,1.80,'#252728');R(3,.025,.56,.675,'#cdb38f');if(st.chairAnim>.03){R(3.002-.66*st.chairAnim,.08,.53,.56,'#cdb38f');R(3.04-.66*st.chairAnim,.135,.39,.45,'#4a4d4c');R(2.9875-.66*st.chairAnim,.05,.035,.62,'#a78b64');}R(2.94,2.55,.62,1.36,'#cdb38f');R(2.80,3.93,.72,.70,'#a3afb0');mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+(b?ENTRY_B:0)*s,W*s,D*s);mc.font='bold 9px system-ui';mc.fillStyle='#3d473b';mc.fillText(unitName(id),ox+1.15*s,oz+(b?END-.2:.3)*s);const p=doorPose(id);mc.beginPath();mc.moveTo(ox+p.x*s,oz+p.z*s);mc.lineTo(ox+(p.x-.76*Math.cos(p.a))*s,oz+(p.z+.76*Math.sin(p.a))*s);mc.strokeStyle='#805b36';mc.stroke();}
 mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+D*s,WORLD_W*s,(ENTRY_B-D)*s);mc.fillStyle='#3d473b';mc.fillText('Corredor',ox+28,oz+(D+.8)*s);const x=ox+eye[0]*s,z=oz+eye[2]*s;mc.fillStyle='#974a2c';mc.beginPath();mc.arc(x,z,3.5,0,Math.PI*2);mc.fill();mc.beginPath();mc.moveTo(x,z);mc.lineTo(x+Math.sin(yaw)*11,z+Math.cos(yaw)*11);mc.strokeStyle='#974a2c';mc.stroke();}
 
 // CPU depth-buffer renderer: correct occlusion even without WebGL.
