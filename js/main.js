@@ -348,7 +348,7 @@ box(pcR-.008,pcBottom+pcH/2,pcZ,.016,pcH,pcW,'#e9eae6',5);box(pcX,pcBottom+pcH/2
 for(const x of [pcL+.008,pcR-.008])for(const z of [pcF+.008,pcB-.008])box(x,pcBottom+pcH/2,z,.016,pcH,.016,'#f5f5f0',5);
 for(const y of [pcBottom+.014,pcTop-.014]){box(pcL+.008,y,pcZ,.016,.016,pcW,'#f5f5f0',5);box(pcX,y,pcF+.008,pcD,.016,.016,'#f5f5f0',5);}
 current='pcGlass';quad([pcL+.005,pcBottom+.025,pcF+.016],[pcL+.005,pcBottom+.025,pcB-.016],[pcL+.005,pcTop-.025,pcB-.016],[pcL+.005,pcTop-.025,pcF+.016],'#e4f1f4',7);
-quad([pcL+.016,pcBottom+.025,pcF+.005],[pcR-.016,pcBottom+.025,pcF+.005],[pcR-.016,pcTop-.025,pcF+.005],[pcL+.016,pcTop-.025,pcF+.005],'#e4f1f4',7);
+quad([pcR-.016,pcBottom+.025,pcF+.005],[pcL+.016,pcBottom+.025,pcF+.005],[pcL+.016,pcTop-.025,pcF+.005],[pcR-.016,pcTop-.025,pcF+.005],'#e4f1f4',7);
 current='pcHardware';box(pcR-.030,pcBottom+.205,pcZ,.014,.235,.205,'#303837',5);box(pcR-.048,pcBottom+.235,pcZ+.04,.022,.055,.055,'#a1aaa7',5);
 for(let z of [pcZ-.055,pcZ-.035])box(pcR-.050,pcBottom+.23,z,.018,.095,.012,'#202625',5);
 box(pcX+.005,pcBottom+.102,pcZ,.27,.039,.15,'#3b4243',5);for(let x of [pcX-.072,pcX+.045])cyl(x,pcBottom+.124,pcZ,.039,.006,'#252b2d',5);
@@ -364,12 +364,17 @@ for(const [fy,fz] of [[pcBottom+.135,pcB-.073],[pcBottom+.267,pcB-.073]]){
 current='pcPower';RB(pcL-.002,pcTop-.029,pcF+.04,.008,.022,.022,.003,'#8a918d',5);box(pcL-.007,pcTop-.029,pcF+.04,.002,.009,.009,'#e4e7e6',5);
 current='pcPowerLight';box(pcL-.008,pcTop-.029,pcF+.04,.002,.005,.005,'#ffffff',4);
 current='pcCase';for(let z of [pcF+.080,pcF+.105,pcF+.130])box(pcL-.002,pcTop-.029,z,.005,.009,.015,'#41494b',5);
+// Mirror the complete aquarium chassis in Z so the secondary glass is on
+// the seated user's left in the final mirrored B unit. Preserve outward normals/winding.
+for(const [key,data] of [...fourth])if(/^pc(?:Case|Glass|Hardware|Fans|FanLight|Power|PowerLight)\|/.test(key)){
+ const corrected=[];for(let i=0;i<data.length;i+=24)for(const off of [0,16,8]){const j=i+off;corrected.push(data[j],data[j+1],2*pcZ-data[j+2],data[j+3],data[j+4],-data[j+5],data[j+6],data[j+7]);}fourth.set(key,corrected);
+}
 // Wireless compact keyboard, sculpted mouse and graphite mat.
 current='mousepad';RB(3.123,deskY+.0025,dz,.225,.005,.565,.003,'#292a2b',3);
-current='keyboard';RB(3.13,deskY+.016,dz-.07,.145,.022,.365,.006,'#343638',5);
-for(let row=0;row<5;row++)for(let k=0;k<15;k++){if(row===4&&k>=4&&k<=9)continue;box(3.074+row*.026,deskY+.030,dz-.07-.166+k*.0235,.021,.006,.020,'#232527',5);}
-box(3.178,deskY+.030,dz-.07-.166+6.5*.0235,.021,.006,.138,'#232527',5);
-current='mouse';RB(3.128,deskY+.025,dz+.215,.112,.047,.067,.022,'#343638',5);box(3.095,deskY+.049,dz+.215,.045,.003,.003,'#18191a',5);RB(3.103,deskY+.051,dz+.215,.020,.010,.010,.004,'#161819',5);
+current='keyboard';RB(3.13,deskY+.016,dz+.07,.145,.022,.365,.006,'#343638',5);
+for(let row=0;row<5;row++)for(let k=0;k<15;k++){if(row===4&&k>=4&&k<=9)continue;box(3.074+row*.026,deskY+.030,dz+.07-.166+k*.0235,.021,.006,.020,'#232527',5);}
+box(3.178,deskY+.030,dz+.07-.166+6.5*.0235,.021,.006,.138,'#232527',5);
+current='mouse';RB(3.128,deskY+.025,dz-.215,.112,.047,.067,.022,'#343638',5);box(3.161,deskY+.049,dz-.215,.045,.003,.003,'#18191a',5);RB(3.153,deskY+.051,dz-.215,.020,.010,.010,.004,'#161819',5);
 current='deskSlide';RB(3.26,.702,dz,.51,.028,.59,.008,officeWood,1);
 current='seatSlide';RB(3.005,.390,dz,.035,.746,.62,.006,officeIvory,1);RB(3.028,.603,dz,.018,.30,.52,.009,'#454746',3);
 box(3.235,.225,dz,.39,.33,.45,officeWood,1);RB(3.235,.418,dz,.39,.060,.45,.014,'#4a4d4c',3);

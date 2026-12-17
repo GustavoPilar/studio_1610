@@ -111,3 +111,7 @@ A abertura original de 140 × 150 cm e peitoril de 70 cm foram mantidos. Esquadr
 ## Setup AOC / Galaxy Glass
 
 Bancada de 67 × 55 cm, extensão e estrutura em #302A27, frente da cadeira retrátil #DDD3C7 e ripado escuro de 67 cm. Fitas lineares COB de 8 × 2 mm sob prateleiras do escritório, TV, cozinha e quarto, luz quente; spots de teto preservados como luminárias distintas. Monitor AOC 24G2E1 com corpo 539 × 322,1 × 47,2 mm e altura com base de 421 mm, base X estilizada, detalhes vermelho/preto. Gabinete Rise Mode Galaxy Glass M Mini RM-GA-GGMN-FW, 348 × 280 × 377 mm, vidro frontal e lateral semitransparente, componentes internos ilustrativos e dois fans brancos ilustrativos. PC e monitor independentes; monitor ligado sem PC mostra ausência de sinal. Teclado e mouse sem fio detalhados, mousepad grafite 56,5 × 22,5 cm. Mesa lateral do sofá removida incluindo suporte. Especificações: https://aoc.portaltpv.com.br/produto/24g2e1 e https://www.risemode.com/p/gabinete-galaxy-glass-m-mini-white. Modelos procedurais aproximados; quantidade e disposição de fans não confirmadas. Não altera medidas dos móveis ou do ambiente.
+
+### Correção de orientação do setup
+
+Vidro lateral do gabinete à esquerda de quem está sentado de frente para o monitor; frente transparente preservada. Chassi, componentes, fans e painel de acionamento espelhados em conjunto, com normais e winding corrigidos. Mouse à direita do teclado, scroll voltado para o monitor, teclado reposicionado no mesmo mousepad. Dimensões e controles independentes mantidos.
