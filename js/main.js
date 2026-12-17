@@ -511,13 +511,12 @@ const faucet=[];for(let i=0;i<=16;i++){const t=i*Math.PI/16;faucet.push([3.39+.1
 beam([3.49,.97,sz],faucet[0],.012,steel,5);for(let i=1;i<faucet.length;i++)beam(faucet[i-1],faucet[i],.012,steel,5);beam(faucet[16],[3.29,1.085,sz],.012,steel,5);cyl(3.29,1.082,sz,.013,.014,'#6f7979',5);
 beam([3.49,1.00,sz+.018],[3.49,1.00,sz+.069],.008,steel,5);
 current='kitchenWater';cyl(3.29,.937,sz,.0045,.276,'#a9d4df',7);for(let i=0;i<3;i++)cyl(3.29,.803+i*.004,sz,.014+i*.006,.001,'#badce0',7);
-// Dedicated cutting-board holder at the kitchen-facing end of the teak divider,
-// below the three existing pictures, preserving the aisle and photo gallery.
-current='kitchenBoardRack';RB(1.948,.73,2.54,.010,.46,.46,.004,kd,1);
-for(const z of [2.315,2.765])RB(1.968,.73,z,.040,.44,.012,.003,kd,1);
-RB(1.968,.503,2.54,.040,.018,.46,.004,kd,1);
-current='kitchenBoardStored';RB(1.969,.73,2.54,.020,.44,.44,.008,'#a9784f',1);
-for(const z of [2.345,2.735])box(1.980,.73,z,.001,.39,.003,'#6e4930',1);
+// Board on the kitchen-facing (+Z local) face of the narrow sofa/kitchen divider.
+current='kitchenBoardRack';RB(3.275,1.43,2.556,.46,.46,.010,.004,kd,1);
+for(const x of [3.05,3.50])RB(x,1.43,2.576,.012,.44,.040,.003,kd,1);
+RB(3.275,1.203,2.576,.46,.018,.040,.004,kd,1);
+current='kitchenBoardStored';RB(3.275,1.43,2.577,.44,.44,.020,.008,'#a9784f',1);
+for(const x of [3.08,3.47])box(x,1.43,2.588,.003,.39,.001,'#6e4930',1);
 current='kitchenBoardCover';RB(3.25,.969,sz,.44,.020,.44,.008,'#a9784f',1);for(let z of [2.685,3.075])box(3.25,.980,z,.39,.001,.003,'#6e4930',1);
 // Lower drawers and concealed pull-out waste container. All fronts independent.
 function kitchenDrawer(id,y,z,h,w,bin=false){
@@ -532,7 +531,28 @@ function kitchenDrawer(id,y,z,h,w,bin=false){
 // Keep the existing pull-out bin in its own half of the sink module.
 kitchenDrawer('kitchenBin',.445,3.05,.43,.315,true);
 current='kitchenCase';box(3.26,.43,2.88,.57,.52,.018,kt,1);
-faceX(2.963,.823,sz,.085,.64,kt,1);
+// Shallow U-shaped cutlery drawer, below counter and above auxiliary table.
+// Front strip remains in front of sink; side wings avoid bowl and drain.
+current='kitchenCutlery';
+RB(2.963,.833,sz,.023,.106,.64,.004,kt,1);handleX(2.94,.852,sz,.30);
+box(3.011,.786,sz,.072,.012,.61,ki,1);
+for(const z of [2.607,3.153]){
+ box(3.212,.786,z,.33,.012,.084,ki,1);
+ for(const zz of [z-.039,z+.039])box(3.212,.813,zz,.33,.042,.008,ki,1);
+ box(3.372,.813,z,.010,.042,.084,ki,1);
+}
+box(3.045,.808,sz,.008,.036,.45,ki,1);
+for(const z of [2.78,2.96])box(3.011,.809,z,.069,.040,.008,kd,1);
+// Three front compartments, two long side pockets, with recognizable utensils.
+for(const [z,len,kind] of [[2.69,.14,'fork'],[2.87,.15,'spoon'],[3.055,.14,'knife']]){
+ const x=3.012,y=.805,z0=z-len/2,z1=z+len/2;
+ beam([x,y,z0],[x,y,z1-.042],.004,steel,5);
+ if(kind==='spoon')ell(x,y,z1-.019,.016,.004,.025,steel,5);
+ else if(kind==='fork'){box(x,y,z1-.035,.030,.005,.018,steel,5);for(const xx of [-.011,-.0037,.0037,.011])beam([x+xx,y,z1-.033],[x+xx,y,z1-.004],.002,steel,5);}
+ else RB(x,y,z1-.030,.019,.005,.056,.002,steel,5);
+}
+for(const z of [2.607,3.153]){RB(3.11,.805,z,.093,.014,.022,.006,kd,5);RB(3.245,.805,z,.175,.005,.025,.002,steel,5);}
+
 current='kitchenPotDoor';faceX(2.963,.431,2.72,.505,.306,kt,1);handleX(2.94,.648,2.72,.15);
 dHinges.kitchenPotDoor={x:2.963,z:2.568,sign:-1,control:'pots'};
 current='kitchenPots';
@@ -575,20 +595,34 @@ function kitchenUpper(z0,z1,id,y0=1.97,y1=2.57,x0=3.18,x1=3.55){
  current='kitchenUpperCase';let z=(z0+z1)/2,d=z1-z0,x=(x0+x1)/2,w=x1-x0,h=y1-y0,y=(y0+y1)/2;
  for(const yy of [y0+.009,y1-.009])box(x,yy,z,w,.018,d,kt,1);
  for(const zz of [z0+.009,z1-.009])box(x,y,zz,w,h,.018,kt,1);box(x1-.009,y,z,.018,h,d,ki,1);
- box(x,y,z,w-.035,.018,d-.038,ki,1);
+ current='kitchenShelf_'+id;box(x,y,z,w-.035,.018,d-.038,ki,1);for(const zz of [z0+.026,z1-.026])box(x,y-.012,zz,w-.075,.006,.008,steel,5);
  current=id;faceX(x0-.005,y,z,h-.018,d-.009,ki,1);box(x0-.022,y0+.047,z,.012,.014,d*.55,kd,1);
  dHinges[id]={x:x0-.005,z:z0+.007,sign:-1,control:'upper'};
 }
 for(const [i,z0,z1] of [[0,2.55,2.88],[1,2.88,3.22],[2,3.22,3.565],[3,3.565,3.91]])kitchenUpper(z0,z1,'kitchenCab'+i);
-current='kitchenUtensils';
-// Drip tray and removable drying rack, inside the two sink cabinets.
-for(const z of [2.715,3.05]){
- RB(3.35,2.006,z,.27,.018,.28,.005,'#747e7d',5);
- for(let j=0;j<8;j++)beam([3.235,2.036,z-.12+j*.034],[3.465,2.036,z-.12+j*.034],.003,steel,5);
- for(let j=0;j<5;j++)RB(3.36,2.13,z-.105+j*.048,.19,.18,.009,.004,'#f3eee5',2);
- for(let j=0;j<2;j++)cyl(3.35,2.34,z-.055+j*.11,.042,.10,'#d5c8b3',2);
-}
-for(const z of [3.39,3.735]){for(let j=0;j<3;j++){cyl(3.36,2.07,z-.09+j*.09,.036,.13,['#c1a675','#d4c8a9','#8d9b7e'][j],2);cyl(3.36,2.139,z-.09+j*.09,.038,.01,kd,5);}for(let j=0;j<3;j++)cyl(3.36,2.30+j*.015,z,.105,.012,'#ede7da',2);}
+// Each of the four upper cupboards has distinct contents and two usable levels.
+// 1: plates and cups; only one dish rack remains.
+current='kitchenDishes';
+const dishZ=2.715;
+RB(3.35,2.006,dishZ,.27,.018,.28,.005,'#747e7d',5);
+for(let j=0;j<8;j++)beam([3.235,2.036,dishZ-.12+j*.034],[3.465,2.036,dishZ-.12+j*.034],.003,steel,5);
+for(let j=0;j<5;j++)RB(3.36,2.13,dishZ-.105+j*.048,.19,.18,.009,.004,'#f3eee5',2);
+function cup(x,y,z,r,h,c){cyl(x,y+h/2,z,r,h,c,2,r,24);cyl(x,y+h+.001,z,r-.004,.002,'#8f8e88',2);for(let i=0;i<12;i++){const a=i*Math.PI/6,b=(i+1)*Math.PI/6;beam([x,y+h*.55+.026*Math.cos(a),z+r+.025+.025*Math.sin(a)],[x,y+h*.55+.026*Math.cos(b),z+r+.025+.025*Math.sin(b)],.004,c,2);}}
+for(const [x,z,c] of [[3.26,2.65,'#d5c8b3'],[3.40,2.65,'#f3eee5'],[3.26,2.78,'#b3bdba'],[3.40,2.78,'#ddd3c7']])cup(x,2.279,z,.034,.086,c);
+// 2 and 3: dry food, packages, jars and tins, standing on actual shelves.
+function foodPack(x,y,z,w,h,d,c,lab){RB(x,y+h/2,z,w,h,d,.005,c,2);box(x-w/2-.001,y+h*.53,z,.002,h*.45,d*.78,lab,2);for(let i=0;i<3;i++)box(x-w/2-.002,y+h*.40+i*.015,z,.001,.003,d*.48,'#6c6457',2);box(x,y+h-.006,z,w*.90,.008,d*.95,'#ded6c8',2);}
+function foodJar(x,y,z,r,h,c){cyl(x,y+h/2,z,r,h,c,2,r,24);cyl(x,y+h+.005,z,r+.002,.010,kd,5);box(x-r-.001,y+h*.50,z,.002,h*.38,r*1.4,'#e6dfd1',2);}
+current='kitchenFood1';
+foodPack(3.32,1.988,2.975,.13,.22,.13,'#d8c99e','#eee4c9');foodPack(3.33,1.988,3.125,.12,.19,.12,'#c58b61','#e7d5b0');
+foodJar(3.29,2.279,2.975,.044,.145,'#795940');foodJar(3.29,2.279,3.09,.046,.12,'#d4be8d');
+foodPack(3.44,2.279,3.08,.13,.20,.13,'#aab397','#eee7d6');
+current='kitchenFood2';
+for(const [z,c] of [[3.29,'#b7a174'],[3.39,'#d4c8a9'],[3.49,'#88977c']])foodJar(3.31,1.988,z,.037,.165,c);
+foodPack(3.32,2.279,3.30,.13,.20,.115,'#c3a174','#eee1bf');foodPack(3.32,2.279,3.46,.14,.17,.14,'#b5c2b1','#f1e9d9');
+// 4: nested bowls, reusable food containers, and lids rather than another dish rack.
+current='kitchenContainers';
+for(const [i,r] of [.11,.095,.080].entries())cyl(3.35,2.005+i*.031,3.735,r,.032,'#e9e1d4',2,r*.83,32);
+for(const z of [3.66,3.81]){RB(3.34,2.33,z,.19,.10,.125,.008,'#b7c8c0',5);RB(3.34,2.385,z,.20,.012,.13,.004,'#748980',5);}
 // Refrigerator: hollow cabinet, independent freezer/refrigerator doors and visible interior.
 const fz=4.285,fx0=2.805,fx1=3.525,flo=.015,fhi=1.865;
 current='kitchenFridgeCase';
@@ -607,6 +641,21 @@ for(const [id,y,h,zH] of [['kitchenFridgeLower',.515,.975,4.625],['kitchenFridge
 }
 current='kitchenFridgeLight';box(3.48,.96,fz,.007,.035,.18,'#f6f5df',4);box(3.48,1.80,fz,.007,.035,.18,'#f6f5df',4);
 kitchenUpper(3.925,4.645,'fridgeCab',2.02,2.57,2.82,3.525);
+// Separate cleaning storage above fridge: capped bottles in a containment tray,
+// sponges and cloths on the upper shelf (no flammable products modeled here).
+current='kitchenCleaning';
+RB(3.15,2.052,4.285,.49,.026,.59,.009,'#85918c',5);
+function cleaner(x,z,h,w,c,lab,spray=false){
+ const y=2.067;RB(x,y+(h-.045)/2,z,w,h-.045,w*.83,.012,c,5);
+ cyl(x,y+h-.025,z,w*.19,.040,c,5);cyl(x,y+h-.002,z,w*.23,.013,'#eee9df',5);
+ if(spray){RB(x-.014,y+h+.006,z,.072,.022,.032,.005,'#eee9df',5);beam([x-.047,y+h-.003,z],[x-.029,y+h-.047,z],.006,'#eee9df',5);}
+ box(x-w/2-.001,y+h*.37,z,.002,h*.32,w*.65,lab,2);
+}
+cleaner(3.06,4.08,.19,.095,'#6f9f85','#eee7d8');cleaner(3.06,4.225,.18,.105,'#c1a17a','#f3eee4');cleaner(3.06,4.375,.18,.09,'#85a7b5','#e7e9df',true);cleaner(3.06,4.52,.19,.10,'#d9c77f','#f4efe2');
+for(const [i,c] of ['#c9a75b','#8e9f78','#d5c8b3'].entries())RB(3.10,2.314+i*.026,4.09,.19,.023,.14,.005,c,3);
+for(let i=0;i<3;i++)RB(3.11,2.32+i*.025,4.30,.22,.023,.18,.008,['#c3b4a4','#ddd3c7','#98a8a3'][i],3);
+RB(3.10,2.349,4.52,.18,.10,.15,.008,'#484c4b',5);box(3.008,2.35,4.52,.002,.055,.105,'#c0b7a5',2);
+
 // Local touch switch and identical 8 x 2 mm warm COB under upper cabinets.
 current='switch_ledKitchen';RB(3.524,1.24,2.60,.003,.032,.032,.001,'#39322e',2);box(3.522,1.24,2.60,.001,.006,.006,'#77695b',2);
 current='ledKitchen';box(3.28,1.969,3.23,.008,.002,1.30,'#ffe0a5',4);
@@ -837,7 +886,7 @@ const stops=[
 for(let i=1;i<stops.length;i++){const s=stops[i];stops[i]={...s,p:[s.p[0],s.p[1],END-s.p[2]],yaw:Math.PI-s.yaw};}
 let eye=[...stops[0].p], yaw=stops[0].yaw, pitch=stops[0].pitch, overview=false, night=false, opened=false, curtainShut=false, tvMode=0, active=0, auto=false, orbit=-0.15, orbitY=1.47, zoom=10.6, drag=null, last=0, tourStart=0, transition=null, deskOpen=false, wardrobeOpen=false, tvUpperOpen=false, bedUpperOpen=false, bedBoxOpen=false, chairAnim=0, deskAnim=0, wardrobeAnim=0, tvUpperAnim=0, bedUpperAnim=0, bedBoxAnim=0;
 const doorState={A:{open:false,v:0},B:{open:false,v:0},C:{open:false,v:0},D:{open:false,v:0}}, bState={chair:false,wardrobe:false,bed:false,tv:0,chairAnim:0,wardrobeAnim:0,bedAnim:0,angle:true,angleAnim:1,upper:false,upperAnim:0,bedUpper:false,bedUpperAnim:0};
-const cState={...bState,dine:false,dineAnim:0,pantry:false,pantryAnim:0,light:true};const dState={...bState,desk:false,deskAnim:0,tray:false,trayAnim:0,monitor:false,ledSala:true,ledTV:true,ledKitchen:true,ledOffice:true,ledBedroom:true};const aState={...dState,corner:false,cornerAnim:0,dogTime:0,dogWag:0,dogLook:0,dogPetLeft:0,dogPets:0,wardOther:false,wardOtherAnim:0,linen:true,linenAnim:1,blackout:false,blackoutAnim:0,windowOpen:false,windowAnim:0,pcOn:false,kitchenTap:false,kitchenBoard:false,kitchenTable:false,kitchenTableAnim:0,kitchenOven:false,kitchenOvenDoor:false,kitchenOvenDoorAnim:0,kitchenHob0:false,kitchenHob1:false,kitchenHob2:false,kitchenHob3:false,kitchenDrawer0:false,kitchenDrawer0Anim:0,kitchenDrawer1:false,kitchenDrawer1Anim:0,kitchenBin:false,kitchenBinAnim:0,kitchenOvenDrawer:false,kitchenOvenDrawerAnim:0}, oppositeState={...aState};const cabinetIds=Object.keys(dHinges);for(const s of [aState,oppositeState])for(const k of cabinetIds){s['door_'+k]=false;s['anim_'+k]=0;}const doors=['B'];const unitName=id=>id==='B'?'1610':'';const homeState=()=>zone()==='B'?oppositeState:aState;const isSplitUnit=id=>id==='A'||id==='B';const east=id=>id==='C'||id==='D',north=id=>id==='A'||id==='D';const dControls=[['dMonitor','monitor','Monitor'],['dSala','ledSala','LED sala'],['dTV','ledTV','LED TV'],['dKitchen','ledKitchen','LED cozinha'],['dOffice','ledOffice','LED PC'],['dBedroom','ledBedroom','LED quarto']];
+const cState={...bState,dine:false,dineAnim:0,pantry:false,pantryAnim:0,light:true};const dState={...bState,desk:false,deskAnim:0,tray:false,trayAnim:0,monitor:false,ledSala:true,ledTV:true,ledKitchen:true,ledOffice:true,ledBedroom:true};const aState={...dState,corner:false,cornerAnim:0,dogTime:0,dogWag:0,dogLook:0,dogPetLeft:0,dogPets:0,wardOther:false,wardOtherAnim:0,linen:true,linenAnim:1,blackout:false,blackoutAnim:0,windowOpen:false,windowAnim:0,pcOn:false,kitchenTap:false,kitchenBoard:false,kitchenCutlery:false,kitchenCutleryAnim:0,kitchenTable:false,kitchenTableAnim:0,kitchenOven:false,kitchenOvenDoor:false,kitchenOvenDoorAnim:0,kitchenHob0:false,kitchenHob1:false,kitchenHob2:false,kitchenHob3:false,kitchenDrawer0:false,kitchenDrawer0Anim:0,kitchenDrawer1:false,kitchenDrawer1Anim:0,kitchenBin:false,kitchenBinAnim:0,kitchenOvenDrawer:false,kitchenOvenDrawerAnim:0}, oppositeState={...aState};const cabinetIds=Object.keys(dHinges);for(const s of [aState,oppositeState])for(const k of cabinetIds){s['door_'+k]=false;s['anim_'+k]=0;}const doors=['B'];const unitName=id=>id==='B'?'1610':'';const homeState=()=>zone()==='B'?oppositeState:aState;const isSplitUnit=id=>id==='A'||id==='B';const east=id=>id==='C'||id==='D',north=id=>id==='A'||id==='D';const dControls=[['dMonitor','monitor','Monitor'],['dSala','ledSala','LED sala'],['dTV','ledTV','LED TV'],['dKitchen','ledKitchen','LED cozinha'],['dOffice','ledOffice','LED PC'],['dBedroom','ledBedroom','LED quarto']];
 function zone(){return eye[0]<W&&eye[2]>ENTRY_B?'B':'hall';}
 function nearestDoor(){let best=null,dist=1.55;for(const id of doors){const d=Math.hypot(eye[0]-(2.4+(east(id)?CX:0)),eye[2]-(north(id)?D:ENTRY_B));if(d<dist){best=id;dist=d;}}return best;}
 function doorPose(id){return{x:DOOR_X+(east(id)?CX:0),z:north(id)?DOOR_Z:END-DOOR_Z,a:(north(id)?-1:1)*Math.PI*.50*doorState[id].v};}
@@ -967,7 +1016,7 @@ document.querySelectorAll('[data-move]').forEach(btn=>{ btn.onpointerdown=e=>{ e
 function clearA(x,z){return clearD(x,z,aState);}
 
 function clearB(x,z){const r=.10,rects=[[.02,1.97,1.42,2.86],[.04,1.84,.06,1.14],[2.90,3.56,.02,1.26],[2.94,3.56,1.26,2.53],[2.90,3.56,2.53,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.425],[1.83,1.90,4.15,4.67],[0,.88,3.80,4.67],[.14,.54,3.03,3.72],[.93,1.68,4.14,4.67]];return !rects.some(q=>x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r);}
-function clearD(x,z,state=dState){let r=.10,rects=[[0,.51,0,.975],[.02,1.40,.98,2.86],[1.83,1.945,1.035,2.90],[1.42,1.83,2.415,2.865],[3.00,3.56,.025,.70],[2.48,3.56,.72,2.52],[3.00,3.56,2.52,2.55],[2.90,3.56,2.55,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.425],[1.83,1.90,4.15,4.67],[0,.88,3.80,4.67],[.14,.54,3.03,3.72],[.93,1.68,4.14,4.67]];if(state.chairAnim>.03)rects.push([2.9875-.66*state.chairAnim,3.532-.66*state.chairAnim,.05,.67]);if(state.deskAnim>.03)rects.push([3.005-.15*state.deskAnim,3.52,.065,.655]);if(state.kitchenTableAnim>.03)rects.push([2.93-.40*state.kitchenTableAnim,2.96,2.58,3.18]);
+function clearD(x,z,state=dState){let r=.10,rects=[[0,.51,0,.975],[.02,1.40,.98,2.86],[1.83,1.945,1.035,2.90],[1.42,1.83,2.415,2.865],[3.00,3.56,.025,.70],[2.48,3.56,.72,2.52],[3.00,3.56,2.52,2.55],[2.90,3.56,2.55,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.425],[1.83,1.90,4.15,4.67],[0,.88,3.80,4.67],[.14,.54,3.03,3.72],[.93,1.68,4.14,4.67]];if(state.chairAnim>.03)rects.push([2.9875-.66*state.chairAnim,3.532-.66*state.chairAnim,.05,.67]);if(state.deskAnim>.03)rects.push([3.005-.15*state.deskAnim,3.52,.065,.655]);if(state.kitchenCutleryAnim>.03)rects.push([2.93-.34*state.kitchenCutleryAnim,2.98,2.56,3.20]);if(state.kitchenTableAnim>.03)rects.push([2.93-.40*state.kitchenTableAnim,2.96,2.58,3.18]);
 for(const [k,z0,z1] of [['kitchenBin',2.89,3.21],['kitchenOvenDrawer',3.28,3.84]])if(state[k+'Anim']>.03)rects.push([2.94-.28*state[k+'Anim'],2.96,z0,z1]);
 if(state.kitchenOvenDoorAnim>.03)rects.push([2.94-.50*Math.sin(1.40*state.kitchenOvenDoorAnim),2.96,3.28,3.84]);
 for(const [k,hx,hz,len,sign] of [['kitchenPotDoor',2.963,2.568,.306,-1],['kitchenFridgeLower',2.795,4.625,.69,1],['kitchenFridgeUpper',2.795,4.625,.69,1]])if(state['anim_'+k]>.03){const a=1.24*state['anim_'+k],dx=-len*Math.sin(a),dz=-sign*len*Math.cos(a),t=Math.max(0,Math.min(1,((x-hx)*dx+(z-hz)*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-hx-t*dx,z-hz-t*dz)<.12)return false;}return !rects.some(q=>x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r);}
@@ -984,7 +1033,7 @@ mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+D*s,WORLD_W*s,(ENTRY_B-D)*s);mc.fil
 // CPU depth-buffer renderer: correct occlusion even without WebGL.
 let soft=[],lastSig='',depth=null,pixels=null;
 if(!gl){for(const m of drawMeshes){const d=m.data;for(let i=0;i<d.length;i+=24){let a=d.slice(i,i+3),b=d.slice(i+8,i+11),c=d.slice(i+16,i+19);let u=b.map((v,j)=>v-a[j]),v=c.map((v,j)=>v-a[j]),n=cross(u,v),len=Math.hypot(...n);if(len<1e-10)continue;let normals=[d.slice(i+3,i+6),d.slice(i+11,i+14),d.slice(i+19,i+22)];soft.push({a,b,c,n:normalize(n),normals,center:a.map((x,j)=>(x+b[j]+c[j])/3),m});}}}
-function poseGroup(g){if(/^door[AB]$/.test(g))return doorPose(g.slice(-1));if(!/^[AB]:/.test(g))return null;const b=g.startsWith('B:'),s=b?oppositeState:aState,k=g.slice(2);let p=null;if(k==='windowSlide')p={x:0,z:0,a:0,dx:-.646*s.windowAnim};else if(k==='wardSlide')p={x:0,z:0,a:0,dz:.465*s.wardrobeAnim};else if(k==='wardFixed')p={x:0,z:0,a:0,dz:-.465*s.wardOtherAnim};else if(k==='dogTail')p={x:1.08,z:.30,a:s.dogWag};else if(k==='dogHead')p={x:1.08,z:.59,a:s.dogLook};else if(k==='kitchenTableSlide')p={x:0,z:0,a:0,dx:-.40*s.kitchenTableAnim};else if(/^kitchen(?:Drawer[01]|Bin|OvenDrawer)$/.test(k))p={x:0,z:0,a:0,dx:-.28*s[k+'Anim']};else if(k==='deskSlide')p={x:0,z:0,a:0,dx:-.15*s.deskAnim};else if(k==='seatSlide'||k==='seatCushion')p={x:0,z:0,a:0,dx:-.66*s.chairAnim};else {const h=dHinges[k];if(h)p={x:h.x,z:h.z,a:h.sign*1.24*s['anim_'+k]};}if(!p)return null;if(b)return {...p,z:END-p.z,a:-p.a,dz:-(p.dz||0)};return p;}
+function poseGroup(g){if(/^door[AB]$/.test(g))return doorPose(g.slice(-1));if(!/^[AB]:/.test(g))return null;const b=g.startsWith('B:'),s=b?oppositeState:aState,k=g.slice(2);let p=null;if(k==='windowSlide')p={x:0,z:0,a:0,dx:-.646*s.windowAnim};else if(k==='wardSlide')p={x:0,z:0,a:0,dz:.465*s.wardrobeAnim};else if(k==='wardFixed')p={x:0,z:0,a:0,dz:-.465*s.wardOtherAnim};else if(k==='dogTail')p={x:1.08,z:.30,a:s.dogWag};else if(k==='dogHead')p={x:1.08,z:.59,a:s.dogLook};else if(k==='kitchenCutlery')p={x:0,z:0,a:0,dx:-.34*s.kitchenCutleryAnim};else if(k==='kitchenTableSlide')p={x:0,z:0,a:0,dx:-.40*s.kitchenTableAnim};else if(/^kitchen(?:Drawer[01]|Bin|OvenDrawer)$/.test(k))p={x:0,z:0,a:0,dx:-.28*s[k+'Anim']};else if(k==='deskSlide')p={x:0,z:0,a:0,dx:-.15*s.deskAnim};else if(k==='seatSlide'||k==='seatCushion')p={x:0,z:0,a:0,dx:-.66*s.chairAnim};else {const h=dHinges[k];if(h)p={x:h.x,z:h.z,a:h.sign*1.24*s['anim_'+k]};}if(!p)return null;if(b)return {...p,z:END-p.z,a:-p.a,dz:-(p.dz||0)};return p;}
  function modelGroup(g){const p=poseGroup(g);if(!p)return identity;const {x,z,a}=p,c=Math.cos(a),sn=Math.sin(a);return new Float32Array([c,0,-sn,0,0,1,0,0,sn,0,c,0,x-c*x-sn*z+(p.dx||0),0,z+sn*x-c*z+(p.dz||0),1]);}
  function renderSoftware(e,target,fov,w,h){const selected=highlightedGroup();const sig=[selected,...e,...target,fov,w,h,night,opened,overview,tvMode,deskAnim.toFixed(2),wardrobeAnim.toFixed(2),tvUpperAnim.toFixed(2),bedUpperAnim.toFixed(2),bedBoxAnim.toFixed(2),chairAnim.toFixed(2),doorState.A.v,doorState.B.v,bState.chair,bState.wardrobeAnim,bState.bedAnim,bState.tv,bState.angleAnim.toFixed(3),bState.chairAnim.toFixed(3),bState.upperAnim.toFixed(3),bState.bedUpperAnim.toFixed(3),doorState.C.v,...Object.values(cState),doorState.D.v,...Object.values(dState),...Object.values(aState),...Object.values(oppositeState)].join(',');if(sig===lastSig)return;lastSig=sig;
  if(!depth||depth.length!==w*h){depth=new Float32Array(w*h);pixels=ctx.createImageData(w,h)}depth.fill(0);let arr=pixels.data;let bg=night?[37,40,39]:[164,166,159];for(let i=0;i<arr.length;i+=4){arr[i]=bg[0];arr[i+1]=bg[1];arr[i+2]=bg[2];arr[i+3]=255;}
@@ -1019,7 +1068,8 @@ function actionFor(group){const door=/^door([ABCD])$/.exec(group);if(door){const
  if(/^dog(?:Body|Head|Tail|Collar)$/.test(k))return make('dogPet','Fazer carinho no dachshund',()=>{state.dogPetLeft=4;state.dogPets++;setDesc('O dachshund gostou do carinho!');});
  if(k==='kitchenTap'||k==='kitchenWater')return make('kitchenTap',state.kitchenTap?'Fechar torneira':'Abrir torneira',()=>{if(state.kitchenBoard&&!state.kitchenTap){setDesc('Retire a tábua antes de abrir a água.');return;}state.kitchenTap=!state.kitchenTap;});
  if(k==='kitchenBoardStored'||k==='kitchenBoardCover'||k==='kitchenBoardRack')return make('kitchenBoard',state.kitchenBoard?'Retirar tábua da cuba':'Colocar tábua sobre a cuba',()=>{if(state.kitchenTap&&!state.kitchenBoard){setDesc('Feche a torneira primeiro.');return;}state.kitchenBoard=!state.kitchenBoard;});
- if(k==='kitchenTableSlide')return make('kitchenTable',state.kitchenTable?'Recolher bancada auxiliar':'Puxar bancada auxiliar',()=>{if(!state.kitchenTable&&(state.kitchenBin||state.kitchenBinAnim>.03||state.door_kitchenPotDoor||state.anim_kitchenPotDoor>.03)){setDesc('Feche o armário e a lixeira antes de puxar a bancada.');return;}if(!state.kitchenTable&&eye[0]>2.43&&Math.abs(END-eye[2]-2.88)<.40){setDesc('Afaste-se para puxar a bancada.');return;}state.kitchenTable=!state.kitchenTable;});
+ if(k==='kitchenCutlery')return make('kitchenCutlery',state.kitchenCutlery?'Fechar gaveta de talheres':'Abrir gaveta de talheres',()=>{if(!state.kitchenCutlery&&(state.kitchenTable||state.kitchenTableAnim>.03)){setDesc('Recolha a bancada auxiliar primeiro.');return;}if(!state.kitchenCutlery&&eye[0]>2.50&&Math.abs(END-eye[2]-2.88)<.42){setDesc('Afaste-se para abrir a gaveta de talheres.');return;}state.kitchenCutlery=!state.kitchenCutlery;});
+ if(k==='kitchenTableSlide')return make('kitchenTable',state.kitchenTable?'Recolher bancada auxiliar':'Puxar bancada auxiliar',()=>{if(!state.kitchenTable&&(state.kitchenBin||state.kitchenBinAnim>.03||state.door_kitchenPotDoor||state.anim_kitchenPotDoor>.03||state.kitchenCutlery||state.kitchenCutleryAnim>.03)){setDesc('Feche o armário, a lixeira e a gaveta de talheres antes de puxar a bancada.');return;}if(!state.kitchenTable&&eye[0]>2.43&&Math.abs(END-eye[2]-2.88)<.40){setDesc('Afaste-se para puxar a bancada.');return;}state.kitchenTable=!state.kitchenTable;});
  if(k==='kitchenPotDoor'||k==='kitchenPots')return make('kitchenPotDoor',state.door_kitchenPotDoor?'Fechar armário de panelas':'Abrir armário de panelas',()=>{if(!state.door_kitchenPotDoor&&(state.kitchenTable||state.kitchenTableAnim>.03)){setDesc('Recolha a bancada auxiliar primeiro.');return;}if(!state.door_kitchenPotDoor&&eye[0]>2.53&&Math.abs(END-eye[2]-2.72)<.27){setDesc('Afaste-se para abrir o armário.');return;}state.door_kitchenPotDoor=!state.door_kitchenPotDoor;});
  if(/^kitchen(?:Hob|Hot)[0-3]$/.test(k)){const p='kitchenHob'+k.slice(-1);return make(p,(state[p]?'Desligar':'Ligar')+' zona '+(+k.slice(-1)+1),()=>{state[p]=!state[p];});}
  if(k==='kitchenOvenControl'||k==='kitchenOvenOn')return make('kitchenOven',state.kitchenOven?'Desligar forno':'Ligar forno',()=>{state.kitchenOven=!state.kitchenOven;});
@@ -1078,7 +1128,7 @@ if(!aim||(!touchOnly&&!locked()&&drag)){clearHighlight();lastAimKey='';if(now>=f
 if(t-lastAimAt>=55){lastAimAt=t;const sig=[...eye,yaw,pitch,aim.u,aim.v,locked(),...doors.map(id=>doorState[id].v),chairAnim,deskAnim,wardrobeAnim,tvUpperAnim,bedUpperAnim,bedBoxAnim,tvMode,...Object.values(bState),...Object.values(cState),...Object.values(dState),...Object.values(aState),...Object.values(oppositeState),canvas.clientWidth,canvas.clientHeight].map(v=>typeof v==='number'?v.toFixed(4):v).join('|');if(sig!==lastAimKey){lastAimKey=sig;highlightHit=hitAt(aim.u,aim.v);cross.classList.toggle('target',!touchOnly&&locked()&&!!highlightHit);}}
 if(now>=feedbackUntil){const a=highlightHit?.action;el.textContent=a?(touchOnly?'Toque novamente · ':locked()?'E / clique · ':'Clique · ')+a.label:'';el.classList.toggle('shown',!!a);}
 }
-function frame(t){ const dt=Math.min(0.05, (t-last)/1000 || 0); last=t; for(const id of doors){const d=doorState[id],v=d.open?1:0;d.v=Math.abs(v-d.v)<.002?v:d.v+(v-d.v)*Math.min(1,dt*6);}for(const [prop,key] of [['chair','chairAnim'],['wardrobe','wardrobeAnim'],['bed','bedAnim'],['angle','angleAnim'],['upper','upperAnim'],['bedUpper','bedUpperAnim']]){bState[key]+=((bState[prop]?1:0)-bState[key])*Math.min(1,dt*7);cState[key]+=((cState[prop]?1:0)-cState[key])*Math.min(1,dt*7);dState[key]+=((dState[prop]?1:0)-dState[key])*Math.min(1,dt*7);aState[key]+=((aState[prop]?1:0)-aState[key])*Math.min(1,dt*7);oppositeState[key]+=((oppositeState[prop]?1:0)-oppositeState[key])*Math.min(1,dt*7);}dState.deskAnim+=((dState.desk?1:0)-dState.deskAnim)*Math.min(1,dt*7);dState.trayAnim+=((dState.tray?1:0)-dState.trayAnim)*Math.min(1,dt*7);for(const k of ['desk','tray','corner','wardOther'])for(const s of [aState,oppositeState])s[k+'Anim']+=((s[k]?1:0)-s[k+'Anim'])*Math.min(1,dt*7);for(const s of [aState,oppositeState]){for(const k of ['linen','blackout','window']){const a=k+'Anim',v=(k==='window'?s.windowOpen:s[k])?1:0;s[a]=Math.abs(s[a]-v)<.002?v:s[a]+(v-s[a])*Math.min(1,dt*5);}for(const k of ['kitchenDrawer0','kitchenDrawer1','kitchenBin','kitchenOvenDrawer','kitchenOvenDoor','kitchenTable']){const a=k+'Anim',v=s[k]?1:0;s[a]=Math.abs(s[a]-v)<.002?v:s[a]+(v-s[a])*Math.min(1,dt*7);}for(const k of cabinetIds){const a='anim_'+k,v=s['door_'+k]?1:0;s[a]=Math.abs(s[a]-v)<.002?v:s[a]+(v-s[a])*Math.min(1,dt*7);}s.dogPetLeft=Math.max(0,s.dogPetLeft-dt);s.dogTime+=dt;const active=s.dogPetLeft>0;s.dogWag=Math.sin(s.dogTime*(active?15:3))*(active?.72:.18);s.dogLook=Math.sin(s.dogTime*(active?4:1.1))*(active?.21:.08);}for(const k of ['dine','pantry'])cState[k+'Anim']+=((cState[k]?1:0)-cState[k+'Anim'])*Math.min(1,dt*7); chairAnim += ((opened?1:0)-chairAnim)*Math.min(1,dt*8); deskAnim += ((deskOpen?1:0)-deskAnim)*Math.min(1,dt*8); wardrobeAnim += ((wardrobeOpen?1:0)-wardrobeAnim)*Math.min(1,dt*8); tvUpperAnim += ((tvUpperOpen?1:0)-tvUpperAnim)*Math.min(1,dt*8); bedUpperAnim += ((bedUpperOpen?1:0)-bedUpperAnim)*Math.min(1,dt*8); bedBoxAnim += ((bedBoxOpen?1:0)-bedBoxAnim)*Math.min(1,dt*7); if(transition){ const k=Math.min(1,(t-transition.t)/700), s=k*k*(3-2*k); eye=transition.from.map((x,i)=>x+(transition.to[i]-x)*s); yaw=transition.y0+(transition.y1-transition.y0)*s; pitch=transition.p0+(transition.p1-transition.p0)*s; if(k===1) transition=null; }
+function frame(t){ const dt=Math.min(0.05, (t-last)/1000 || 0); last=t; for(const id of doors){const d=doorState[id],v=d.open?1:0;d.v=Math.abs(v-d.v)<.002?v:d.v+(v-d.v)*Math.min(1,dt*6);}for(const [prop,key] of [['chair','chairAnim'],['wardrobe','wardrobeAnim'],['bed','bedAnim'],['angle','angleAnim'],['upper','upperAnim'],['bedUpper','bedUpperAnim']]){bState[key]+=((bState[prop]?1:0)-bState[key])*Math.min(1,dt*7);cState[key]+=((cState[prop]?1:0)-cState[key])*Math.min(1,dt*7);dState[key]+=((dState[prop]?1:0)-dState[key])*Math.min(1,dt*7);aState[key]+=((aState[prop]?1:0)-aState[key])*Math.min(1,dt*7);oppositeState[key]+=((oppositeState[prop]?1:0)-oppositeState[key])*Math.min(1,dt*7);}dState.deskAnim+=((dState.desk?1:0)-dState.deskAnim)*Math.min(1,dt*7);dState.trayAnim+=((dState.tray?1:0)-dState.trayAnim)*Math.min(1,dt*7);for(const k of ['desk','tray','corner','wardOther'])for(const s of [aState,oppositeState])s[k+'Anim']+=((s[k]?1:0)-s[k+'Anim'])*Math.min(1,dt*7);for(const s of [aState,oppositeState]){for(const k of ['linen','blackout','window']){const a=k+'Anim',v=(k==='window'?s.windowOpen:s[k])?1:0;s[a]=Math.abs(s[a]-v)<.002?v:s[a]+(v-s[a])*Math.min(1,dt*5);}for(const k of ['kitchenDrawer0','kitchenDrawer1','kitchenBin','kitchenOvenDrawer','kitchenOvenDoor','kitchenTable','kitchenCutlery']){const a=k+'Anim',v=s[k]?1:0;s[a]=Math.abs(s[a]-v)<.002?v:s[a]+(v-s[a])*Math.min(1,dt*7);}for(const k of cabinetIds){const a='anim_'+k,v=s['door_'+k]?1:0;s[a]=Math.abs(s[a]-v)<.002?v:s[a]+(v-s[a])*Math.min(1,dt*7);}s.dogPetLeft=Math.max(0,s.dogPetLeft-dt);s.dogTime+=dt;const active=s.dogPetLeft>0;s.dogWag=Math.sin(s.dogTime*(active?15:3))*(active?.72:.18);s.dogLook=Math.sin(s.dogTime*(active?4:1.1))*(active?.21:.08);}for(const k of ['dine','pantry'])cState[k+'Anim']+=((cState[k]?1:0)-cState[k+'Anim'])*Math.min(1,dt*7); chairAnim += ((opened?1:0)-chairAnim)*Math.min(1,dt*8); deskAnim += ((deskOpen?1:0)-deskAnim)*Math.min(1,dt*8); wardrobeAnim += ((wardrobeOpen?1:0)-wardrobeAnim)*Math.min(1,dt*8); tvUpperAnim += ((tvUpperOpen?1:0)-tvUpperAnim)*Math.min(1,dt*8); bedUpperAnim += ((bedUpperOpen?1:0)-bedUpperAnim)*Math.min(1,dt*8); bedBoxAnim += ((bedBoxOpen?1:0)-bedBoxAnim)*Math.min(1,dt*7); if(transition){ const k=Math.min(1,(t-transition.t)/700), s=k*k*(3-2*k); eye=transition.from.map((x,i)=>x+(transition.to[i]-x)*s); yaw=transition.y0+(transition.y1-transition.y0)*s; pitch=transition.p0+(transition.p1-transition.p0)*s; if(k===1) transition=null; }
   if(seatMotion){const k=Math.max(0,Math.min(1,(t-seatMotion.t)/550)),v=k*k*(3-2*k);eye=seatMotion.from.map((x,i)=>x+(seatMotion.to[i]-x)*v);yaw=seatMotion.y0+(seatMotion.y1-seatMotion.y0)*v;pitch=seatMotion.p0+(seatMotion.p1-seatMotion.p0)*v;if(k===1){seatMotion=null;updateToggleButtons();}}
   if(!officeSeated&&sofaSeated===null&&!seatMotion&&(keys.size||Math.abs(analogF)>0||Math.abs(analogR)>0) && !overview && overlay.classList.contains('hidden')){ if(eye[1]<1.2){const b=zone()==='B',z=eye[0]>1.8?.84:.58;eye=[eye[0]>1.8?2.13:1.52,STAND_EYE,b?END-z:z];}else eye[1]=STAND_EYE+jumpOffset; transition=null; auto=false; updateToggleButtons(); const f=(keys.has('f')?1:0)-(keys.has('b')?1:0)+analogF, r=(keys.has('r')?1:0)-(keys.has('l')?1:0)+analogR, len=Math.max(1,Math.hypot(f,r)); const dx=(Math.sin(yaw)*f-Math.cos(yaw)*r)*dt*WALK_SPEED/len, dz=(Math.cos(yaw)*f+Math.sin(yaw)*r)*dt*WALK_SPEED/len; if(clearPoint(eye[0]+dx,eye[2])) eye[0]+=dx; if(clearPoint(eye[0],eye[2]+dz)) eye[2]+=dz; }
   // Integrate vertical motion separately from the unchanged horizontal collision map.
