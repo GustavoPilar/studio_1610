@@ -409,6 +409,10 @@ for(const y of [.009,.81,1.41,1.96,2.591])box((petL+petR)/2,y,petZ,petR-petL,MDF
 RB(1.625,.075,2.64,.36,.11,.40,.045,'#b4a494',3);
 // Side-accessible bedside niche at 81 cm: the left panel is interrupted from 81 to 141 cm.
 current='bedsideNiche';RB(1.565,.837,2.60,.145,.022,.078,.006,'#36383c',5);box(1.565,.850,2.60,.132,.004,.067,'#161e24',5);box(1.73,.856,2.79,.05,.07,.012,ivory,2);for(const x of [1.72,1.74])box(x,.86,2.782,.006,.014,.003,'#36383c',5);
+// Discreet bedside touch control: inner side of the niche, near its open front.
+// 32 mm face, 2 mm visible projection, center 94 cm above floor and 7 cm inside the niche.
+current='switch_ledBedroom';RB(1.811,.94,2.485,.002,.032,.032,.0008,'#39322e',2);
+box(1.8095,.94,2.485,.001,.006,.006,'#77695b',2);
 current='ledBedroom';box(1.61,1.399,2.62,.33,.002,.008,'#ffe0a5',4);
 // Continuous floating L headboard, 80 mm high and 100 mm deep.
 // Side run starts flush at the wardrobe, rear run ends flush at the pet tower.
@@ -459,7 +463,7 @@ function rocker(group,x,y,z){current=group;RB(x,y,z,.021,.098,.092,.006,'#eeeae1
 rocker('switchNight',1.921,1.27,4.36);
 rocker('B:switchNight',1.921,1.27,END-4.36);
 rocker('C:switchWarm',CX+1.921,1.27,END-4.36);
-for(const [i,key] of ['ledSala','ledTV','ledKitchen','ledOffice','ledBedroom'].entries())rocker('D:switch_'+key,CX+1.921,1.05+i*.117,4.36);
+for(const [i,key] of ['ledSala','ledTV','ledKitchen','ledOffice'].entries())rocker('D:switch_'+key,CX+1.921,1.05+i*.117,4.36);
 // TV swivel control, separate from the screen on/off action.
 function swivelSwitch(prefix,offset){current=prefix+':tvSwivel';RB(offset+2.943,1.46,END-2.48,.035,.095,.074,.009,'#373a38',5);RB(offset+2.918,1.46,END-2.48,.015,.058,.041,.006,'#d0ccc3',5);}
 swivelSwitch('B',0);swivelSwitch('C',CX);
@@ -512,7 +516,7 @@ const stops=[
 {name:'1610 · PC',p:[2.13,1.57,.36],yaw:Math.PI/2,pitch:-.12,desc:'PC próximo à janela; Interaja com a cadeira retrátil e depois com o puxador da extensão da bancada.'},
 {name:'1610 · Quarto',p:[1.52,1.57,.58],yaw:0,pitch:-.14,desc:'Acesso junto à janela; portas independentes, nicho de apoio e dachshund interativo.'},
 {name:'1610 · Cachorro',p:[1.60,1.38,.68],yaw:-1.8,pitch:-1.05,desc:'Aponte para o dachshund e faça carinho com E, clique ou dois toques.'},
-{name:'1610 · Cama',p:[.71,1.10,2.55],yaw:Math.PI,pitch:-.10,desc:'Cama baú, armários escuros em L e nicho pet.'},
+{name:'1610 · Cama',p:[.71,1.10,2.55],yaw:Math.PI,pitch:-.10,desc:'Cama baú, nicho de apoio com botão touch do LED e armários em L.'},
 {name:'1610 · Cozinha',p:[2.23,1.60,3.55],yaw:Math.PI/2,pitch:-.20,desc:'Pia e cooktop em linha, geladeira junto à entrada.'},
 {name:'1610 · Banheiro',p:[1.18,1.58,3.75],yaw:-.65,pitch:-.23,desc:'Banheiro original preservado.'} ];
 for(let i=1;i<stops.length;i++){const s=stops[i];stops[i]={...s,p:[s.p[0],s.p[1],END-s.p[2]],yaw:Math.PI-s.yaw};}
@@ -653,6 +657,7 @@ function actionFor(group){const door=/^door([ABCD])$/.exec(group);if(door){const
  const pref=/^([ABCD]):/.exec(group),id=pref?pref[1]:'A',k=pref?group.slice(2):group;if(zone()!==id)return null;const state=homeState(),make=(key,label,run)=>({key:id+':'+key,label,run});
  if(k==='switchNight')return make('night',night?'Alternar para dia':'Alternar para noite',toggleNight);
  if(k==='switchWarm')return make('warm',cState.light?'Desligar LED':'Ligar LED',toggleWarm);
+ if(k==='switch_ledBedroom'&&isSplitUnit(id))return make('ledBedroom',state.ledBedroom?'Apagar LED do quarto (touch)':'Acender LED do quarto (touch)',()=>{state.ledBedroom=!state.ledBedroom;updateToggleButtons();});
  if(k.startsWith('switch_led')&&isSplitUnit(id)){const p=k.slice(7),label=({ledSala:'sala',ledTV:'TV',ledKitchen:'cozinha',ledOffice:'escritório',ledBedroom:'quarto'})[p];if(!label)return null;return make(p,(state[p]?'Desligar':'Ligar')+' LED '+label,()=>{state[p]=!state[p];updateToggleButtons();});}
  if(k==='tvLiving'||k==='tvBed'||k==='tvParked')return make('tv',(state.tv)?'Desligar TV':'Ligar TV',toggleTV);
  if(k==='tvHead'||k==='tvSwivel')return make('swivel','Girar TV',toggleAngle);

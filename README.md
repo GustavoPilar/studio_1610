@@ -95,3 +95,7 @@ Cada folha articulada do quarto e cozinha tem estado e animação próprios. Rou
 ## Cabeceira suspensa em L e LED fino
 
 Cabeceira contínua em madeira escura, 8 cm de altura frontal e 10 cm de profundidade, sem abertura na quina: trecho lateral de 179 cm até a união e trecho transversal de 142 cm. Face inferior a 178 cm do piso. Fita COB conceitual de 8 mm de largura e 2 mm de espessura aparente, sem moldura, sob a cabeceira em vez dos aéreos; circuito LED quarto preservado. A fita do nicho lateral também foi afinada. Iluminação quente localizada abaixo do L nos renderizadores WebGL e software, vinculada ao interruptor. Efeito visual aproximado, não cálculo luminotécnico nem especificação de instalação elétrica. Demais móveis e interações preservados.
+
+## Controle touch no nicho da cama
+
+O interruptor físico do LED do quarto foi removido da entrada e substituído por um botão touch discreto de 32 × 32 mm, acabamento próximo à madeira escura, 2 mm de projeção aparente, na lateral interna do nicho a 94 cm do piso e 7 cm da abertura frontal. Próximo ao celular e à tomada, acessível pela cama; mesmo circuito da cabeceira em L e fita do nicho. E/clique ou duplo toque alterna a iluminação; sem dimmer nesta versão. Os quatro interruptores da entrada (sala, TV, cozinha, escritório) permanecem independentes. Sensor representado visualmente, não especificação elétrica executiva.
