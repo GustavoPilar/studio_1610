@@ -135,3 +135,7 @@ Ripado #956F4E e fundo #76543B, prateleira superior existente 124 × 32 × 4 cm 
 ## Carregador no escritório e navegação
 
 Carregador duplo e os dois controles transferidos para a prateleira do gabinete, girados 90° para ocupar 15,2 cm da largura e 33 cm da profundidade. Gabinete deslocado 8,5 cm em direção ao sofá, mantendo o vidro, iluminação e controles existentes. A prateleira da TV mantém apenas o Xbox; porta-retrato de 18 × 22 cm fixado ao lado da TV no ripado, sem acrescentar móvel. Velocidade de caminhada 1,20 m/s (antes 0,88 m/s), diagonais normalizadas, colisões horizontais preservadas. Espaço no desktop ou botão Pular no celular: salto de 24 cm com gravidade 9,81 m/s², sem salto duplo, sem pular sentado e sem atravessar móveis/parede. Salto interrompido ao selecionar ponto de visita, pausar ou alternar maquete. Altura dos olhos no chão 172 cm.
+
+## Galeria vertical ao lado da TV
+
+Três molduras de 18 × 22 cm, espaçamento vertical de 5 cm, centros a 111, 138 e 165 cm, conjunto de 76 cm de altura (100 a 176 cm), alinhado ao centro da TV. Mesmo acabamento escuro e passe-partout claro do quadro anterior. Imagens de paisagens ilustrativas coordenadas, mantendo a foto anterior no meio. Nenhuma prateleira adicional; Xbox permanece sozinho no suporte superior.

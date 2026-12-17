@@ -326,21 +326,28 @@ for(const sign of [-1,1])beam([xbFront+.002,xbY-.005,xbZ+.114-sign*.004],[xbFron
 current='xboxBody';RB(xbFront+.001,mediaTop+.014,xbZ-.112,.002,.006,.013,.0006,'#454a4c',5);box(xbFront+.0022,mediaTop+.014,xbZ-.112,.001,.0018,.008,'#99a0a3',5);ell(xbFront+.001,mediaTop+.014,xbZ-.092,.001,.003,.003,'#b8bcbf',5);
 // Rear connectors face wall, no optical disc slot.
 for(const [z,w,h] of [[-.109,.018,.008],[-.077,.015,.008],[-.046,.015,.008],[-.012,.018,.01],[.025,.026,.007],[.073,.018,.008]])box(xbX-.076,xbY,xbZ+z,.001,w*.0+h,w,'#464b50',5);
-// Preserve the small 18 x 22 cm framed picture on the slatted wall instead of the shelf.
-const photoZ=2.70,photoY=1.38,photoX=1.950;
-current='mediaPhoto';RB(photoX,photoY,photoZ,.024,.22,.18,.002,'#242426',1);
+// Three portrait frames in a vertical gallery, aligned with the TV center.
+function mediaGalleryFrame(id,photoY,palette,sunZ,peak1,peak2){
+const photoZ=2.70,photoX=1.950;
+current=id;RB(photoX,photoY,photoZ,.024,.22,.18,.002,'#242426',1);
 box(photoX+.013,photoY,photoZ,.003,.196,.156,'#e5ded2',2);
 box(photoX+.015,photoY,photoZ,.001,.164,.124,'#a8a5a1',2);
 const fx=photoX+.016,py=photoY-.082,pz=photoZ-.062;
 function photoQuad(y0,y1,z0,z1,c){quad([fx,y0,z1],[fx,y0,z0],[fx,y1,z0],[fx,y1,z1],c,2);}
-photoQuad(py+.075,py+.164,pz,pz+.124,'#d0a783');photoQuad(py,py+.075,pz,pz+.124,'#66736b');
-ell(fx+.001,py+.122,pz+.082,.0004,.014,.014,'#f0d7a2',2);
-tri([fx+.002,py+.048,pz+.124],[fx+.002,py+.048,pz],[fx+.002,py+.120,pz+.035],'#7e8177',2);
-tri([fx+.003,py+.030,pz+.124],[fx+.003,py+.030,pz+.017],[fx+.003,py+.104,pz+.099],'#565f59',2);
-photoQuad(py,py+.027,pz,pz+.124,'#4d625f');
+photoQuad(py+.075,py+.164,pz,pz+.124,palette[0]);photoQuad(py,py+.075,pz,pz+.124,palette[1]);
+ell(fx+.001,py+.122,pz+sunZ,.0004,.014,.014,palette[2],2);
+tri([fx+.002,py+.048,pz+.124],[fx+.002,py+.048,pz],[fx+.002,py+peak1,pz+.035],palette[3],2);
+tri([fx+.003,py+.030,pz+.124],[fx+.003,py+.030,pz+.017],[fx+.003,py+peak2,pz+.099],palette[4],2);
+photoQuad(py,py+.027,pz,pz+.124,palette[5]);
 for(const z of [photoZ-.077,photoZ+.077])box(photoX+.016,photoY,z,.004,.208,.008,'#35302d',1);
 for(const y of [photoY-.104,photoY+.104])box(photoX+.016,y,photoZ,.004,.008,.162,'#35302d',1);
 box(photoX-.014,photoY,photoZ,.004,.060,.080,'#383431',1);
+
+}
+// Keep the original image in the center; coordinated placeholder landscapes above/below.
+mediaGalleryFrame('mediaPhotoTop',1.65,['#aab8b3','#777f70','#e4d9b7','#8d9790','#5b6a64','#697d75'],.035,.105,.126);
+mediaGalleryFrame('mediaPhoto',1.38,['#d0a783','#66736b','#f0d7a2','#7e8177','#565f59','#4d625f'],.082,.120,.104);
+mediaGalleryFrame('mediaPhotoBottom',1.11,['#c5b69f','#8a7966','#e7d5ad','#9a8d7b','#6d6557','#777d6c'],.068,.133,.088);
 current='ledTV';box(2.01,2.089,1.78,.008,.002,1.18,'#ffe0a5',4);
 
 for(const [k,a] of fourth){for(let i=before.get(k)||0;i<a.length;i+=8)a[i+2]+=-0.16;}}
