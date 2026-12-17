@@ -115,3 +115,7 @@ Bancada de 67 × 55 cm, extensão e estrutura em #302A27, frente da cadeira retr
 ### Correção de orientação do setup
 
 Vidro lateral do gabinete à esquerda de quem está sentado de frente para o monitor; frente transparente preservada. Chassi, componentes, fans e painel de acionamento espelhados em conjunto, com normais e winding corrigidos. Mouse à direita do teclado, scroll voltado para o monitor, teclado reposicionado no mesmo mousepad. Dimensões e controles independentes mantidos.
+
+## Monitor fixo, assento funcional e touch do escritório
+
+Monitor AOC sem base X, suporte fixo VESA 100 × 100 mm, borda inferior a 10 cm do tampo; cabos não aparentes no modelo. Altura de referência do personagem 183 cm, olhos a 172 cm em pé e 126 cm no assento de 44,8 cm. Puxe a cadeira, espere a abertura completa e interaja com a almofada (E/clique/duplo toque) para sentar. Transição de câmera de 550 ms, rotação livre sentado, deslocamento bloqueado. Para levantar use F, botão Levantar ou interaja novamente com o assento; retorno ao corredor livre do escritório. Selecione outro ponto de visita para sair da postura sentada. Interruptor LED do escritório transferido da entrada para o ripado a 105 cm do piso, face 32 × 32 mm, no mesmo acabamento do touch do quarto. PC e monitor independentes. Modelo conceitual de fixação, não projeto estrutural de instalação.

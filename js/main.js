@@ -327,15 +327,14 @@ const dz=2.185,officeWood='#302a27',officeIvory='#ddd3c7',deskY=.765;
 current='officeDesk';RB(3.275,.746,dz,.55,.038,.67,.009,officeWood,1);box(3.52,.37,dz,.045,.72,.67,officeWood,1);for(let z of [dz-.322,dz+.322])box(3.27,.37,z,.53,.72,.026,officeWood,1);
 RB(3.275,1.65,dz,.55,.036,.65,.008,officeWood,1);
 current='officeSlats';box(3.545,1.685,dz,.018,1.80,.67,'#292522',1);for(let z=dz-.315;z<dz+.33;z+=.044)box(3.53,1.685,z,.018,1.80,.027,officeWood,1);
-// AOC 24G2E1: 539 x 322.1 x 47.2 mm body, total height 421 mm.
-const monX=3.285,monY=deskY+.421-.3221/2;
+// AOC 24G2E1: 539 x 322.1 x 47.2 mm body, bottom 100 mm above desktop.
+const monX=3.46,monY=deskY+.10+.3221/2;
 current='monitorBody';RB(monX,monY,dz,.0472,.3221,.539,.005,'#202123',5);
 box(monX-.024,monY-.153,dz,.002,.004,.532,'#a42d32',5);
-box(3.342,deskY+.062,dz,.040,.124,.050,'#252628',5);beam([3.342,deskY+.108,dz],[monX+.018,deskY+.126,dz],.018,'#252628',5);cyl(3.342,deskY+.012,dz,.035,.008,'#a42d32',5);
-// X stand: slim tapered-looking arms, approximate full 227.4 mm depth.
-for(const [x,z] of [[3.160,dz-.195],[3.160,dz+.195],[3.368,dz-.112],[3.368,dz+.112]]){
- const dx=x-3.342,dd=z-dz;RB((x+3.342)/2,deskY+.009,(z+dz)/2,Math.hypot(dx,dd),.017,.021,.004,'#242628',5,-Math.atan2(dd,dx));
-}
+// Compact fixed VESA 100 x 100 bracket, secured through the slatted backing.
+current='monitorMount';box(3.514,monY,dz,.014,.14,.14,'#242628',5);box(3.494,monY,dz,.026,.11,.11,'#202123',5);
+for(const y of [monY-.05,monY+.05])for(const z of [dz-.05,dz+.05])box(3.484,y,z,.008,.010,.010,'#65696a',5);
+current='monitorBody';
 box(monX-.025,monY-.147,dz,.002,.005,.024,'#a1a1a1',5);for(let j=0;j<5;j++)box(monX-.025,monY-.158,dz+.16+j*.018,.003,.006,.009,'#343639',5);
 current='monitorOff';box(monX-.0245,monY+.006,dz,.002,.2965,.527,'#171d21',5);
 current='monitorOn';box(monX-.0245,monY+.006,dz,.002,.2965,.527,'#405d72',4);
@@ -377,9 +376,10 @@ box(3.178,deskY+.030,dz+.07-.166+6.5*.0235,.021,.006,.138,'#232527',5);
 current='mouse';RB(3.128,deskY+.025,dz-.215,.112,.047,.067,.022,'#343638',5);box(3.161,deskY+.049,dz-.215,.045,.003,.003,'#18191a',5);RB(3.153,deskY+.051,dz-.215,.020,.010,.010,.004,'#161819',5);
 current='deskSlide';RB(3.26,.702,dz,.51,.028,.59,.008,officeWood,1);
 current='seatSlide';RB(3.005,.390,dz,.035,.746,.62,.006,officeIvory,1);RB(3.028,.603,dz,.018,.30,.52,.009,'#454746',3);
-box(3.235,.225,dz,.39,.33,.45,officeWood,1);RB(3.235,.418,dz,.39,.060,.45,.014,'#4a4d4c',3);
+box(3.235,.225,dz,.39,.33,.45,officeWood,1);current='seatCushion';RB(3.235,.418,dz,.39,.060,.45,.014,'#4a4d4c',3);current='seatSlide';
 RB(3.267,.050,dz,.53,.070,.56,.006,officeWood,1);box(3.484,.088,dz,.095,.008,.49,'#505351',3);
 for(let z of [dz-.20,dz+.20])box(3.27,.013,z,.48,.025,.035,'#555855',5);
+current='switch_ledOffice';RB(3.519,1.05,dz+.303,.003,.032,.032,.001,'#39322e',2);box(3.517,1.05,dz+.303,.001,.006,.006,'#77695b',2);
 current='ledOffice';box(3.25,1.631,dz,.008,.002,.58,'#ffe0a5',4);
 for(const [k,a] of fourth){for(let i=before.get(k)||0;i<a.length;i+=8)a[i+2]+=-1.825;}}
  // Sofa side tray and mounting hardware removed.
@@ -556,7 +556,7 @@ function rocker(group,x,y,z){current=group;RB(x,y,z,.021,.098,.092,.006,'#eeeae1
 rocker('switchNight',1.921,1.27,4.36);
 rocker('B:switchNight',1.921,1.27,END-4.36);
 rocker('C:switchWarm',CX+1.921,1.27,END-4.36);
-for(const [i,key] of ['ledSala','ledTV','ledKitchen','ledOffice'].entries())rocker('D:switch_'+key,CX+1.921,1.05+i*.117,4.36);
+for(const [i,key] of ['ledSala','ledTV','ledKitchen'].entries())rocker('D:switch_'+key,CX+1.921,1.05+i*.117,4.36);
 // TV swivel control, separate from the screen on/off action.
 function swivelSwitch(prefix,offset){current=prefix+':tvSwivel';RB(offset+2.943,1.46,END-2.48,.035,.095,.074,.009,'#373a38',5);RB(offset+2.918,1.46,END-2.48,.015,.058,.041,.006,'#d0ccc3',5);}
 swivelSwitch('B',0);swivelSwitch('C',CX);
@@ -602,18 +602,19 @@ function look(eye,target){ const z=normalize(eye.map((x,i)=>x-target[i])), x=nor
 function persp(fov,aspect,n,f){ const q=1/Math.tan(fov/2); return new Float32Array([q/aspect,0,0,0,0,q,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]); }
 function mul(a,b){ const c=new Float32Array(16); for(let i=0;i<4;i++) for(let j=0;j<4;j++) for(let k=0;k<4;k++) c[i*4+j]+=a[k*4+j]*b[i*4+k]; return c; }
 
+const PLAYER_HEIGHT=1.83, STAND_EYE=1.72, SEAT_EYE=1.26;
 const stops=[
-{name:'Corredor',p:[2.40,1.62,(D+ENTRY_B)/2],yaw:0,pitch:0,desc:'Corredor do Studio 1610. Aproxime-se da porta para interagir.'},
-{name:'1610 · Entrada',p:[2.38,1.62,4.35],yaw:Math.PI,pitch:-.10,desc:'Sala, cozinha, escritório e quarto dividido.'},
-{name:'1610 · Sala',p:[2.22,1.60,.68],yaw:Math.PI,pitch:-.10,desc:'Sofá de 1,80 m, quadro e painel ripado.'},
+{name:'Corredor',p:[2.40,STAND_EYE,(D+ENTRY_B)/2],yaw:0,pitch:0,desc:'Corredor do Studio 1610. Aproxime-se da porta para interagir.'},
+{name:'1610 · Entrada',p:[2.38,STAND_EYE,4.35],yaw:Math.PI,pitch:-.10,desc:'Sala, cozinha, escritório e quarto dividido.'},
+{name:'1610 · Sala',p:[2.22,STAND_EYE,.68],yaw:Math.PI,pitch:-.10,desc:'Sofá de 1,80 m, quadro e painel ripado.'},
 {name:'1610 · Sofá',p:[2.98,1.09,1.62],yaw:-Math.PI/2,pitch:0,desc:'Sofá alinhado com a TV, sem mesa lateral.'},
-{name:'1610 · PC',p:[2.13,1.57,.36],yaw:Math.PI/2,pitch:-.12,desc:'Setup AOC e Galaxy Glass: PC e monitor independentes; cadeira e extensão retráteis.'},
-{name:'1610 · Quarto',p:[1.52,1.57,.58],yaw:0,pitch:-.14,desc:'Acesso junto à janela; cortina dupla interativa, nicho de apoio e dachshund.'},
-{name:'1610 · Janela',p:[1.94,1.57,.58],yaw:Math.PI,pitch:-.06,desc:'Abra as cortinas e interaja com a janela de correr. Paisagem urbana ilustrativa.'},
+{name:'1610 · PC',p:[2.13,STAND_EYE,.36],yaw:Math.PI/2,pitch:-.12,desc:'PC e monitor independentes; puxe a cadeira e interaja com o assento para sentar.'},
+{name:'1610 · Quarto',p:[1.52,STAND_EYE,.58],yaw:0,pitch:-.14,desc:'Acesso junto à janela; cortina dupla interativa, nicho de apoio e dachshund.'},
+{name:'1610 · Janela',p:[1.94,STAND_EYE,.58],yaw:Math.PI,pitch:-.06,desc:'Abra as cortinas e interaja com a janela de correr. Paisagem urbana ilustrativa.'},
 {name:'1610 · Cachorro',p:[1.60,1.38,.68],yaw:-1.8,pitch:-1.05,desc:'Aponte para o dachshund e faça carinho com E, clique ou dois toques.'},
 {name:'1610 · Cama',p:[.71,1.10,2.55],yaw:Math.PI,pitch:-.10,desc:'Cama baú, nicho de apoio com botão touch do LED e armários em L.'},
-{name:'1610 · Cozinha',p:[2.23,1.60,3.55],yaw:Math.PI/2,pitch:-.20,desc:'Pia e cooktop em linha, geladeira junto à entrada.'},
-{name:'1610 · Banheiro',p:[1.18,1.58,3.75],yaw:-.65,pitch:-.23,desc:'Banheiro original preservado.'} ];
+{name:'1610 · Cozinha',p:[2.23,STAND_EYE,3.55],yaw:Math.PI/2,pitch:-.20,desc:'Pia e cooktop em linha, geladeira junto à entrada.'},
+{name:'1610 · Banheiro',p:[1.18,STAND_EYE,3.75],yaw:-.65,pitch:-.23,desc:'Banheiro original preservado.'} ];
 for(let i=1;i<stops.length;i++){const s=stops[i];stops[i]={...s,p:[s.p[0],s.p[1],END-s.p[2]],yaw:Math.PI-s.yaw};}
 let eye=[...stops[0].p], yaw=stops[0].yaw, pitch=stops[0].pitch, overview=false, night=false, opened=false, curtainShut=false, tvMode=0, active=0, auto=false, orbit=-0.15, orbitY=1.47, zoom=10.6, drag=null, last=0, tourStart=0, transition=null, deskOpen=false, wardrobeOpen=false, tvUpperOpen=false, bedUpperOpen=false, bedBoxOpen=false, chairAnim=0, deskAnim=0, wardrobeAnim=0, tvUpperAnim=0, bedUpperAnim=0, bedBoxAnim=0;
 const doorState={A:{open:false,v:0},B:{open:false,v:0},C:{open:false,v:0},D:{open:false,v:0}}, bState={chair:false,wardrobe:false,bed:false,tv:0,chairAnim:0,wardrobeAnim:0,bedAnim:0,angle:true,angleAnim:1,upper:false,upperAnim:0,bedUpper:false,bedUpperAnim:0};
@@ -637,11 +638,26 @@ function updateStick(x,y){const dx=x-moveTouch.x,dy=y-moveTouch.y,dist=Math.hypo
 
 
 function setDesc(text){desc.textContent=text;if(actionInProgress)actionMessage=text;}
-function selectStop(i){resetTouch();active=i;overview=false;const s=stops[i];eye=[...s.p];yaw=s.yaw;pitch=s.pitch;transition=null;updateToggleButtons();document.querySelectorAll('#stops button').forEach((b,j)=>b.classList.toggle('active',j===i));setDesc(s.desc);tourStart=performance.now();}
-function updateToggleButtons(){document.body.classList.toggle('overview-mode',overview);$('#overviewBtn').classList.toggle('active',overview);$('#nightBtn').classList.toggle('active',night);$('#nightBtn').textContent=night?'☀ Dia':'☾ Noite';$('#menuNightBtn').textContent=night?'Modo dia':'Modo noite';$('#tourBtn').classList.toggle('active',auto);$('#tourBtn').textContent=auto?'■ Parar':'▶ Tour';$('#menuTourBtn').textContent=auto?'Parar tour':'Iniciar tour guiado';}
+let officeSeated=false,seatMotion=null;
+function selectStop(i){officeSeated=false;seatMotion=null;resetTouch();active=i;overview=false;const s=stops[i];eye=[...s.p];yaw=s.yaw;pitch=s.pitch;transition=null;updateToggleButtons();document.querySelectorAll('#stops button').forEach((b,j)=>b.classList.toggle('active',j===i));setDesc(s.desc);tourStart=performance.now();}
+function updateToggleButtons(){$('#standBtn').style.display=officeSeated&&!overview?'inline-flex':'none';document.body.classList.toggle('overview-mode',overview);$('#overviewBtn').classList.toggle('active',overview);$('#nightBtn').classList.toggle('active',night);$('#nightBtn').textContent=night?'☀ Dia':'☾ Noite';$('#menuNightBtn').textContent=night?'Modo dia':'Modo noite';$('#tourBtn').classList.toggle('active',auto);$('#tourBtn').textContent=auto?'■ Parar':'▶ Tour';$('#menuTourBtn').textContent=auto?'Parar tour':'Iniciar tour guiado';}
 function toggleOverview(){ resetTouch(); overview=!overview; if(overview && locked()) document.exitPointerLock(); if(overview)closeMenu(); auto=false; transition=null; setDesc(overview ? 'Vista geral sem teto: Studio 1610 e corredor.' : stops[active].desc); updateToggleButtons(); }
 function toggleNight(){ night=!night; updateToggleButtons(); }
-function toggleTable(){if(isSplitUnit(zone())){const s=homeState(),offset=zone()==='D'?CX:0;if(s.chair&&(s.desk||s.deskAnim>.03)){setDesc('Recolha a extensão da bancada antes da cadeira.');return;}if(!s.chair&&eye[0]>offset+2.22&&Math.abs((zone()==='B'?END-eye[2]:eye[2])-.36)<.41){setDesc('Afaste-se da área de abertura da cadeira.');return;}s.chair=!s.chair;updateToggleButtons();setDesc(s.chair?'Cadeira aberta: acesso pela lateral.':'Cadeira recolhida: painel alinhado à bancada.');return;}if(zone()==='C'){toggleDesk();return;}if(zone()==='B'){setDesc('O 1611 não tem mesa de apoio.');return;}if(!opened&&eye[0]>.65&&eye[0]<1.28&&eye[2]>.43&&eye[2]<1.10&&eye[1]>1.2){setDesc('Afaste-se um pouco para puxar a cadeira.');return;}opened=!opened;updateToggleButtons();}
+function toggleTable(){if(officeSeated||seatMotion){setDesc('Levante-se antes de recolher a cadeira.');return;}if(isSplitUnit(zone())){const s=homeState(),offset=zone()==='D'?CX:0;if(s.chair&&(s.desk||s.deskAnim>.03)){setDesc('Recolha a extensão da bancada antes da cadeira.');return;}if(!s.chair&&eye[0]>offset+2.22&&Math.abs((zone()==='B'?END-eye[2]:eye[2])-.36)<.41){setDesc('Afaste-se da área de abertura da cadeira.');return;}s.chair=!s.chair;updateToggleButtons();setDesc(s.chair?'Cadeira aberta: acesso pela lateral.':'Cadeira recolhida: painel alinhado à bancada.');return;}if(zone()==='C'){toggleDesk();return;}if(zone()==='B'){setDesc('O 1611 não tem mesa de apoio.');return;}if(!opened&&eye[0]>.65&&eye[0]<1.28&&eye[2]>.43&&eye[2]<1.10&&eye[1]>1.2){setDesc('Afaste-se um pouco para puxar a cadeira.');return;}opened=!opened;updateToggleButtons();}
+// The opened chair has a separate interactive seat cushion.
+function toggleOfficeSit(){
+ if(seatMotion)return;
+ if(!officeSeated&&(!oppositeState.chair||oppositeState.chairAnim<.98)){setDesc('Puxe a cadeira e aguarde a abertura completa.');return;}
+ if(!officeSeated&&zone()!=='B')return;
+ resetTouch();keys.clear();auto=false;transition=null;
+ officeSeated=!officeSeated;
+ const target=officeSeated?[3.235-.66,SEAT_EYE,END-.36]:[2.13,STAND_EYE,END-.36];
+ // Shortest rotation to face the monitor, no camera drift after sitting.
+ const goal=Math.PI/2,yawDelta=Math.atan2(Math.sin(goal-yaw),Math.cos(goal-yaw));
+ seatMotion={from:eye.slice(),to:target,y0:yaw,y1:yaw+yawDelta,p0:pitch,p1:officeSeated?-.25:-.12,t:performance.now()};
+ updateToggleButtons();setDesc(officeSeated?'Sentado no PC. Use Levantar ou F para sair.':'Em pé. Recolha a bancada antes da cadeira.');
+}
+$('#standBtn').onclick=toggleOfficeSit;
 function toggleDesk(){if(isSplitUnit(zone())){const s=homeState(),offset=zone()==='D'?CX:0;if(!s.desk&&(!s.chair||s.chairAnim<.93)){setDesc('Abra completamente a cadeira antes de estender a bancada.');return;}s.desk=!s.desk;updateToggleButtons();return;}if(zone()==='C'){if(!cState.dine&&eye[0]>CX+2.22&&eye[2]>END-2.27&&eye[2]<END-1.47){setDesc('Afaste-se da mesa antes de abrir.');return;}cState.dine=!cState.dine;updateToggleButtons();setDesc(cState.dine?'Mesa aberta; recolha para liberar a passagem.':'Mesa recolhida.');return;}if(zone()==='B'){setDesc('O 1611 não tem escritório nem mesa de apoio.');return;}deskOpen=!deskOpen; updateToggleButtons(); setDesc(deskOpen?'Mesa articulada expandida.':'Mesa articulada recolhida.');}
 function toggleWardrobe(){if(['A','B','C','D'].includes(zone())){const s=homeState();s.wardrobe=!s.wardrobe;updateToggleButtons();return;}wardrobeOpen=!wardrobeOpen; updateToggleButtons(); setDesc(wardrobeOpen?'Roupeiro aberto.':'Roupeiro fechado.');}
 function toggleTvUpper(){if(['A','B','C','D'].includes(zone())){const s=homeState();s.upper=!s.upper;updateToggleButtons();return;}tvUpperOpen=!tvUpperOpen; updateToggleButtons(); setDesc(tvUpperOpen?'Armário superior da TV aberto.':'Armário superior da TV fechado.');}
@@ -674,9 +690,9 @@ canvas.addEventListener('click',e=>{if(locked()&&!overview&&overlay.classList.co
 
 document.addEventListener('pointerlockchange',()=>{ const now=locked(); document.body.classList.toggle('locked',now); if(now){ closeMenu(); } else if(!touchOnly && !overview){ openMenu(true); keys.clear(); } });
 document.addEventListener('pointerlockerror',()=>{ closeMenu(); freeMouse=true;$('#status').textContent='Mouse livre: arraste para olhar e clique no objeto. ESC abre o menu.'; });
-window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(locked())document.exitPointerLock();else openMenu(true);return;}if(overlay.classList.contains('hidden')&&!e.repeat&&!overview&&e.key.toLowerCase()==='e'){e.preventDefault();interactAt(.5,.5);}});
+window.addEventListener('keydown',e=>{if(!e.repeat&&officeSeated&&!overview&&overlay.classList.contains('hidden')&&e.key.toLowerCase()==='f'){e.preventDefault();toggleOfficeSit();return;}if(e.key==='Escape'){if(locked())document.exitPointerLock();else openMenu(true);return;}if(overlay.classList.contains('hidden')&&!e.repeat&&!overview&&e.key.toLowerCase()==='e'){e.preventDefault();interactAt(.5,.5);}});
 
-function rotateCamera(dx,dy){ if(!dx && !dy) return; if(transition || auto){ transition=null; auto=false; updateToggleButtons(); } if(overview){ orbit -= dx*0.007; orbitY = Math.max(0.22,Math.min(1.48, orbitY + dy*0.006)); } else { yaw -= dx*0.005; pitch = Math.max(-1.4,Math.min(1.4,pitch - dy*0.005)); } }
+function rotateCamera(dx,dy){ if(seatMotion||(!dx && !dy)) return; if(transition || auto){ transition=null; auto=false; updateToggleButtons(); } if(overview){ orbit -= dx*0.007; orbitY = Math.max(0.22,Math.min(1.48, orbitY + dy*0.006)); } else { yaw -= dx*0.005; pitch = Math.max(-1.4,Math.min(1.4,pitch - dy*0.005)); } }
 document.addEventListener('mousemove',e=>{ if(locked() && !overview){ rotateCamera(e.movementX||0,e.movementY||0); } });
 canvas.addEventListener('pointerdown',e=>{
  if(locked()||!overlay.classList.contains('hidden'))return;
@@ -731,7 +747,7 @@ mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+D*s,WORLD_W*s,(ENTRY_B-D)*s);mc.fil
 // CPU depth-buffer renderer: correct occlusion even without WebGL.
 let soft=[],lastSig='',depth=null,pixels=null;
 if(!gl){for(const m of drawMeshes){const d=m.data;for(let i=0;i<d.length;i+=24){let a=d.slice(i,i+3),b=d.slice(i+8,i+11),c=d.slice(i+16,i+19);let u=b.map((v,j)=>v-a[j]),v=c.map((v,j)=>v-a[j]),n=cross(u,v),len=Math.hypot(...n);if(len<1e-10)continue;let normals=[d.slice(i+3,i+6),d.slice(i+11,i+14),d.slice(i+19,i+22)];soft.push({a,b,c,n:normalize(n),normals,center:a.map((x,j)=>(x+b[j]+c[j])/3),m});}}}
-function poseGroup(g){if(/^door[AB]$/.test(g))return doorPose(g.slice(-1));if(!/^[AB]:/.test(g))return null;const b=g.startsWith('B:'),s=b?oppositeState:aState,k=g.slice(2);let p=null;if(k==='windowSlide')p={x:0,z:0,a:0,dx:-.646*s.windowAnim};else if(k==='wardSlide')p={x:0,z:0,a:0,dz:.465*s.wardrobeAnim};else if(k==='wardFixed')p={x:0,z:0,a:0,dz:-.465*s.wardOtherAnim};else if(k==='dogTail')p={x:1.08,z:.30,a:s.dogWag};else if(k==='dogHead')p={x:1.08,z:.59,a:s.dogLook};else if(k==='deskSlide')p={x:0,z:0,a:0,dx:-.15*s.deskAnim};else if(k==='seatSlide')p={x:0,z:0,a:0,dx:-.66*s.chairAnim};else {const h=dHinges[k];if(h)p={x:h.x,z:h.z,a:h.sign*1.24*s['anim_'+k]};}if(!p)return null;if(b)return {...p,z:END-p.z,a:-p.a,dz:-(p.dz||0)};return p;}
+function poseGroup(g){if(/^door[AB]$/.test(g))return doorPose(g.slice(-1));if(!/^[AB]:/.test(g))return null;const b=g.startsWith('B:'),s=b?oppositeState:aState,k=g.slice(2);let p=null;if(k==='windowSlide')p={x:0,z:0,a:0,dx:-.646*s.windowAnim};else if(k==='wardSlide')p={x:0,z:0,a:0,dz:.465*s.wardrobeAnim};else if(k==='wardFixed')p={x:0,z:0,a:0,dz:-.465*s.wardOtherAnim};else if(k==='dogTail')p={x:1.08,z:.30,a:s.dogWag};else if(k==='dogHead')p={x:1.08,z:.59,a:s.dogLook};else if(k==='deskSlide')p={x:0,z:0,a:0,dx:-.15*s.deskAnim};else if(k==='seatSlide'||k==='seatCushion')p={x:0,z:0,a:0,dx:-.66*s.chairAnim};else {const h=dHinges[k];if(h)p={x:h.x,z:h.z,a:h.sign*1.24*s['anim_'+k]};}if(!p)return null;if(b)return {...p,z:END-p.z,a:-p.a,dz:-(p.dz||0)};return p;}
  function modelGroup(g){const p=poseGroup(g);if(!p)return identity;const {x,z,a}=p,c=Math.cos(a),sn=Math.sin(a);return new Float32Array([c,0,-sn,0,0,1,0,0,sn,0,c,0,x-c*x-sn*z+(p.dx||0),0,z+sn*x-c*z+(p.dz||0),1]);}
  function renderSoftware(e,target,fov,w,h){const selected=highlightedGroup();const sig=[selected,...e,...target,fov,w,h,night,opened,overview,tvMode,deskAnim.toFixed(2),wardrobeAnim.toFixed(2),tvUpperAnim.toFixed(2),bedUpperAnim.toFixed(2),bedBoxAnim.toFixed(2),chairAnim.toFixed(2),doorState.A.v,doorState.B.v,bState.chair,bState.wardrobeAnim,bState.bedAnim,bState.tv,bState.angleAnim.toFixed(3),bState.chairAnim.toFixed(3),bState.upperAnim.toFixed(3),bState.bedUpperAnim.toFixed(3),doorState.C.v,...Object.values(cState),doorState.D.v,...Object.values(dState),...Object.values(aState),...Object.values(oppositeState)].join(',');if(sig===lastSig)return;lastSig=sig;
  if(!depth||depth.length!==w*h){depth=new Float32Array(w*h);pixels=ctx.createImageData(w,h)}depth.fill(0);let arr=pixels.data;let bg=night?[37,40,39]:[164,166,159];for(let i=0;i<arr.length;i+=4){arr[i]=bg[0];arr[i+1]=bg[1];arr[i+2]=bg[2];arr[i+3]=255;}
@@ -755,6 +771,7 @@ function actionFor(group){const door=/^door([ABCD])$/.exec(group);if(door){const
  const curtainLayer=/^curtain(?:Control)?(Linen|Blackout)(?:[LR]\d+)?$/.exec(k);if(curtainLayer){const prop=curtainLayer[1].toLowerCase(),label=prop==='linen'?'cortina de linho':'blackout';return make(prop,(state[prop]?'Abrir ':'Fechar ')+label,()=>{state[prop]=!state[prop];updateToggleButtons();});}
  if(k==='switchNight')return make('night',night?'Alternar para dia':'Alternar para noite',toggleNight);
  if(k==='switchWarm')return make('warm',cState.light?'Desligar LED':'Ligar LED',toggleWarm);
+ if(k==='switch_ledOffice'&&isSplitUnit(id))return make('ledOffice',state.ledOffice?'Apagar LED do escritório (touch)':'Acender LED do escritório (touch)',()=>{state.ledOffice=!state.ledOffice;updateToggleButtons();});
  if(k==='switch_ledBedroom'&&isSplitUnit(id))return make('ledBedroom',state.ledBedroom?'Apagar LED do quarto (touch)':'Acender LED do quarto (touch)',()=>{state.ledBedroom=!state.ledBedroom;updateToggleButtons();});
  if(k.startsWith('switch_led')&&isSplitUnit(id)){const p=k.slice(7),label=({ledSala:'sala',ledTV:'TV',ledKitchen:'cozinha',ledOffice:'escritório',ledBedroom:'quarto'})[p];if(!label)return null;return make(p,(state[p]?'Desligar':'Ligar')+' LED '+label,()=>{state[p]=!state[p];updateToggleButtons();});}
  if(k==='tvLiving'||k==='tvBed'||k==='tvParked')return make('tv',(state.tv)?'Desligar TV':'Ligar TV',toggleTV);
@@ -766,6 +783,8 @@ function actionFor(group){const door=/^door([ABCD])$/.exec(group);if(door){const
  if(/^bedLid\d+$/.test(k)||k==='bedBase')return make('bed',(state.bed)?'Fechar cama baú':'Abrir cama baú',toggleBedBox);
  if(/^bedUpper\d+$/.test(k)||/^cabLeft|^cabCross|^bedCab|^backCab/.test(k))return make('bedUpper',(state.bedUpper)?'Fechar armários do quarto':'Abrir armários do quarto',toggleBedUpper);
  if(/^tvUpper\d+$/.test(k)||/^cabTV|^cabKitchen|^cabFridge|^kitchenCab|^fridgeCab/.test(k))return make('upper',(state.upper)?'Fechar armários superiores':'Abrir armários superiores',toggleTvUpper);
+ if(k==='seatCushion')return state.chair?make('officeSit',officeSeated?'Levantar':'Sentar no PC',toggleOfficeSit):make('chair','Puxar cadeira',toggleTable);
+ if(k==='seatSlide'&&officeSeated)return make('officeSit','Levantar',toggleOfficeSit);
  if(k==='seatSlide'||k==='tableClosed'||k==='tableOpen')return make('chair',(state.chair)?'Recolher cadeira':'Puxar cadeira',toggleTable);
  if(/^deskLeaf\d+$/.test(k)||k==='deskSlide'||k==='deskHandle')return make('desk',(state.desk)?'Recolher bancada':'Estender bancada',toggleDesk);
  if(k==='dineSlide')return make('dine',cState.dine?'Recolher mesa':'Abrir mesa',toggleDesk);
@@ -812,7 +831,8 @@ if(t-lastAimAt>=55){lastAimAt=t;const sig=[...eye,yaw,pitch,aim.u,aim.v,locked()
 if(now>=feedbackUntil){const a=highlightHit?.action;el.textContent=a?(touchOnly?'Toque novamente · ':locked()?'E / clique · ':'Clique · ')+a.label:'';el.classList.toggle('shown',!!a);}
 }
 function frame(t){ const dt=Math.min(0.05, (t-last)/1000 || 0); last=t; for(const id of doors){const d=doorState[id],v=d.open?1:0;d.v=Math.abs(v-d.v)<.002?v:d.v+(v-d.v)*Math.min(1,dt*6);}for(const [prop,key] of [['chair','chairAnim'],['wardrobe','wardrobeAnim'],['bed','bedAnim'],['angle','angleAnim'],['upper','upperAnim'],['bedUpper','bedUpperAnim']]){bState[key]+=((bState[prop]?1:0)-bState[key])*Math.min(1,dt*7);cState[key]+=((cState[prop]?1:0)-cState[key])*Math.min(1,dt*7);dState[key]+=((dState[prop]?1:0)-dState[key])*Math.min(1,dt*7);aState[key]+=((aState[prop]?1:0)-aState[key])*Math.min(1,dt*7);oppositeState[key]+=((oppositeState[prop]?1:0)-oppositeState[key])*Math.min(1,dt*7);}dState.deskAnim+=((dState.desk?1:0)-dState.deskAnim)*Math.min(1,dt*7);dState.trayAnim+=((dState.tray?1:0)-dState.trayAnim)*Math.min(1,dt*7);for(const k of ['desk','tray','corner','wardOther'])for(const s of [aState,oppositeState])s[k+'Anim']+=((s[k]?1:0)-s[k+'Anim'])*Math.min(1,dt*7);for(const s of [aState,oppositeState]){for(const k of ['linen','blackout','window']){const a=k+'Anim',v=(k==='window'?s.windowOpen:s[k])?1:0;s[a]=Math.abs(s[a]-v)<.002?v:s[a]+(v-s[a])*Math.min(1,dt*5);}for(const k of cabinetIds){const a='anim_'+k,v=s['door_'+k]?1:0;s[a]=Math.abs(s[a]-v)<.002?v:s[a]+(v-s[a])*Math.min(1,dt*7);}s.dogPetLeft=Math.max(0,s.dogPetLeft-dt);s.dogTime+=dt;const active=s.dogPetLeft>0;s.dogWag=Math.sin(s.dogTime*(active?15:3))*(active?.72:.18);s.dogLook=Math.sin(s.dogTime*(active?4:1.1))*(active?.21:.08);}for(const k of ['dine','pantry'])cState[k+'Anim']+=((cState[k]?1:0)-cState[k+'Anim'])*Math.min(1,dt*7); chairAnim += ((opened?1:0)-chairAnim)*Math.min(1,dt*8); deskAnim += ((deskOpen?1:0)-deskAnim)*Math.min(1,dt*8); wardrobeAnim += ((wardrobeOpen?1:0)-wardrobeAnim)*Math.min(1,dt*8); tvUpperAnim += ((tvUpperOpen?1:0)-tvUpperAnim)*Math.min(1,dt*8); bedUpperAnim += ((bedUpperOpen?1:0)-bedUpperAnim)*Math.min(1,dt*8); bedBoxAnim += ((bedBoxOpen?1:0)-bedBoxAnim)*Math.min(1,dt*7); if(transition){ const k=Math.min(1,(t-transition.t)/700), s=k*k*(3-2*k); eye=transition.from.map((x,i)=>x+(transition.to[i]-x)*s); yaw=transition.y0+(transition.y1-transition.y0)*s; pitch=transition.p0+(transition.p1-transition.p0)*s; if(k===1) transition=null; }
-  if((keys.size||Math.abs(analogF)>0||Math.abs(analogR)>0) && !overview && overlay.classList.contains('hidden')){ if(eye[1]<1.2){const b=zone()==='B',z=eye[0]>1.8?.84:.58;eye=[eye[0]>1.8?2.13:1.52,1.62,b?END-z:z];} transition=null; auto=false; updateToggleButtons(); const f=(keys.has('f')?1:0)-(keys.has('b')?1:0)+analogF, r=(keys.has('r')?1:0)-(keys.has('l')?1:0)+analogR, len=Math.max(1,Math.hypot(f,r)); const dx=(Math.sin(yaw)*f-Math.cos(yaw)*r)*dt*0.88/len, dz=(Math.cos(yaw)*f+Math.sin(yaw)*r)*dt*0.88/len; if(clearPoint(eye[0]+dx,eye[2])) eye[0]+=dx; if(clearPoint(eye[0],eye[2]+dz)) eye[2]+=dz; }
+  if(seatMotion){const k=Math.max(0,Math.min(1,(t-seatMotion.t)/550)),v=k*k*(3-2*k);eye=seatMotion.from.map((x,i)=>x+(seatMotion.to[i]-x)*v);yaw=seatMotion.y0+(seatMotion.y1-seatMotion.y0)*v;pitch=seatMotion.p0+(seatMotion.p1-seatMotion.p0)*v;if(k===1)seatMotion=null;}
+  if(!officeSeated&&!seatMotion&&(keys.size||Math.abs(analogF)>0||Math.abs(analogR)>0) && !overview && overlay.classList.contains('hidden')){ if(eye[1]<1.2){const b=zone()==='B',z=eye[0]>1.8?.84:.58;eye=[eye[0]>1.8?2.13:1.52,STAND_EYE,b?END-z:z];}else eye[1]=STAND_EYE; transition=null; auto=false; updateToggleButtons(); const f=(keys.has('f')?1:0)-(keys.has('b')?1:0)+analogF, r=(keys.has('r')?1:0)-(keys.has('l')?1:0)+analogR, len=Math.max(1,Math.hypot(f,r)); const dx=(Math.sin(yaw)*f-Math.cos(yaw)*r)*dt*0.88/len, dz=(Math.cos(yaw)*f+Math.sin(yaw)*r)*dt*0.88/len; if(clearPoint(eye[0]+dx,eye[2])) eye[0]+=dx; if(clearPoint(eye[0],eye[2]+dz)) eye[2]+=dz; }
   const ratio=gl?Math.min(devicePixelRatio||1,touchOnly?1.25:1.5):Math.min(1,(touchOnly?420:600)/Math.max(canvas.clientWidth,canvas.clientHeight)), w=Math.round(canvas.clientWidth*ratio), h=Math.round(canvas.clientHeight*ratio); if(canvas.width!==w||canvas.height!==h){ canvas.width=w; canvas.height=h; }
   if(gl){ gl.viewport(0,0,w,h); gl.clearColor(night?0.13:0.62, night?0.14:0.63, night?0.15:0.60, 1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); }
   let e=eye, target=[eye[0]+Math.sin(yaw)*Math.cos(pitch), eye[1]+Math.sin(pitch), eye[2]+Math.cos(yaw)*Math.cos(pitch)];
