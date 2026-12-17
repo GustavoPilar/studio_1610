@@ -91,3 +91,7 @@ Referência anterior (Ideia Original): commit 7c6ced1dad480e3d6f378bf64e13f5c792
 ## Interações individuais e dachshund
 
 Cada folha articulada do quarto e cozinha tem estado e animação próprios. Roupeiro com duas folhas acionáveis em trilhos distintos (seleção de um lado por vez). Aéreo do banheiro com duas folhas articuladas no trecho de 92 cm, mais a porta de enrolar de canto independente. Nicho de apoio aberto para a cama entre 81 e 141 cm, com celular, tomada ilustrativa e LED; torre externa preservada. Dachshund miniatura preto e castanho modelado em 3D junto à janela: abana a cauda e movimenta a cabeça; E/clique ou duplo toque faz carinho e ativa reação de quatro segundos. Sem alteração das dimensões estruturais ou da disposição do quarto. Modelo pet estilizado, não simulação de física animal.
+
+## Cabeceira suspensa em L e LED fino
+
+Cabeceira contínua em madeira escura, 8 cm de altura frontal e 10 cm de profundidade, sem abertura na quina: trecho lateral de 179 cm até a união e trecho transversal de 142 cm. Face inferior a 178 cm do piso. Fita COB conceitual de 8 mm de largura e 2 mm de espessura aparente, sem moldura, sob a cabeceira em vez dos aéreos; circuito LED quarto preservado. A fita do nicho lateral também foi afinada. Iluminação quente localizada abaixo do L nos renderizadores WebGL e software, vinculada ao interruptor. Efeito visual aproximado, não cálculo luminotécnico nem especificação de instalação elétrica. Demais móveis e interações preservados.
