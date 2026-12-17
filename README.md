@@ -83,3 +83,7 @@ Mantém somente a geometria espelhada do antigo 1611, na posição original do o
 ## Paleta fendi
 
 A unidade 1610 recebe paredes base #E7E0D5, parede do sofá #9D8F80, parede do quarto #BDB2A2, teto #F4EFE7, frentes da marcenaria #C3B6A5 e cortinas #DAD0BD. Carvalho #CDB38F, ripado de nogueira #79513C e sofá preto #202222 preservados. Cabeceira, enxoval e backsplash em tons neutros quentes. Reduzida a intensidade da dominante amarela do shader para preservar a leitura de fendi; controles de luz existentes mantidos. As cores são referências digitais, não especificações de tintas nem simulação fotométrica calibrada. Geometria e dimensões mantidas.
+
+## Quarto revisado — 17/12/2026
+
+Referência anterior (Ideia Original): commit 7c6ced1dad480e3d6f378bf64e13f5c79242c6a1, preservado. Pé-direito revisado para 260 cm conforme nova referência do usuário; divisória com núcleo de 7 cm e ripado até o teto. Na parede direita, 294 cm nominais incluem 7,5 cm até a face da parede do banheiro; 286,5 cm livres = roupeiro 97,5 cm + cama 188 cm + 1 cm de folgas. Roupeiro 50 cm de profundidade, altura 260 cm, portas de correr, cabideiros e cestos. Aéreos 142 cm de largura, 60 cm de altura, base a 200 cm, profundidades 50/45 cm; porta de canto com animação de enrolar para dentro, outra com dobradiça. Torre pet 41 × 45 × 260 cm, divisões ajustadas para MDF 18 mm; caminha aberta. Madeira #302A27, portas #DDD3C7, parede do quarto #C9B79F (areia escolhida na prévia), baú #36383C. LED quente mantido. Medidas conceituais, não projeto executivo de marcenaria.
