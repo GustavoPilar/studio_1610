@@ -326,36 +326,8 @@ for(const sign of [-1,1])beam([xbFront+.002,xbY-.005,xbZ+.114-sign*.004],[xbFron
 current='xboxBody';RB(xbFront+.001,mediaTop+.014,xbZ-.112,.002,.006,.013,.0006,'#454a4c',5);box(xbFront+.0022,mediaTop+.014,xbZ-.112,.001,.0018,.008,'#99a0a3',5);ell(xbFront+.001,mediaTop+.014,xbZ-.092,.001,.003,.003,'#b8bcbf',5);
 // Rear connectors face wall, no optical disc slot.
 for(const [z,w,h] of [[-.109,.018,.008],[-.077,.015,.008],[-.046,.015,.008],[-.012,.018,.01],[.025,.026,.007],[.073,.018,.008]])box(xbX-.076,xbY,xbZ+z,.001,w*.0+h,w,'#464b50',5);
-// Compact two-controller dock, two white controllers in separate cradles.
-const dockX=2.088,dockZ=2.216,dockY=mediaTop+.017;
-current='xboxDock';RB(dockX,dockY,dockZ,.152,.034,.33,.009,'#28292b',5);
-for(const z of [dockZ-.081,dockZ+.081]){
- RB(dockX,mediaTop+.043,z,.087,.024,.125,.012,'#3c3d3f',5);
- box(dockX+.073,mediaTop+.019,z,.002,.004,.018,'#a0a3a1',5);
-}
-function controller(z,id){
- current=id;const x=dockX-.002,y=mediaTop+.106;
- // Face outward and slightly upward; body, rounded handles and shoulders.
- RB(x,y,z,.046,.079,.137,.019,'#eeeef0',5);
- for(const sign of [-1,1]){
-  ell(x-.002,y-.032,z+sign*.054,.027,.046,.027,'#ededee',5,sign*.14);
-  RB(x-.004,y+.041,z+sign*.048,.042,.020,.038,.006,'#323537',5);
-  RB(x-.019,y+.029,z+sign*.049,.020,.026,.033,.007,'#202326',5);
- }
- // Offset analog sticks, textured caps, hybrid D-pad, ABXY, menu and Xbox button.
- for(const [dy,dz] of [[.012,-.041],[-.017,.022]]){
-  ell(x+.026,y+dy,z+dz,.005,.012,.012,'#25272a',5);ell(x+.032,y+dy,z+dz,.006,.009,.009,'#151719',5);
-  for(let i=0;i<8;i++){const t=i*Math.PI/4;ell(x+.036,y+dy+.006*Math.cos(t),z+dz+.006*Math.sin(t),.0009,.0011,.0011,'#4c4e50',5);}
- }
- ell(x+.025,y-.017,z-.025,.004,.012,.012,'#242628',5);box(x+.030,y-.017,z-.025,.003,.005,.019,'#3b3d40',5);box(x+.031,y-.017,z-.025,.003,.019,.005,'#3b3d40',5);
- for(const [dy,dz,c] of [[.025,.043,'#d3b95b'],[.004,.043,'#65aa68'],[.014,.054,'#bf5558'],[.014,.032,'#638fc9']])ell(x+.027,y+dy,z+dz,.004,.005,.005,c,5);
- for(const dz of [-.012,0,.012])ell(x+.026,y-.002,z+dz,.003,.003,.003,'#616365',5);
- ell(x+.026,y+.029,z,.004,.008,.008,'#dedfe0',5);
- for(const sign of [-1,1])beam([x+.031,y+.025,z-sign*.0035],[x+.031,y+.033,z+sign*.0035],.0007,'#55595a',5);
-}
-controller(dockZ-.081,'xboxController0');controller(dockZ+.081,'xboxController1');
-// Small 18 x 22 cm portrait frame, layered mat, illustrated landscape and rear easel.
-const photoZ=1.29,photoY=mediaTop+.112,photoX=2.045;
+// Preserve the small 18 x 22 cm framed picture on the slatted wall instead of the shelf.
+const photoZ=2.70,photoY=1.38,photoX=1.950;
 current='mediaPhoto';RB(photoX,photoY,photoZ,.024,.22,.18,.002,'#242426',1);
 box(photoX+.013,photoY,photoZ,.003,.196,.156,'#e5ded2',2);
 box(photoX+.015,photoY,photoZ,.001,.164,.124,'#a8a5a1',2);
@@ -368,7 +340,7 @@ tri([fx+.003,py+.030,pz+.124],[fx+.003,py+.030,pz+.017],[fx+.003,py+.104,pz+.099
 photoQuad(py,py+.027,pz,pz+.124,'#4d625f');
 for(const z of [photoZ-.077,photoZ+.077])box(photoX+.016,photoY,z,.004,.208,.008,'#35302d',1);
 for(const y of [photoY-.104,photoY+.104])box(photoX+.016,y,photoZ,.004,.008,.162,'#35302d',1);
-beam([photoX-.013,photoY+.023,photoZ],[photoX-.057,mediaTop+.004,photoZ],.006,'#383431',1);
+box(photoX-.014,photoY,photoZ,.004,.060,.080,'#383431',1);
 current='ledTV';box(2.01,2.089,1.78,.008,.002,1.18,'#ffe0a5',4);
 
 for(const [k,a] of fourth){for(let i=before.get(k)||0;i<a.length;i+=8)a[i+2]+=-0.16;}}
@@ -429,7 +401,7 @@ current='monitorOn';box(monX-.0245,monY+.006,dz,.002,.2965,.527,'#405d72',4);
 current='monitorDesktop';box(monX-.026,monY-.134,dz,.001,.012,.525,'#20303b',4);for(let i=0;i<5;i++)box(monX-.027,monY+.119-i*.034,dz-.24,.001,.016,.015,['#dae6ee','#61a8c4','#e8c778','#c4d2d9','#a8bead'][i],4);
 current='monitorNoSignal';box(monX-.026,monY+.006,dz,.001,.2965,.527,'#151b20',4);box(monX-.027,monY+.005,dz,.001,.031,.125,'#343d45',4);box(monX-.028,monY+.005,dz,.001,.004,.074,'#9ca7af',4);
 // Galaxy Glass M Mini: 348 depth x 280 width x 377 height mm, front facing room.
-const pcX=3.30,pcZ=dz,pcBottom=1.668,pcH=.377,pcD=.348,pcW=.28,pcTop=pcBottom+pcH,pcL=pcX-pcD/2,pcR=pcX+pcD/2,pcF=pcZ-pcW/2,pcB=pcZ+pcW/2;
+const pcX=3.30,pcZ=dz+.085,pcBottom=1.668,pcH=.377,pcD=.348,pcW=.28,pcTop=pcBottom+pcH,pcL=pcX-pcD/2,pcR=pcX+pcD/2,pcF=pcZ-pcW/2,pcB=pcZ+pcW/2;
 current='pcCase';for(const y of [pcBottom+.008,pcTop-.008])box(pcX,y,pcZ,pcD,.016,pcW,'#f1f1ed',5);
 box(pcR-.008,pcBottom+pcH/2,pcZ,.016,pcH,pcW,'#e9eae6',5);box(pcX,pcBottom+pcH/2,pcB-.008,pcD,pcH,.016,'#e7e8e5',5);
 for(const x of [pcL+.008,pcR-.008])for(const z of [pcF+.008,pcB-.008])box(x,pcBottom+pcH/2,z,.016,pcH,.016,'#f5f5f0',5);
@@ -455,6 +427,39 @@ current='pcCase';for(let z of [pcF+.080,pcF+.105,pcF+.130])box(pcL-.002,pcTop-.0
 // the seated user's left in the final mirrored B unit. Preserve outward normals/winding.
 for(const [key,data] of [...fourth])if(/^pc(?:Case|Glass|Hardware|Fans|FanLight|Power|PowerLight)\|/.test(key)){
  const corrected=[];for(let i=0;i<data.length;i+=24)for(const off of [0,16,8]){const j=i+off;corrected.push(data[j],data[j+1],2*pcZ-data[j+2],data[j+3],data[j+4],-data[j+5],data[j+6],data[j+7]);}fourth.set(key,corrected);
+}
+// Compact two-controller dock, two white controllers in separate cradles.
+const dockX=3.275,dockZ=1.95,dockY=pcBottom+.017;
+current='xboxDock';RB(dockX,dockY,dockZ,.152,.034,.33,.009,'#28292b',5);
+for(const z of [dockZ-.081,dockZ+.081]){
+ RB(dockX,pcBottom+.043,z,.087,.024,.125,.012,'#3c3d3f',5);
+ box(dockX+.073,pcBottom+.019,z,.002,.004,.018,'#a0a3a1',5);
+}
+function controller(z,id){
+ current=id;const x=dockX-.002,y=pcBottom+.106;
+ // Face outward and slightly upward; body, rounded handles and shoulders.
+ RB(x,y,z,.046,.079,.137,.019,'#eeeef0',5);
+ for(const sign of [-1,1]){
+  ell(x-.002,y-.032,z+sign*.054,.027,.046,.027,'#ededee',5,sign*.14);
+  RB(x-.004,y+.041,z+sign*.048,.042,.020,.038,.006,'#323537',5);
+  RB(x-.019,y+.029,z+sign*.049,.020,.026,.033,.007,'#202326',5);
+ }
+ // Offset analog sticks, textured caps, hybrid D-pad, ABXY, menu and Xbox button.
+ for(const [dy,dz] of [[.012,-.041],[-.017,.022]]){
+  ell(x+.026,y+dy,z+dz,.005,.012,.012,'#25272a',5);ell(x+.032,y+dy,z+dz,.006,.009,.009,'#151719',5);
+  for(let i=0;i<8;i++){const t=i*Math.PI/4;ell(x+.036,y+dy+.006*Math.cos(t),z+dz+.006*Math.sin(t),.0009,.0011,.0011,'#4c4e50',5);}
+ }
+ ell(x+.025,y-.017,z-.025,.004,.012,.012,'#242628',5);box(x+.030,y-.017,z-.025,.003,.005,.019,'#3b3d40',5);box(x+.031,y-.017,z-.025,.003,.019,.005,'#3b3d40',5);
+ for(const [dy,dz,c] of [[.025,.043,'#d3b95b'],[.004,.043,'#65aa68'],[.014,.054,'#bf5558'],[.014,.032,'#638fc9']])ell(x+.027,y+dy,z+dz,.004,.005,.005,c,5);
+ for(const dz of [-.012,0,.012])ell(x+.026,y-.002,z+dz,.003,.003,.003,'#616365',5);
+ ell(x+.026,y+.029,z,.004,.008,.008,'#dedfe0',5);
+ for(const sign of [-1,1])beam([x+.031,y+.025,z-sign*.0035],[x+.031,y+.033,z+sign*.0035],.0007,'#55595a',5);
+}
+controller(dockZ-.081,'xboxController0');controller(dockZ+.081,'xboxController1');
+// Rotate dock and both controllers 90 degrees as a single rigid assembly.
+// Its long axis follows the shelf depth; faces point toward the window.
+for(const [key,data] of [...fourth])if(/^xbox(?:Dock|Controller[01])\|/.test(key)){
+ for(let i=0;i<data.length;i+=8){const x=data[i]-dockX,z=data[i+2]-dockZ,nx=data[i+3],nz=data[i+5];data[i]=dockX+z;data[i+2]=dockZ-x;data[i+3]=nz;data[i+5]=-nx;}
 }
 // Wireless compact keyboard, sculpted mouse and graphite mat.
 current='mousepad';RB(3.123,deskY+.0025,dz,.225,.005,.565,.003,'#292a2b',3);
@@ -690,6 +695,7 @@ function look(eye,target){ const z=normalize(eye.map((x,i)=>x-target[i])), x=nor
 function persp(fov,aspect,n,f){ const q=1/Math.tan(fov/2); return new Float32Array([q/aspect,0,0,0,0,q,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]); }
 function mul(a,b){ const c=new Float32Array(16); for(let i=0;i<4;i++) for(let j=0;j<4;j++) for(let k=0;k<4;k++) c[i*4+j]+=a[k*4+j]*b[i*4+k]; return c; }
 
+const WALK_SPEED=1.20,JUMP_HEIGHT=.24,JUMP_GRAVITY=9.81,JUMP_VELOCITY=Math.sqrt(2*JUMP_GRAVITY*JUMP_HEIGHT);
 const PLAYER_HEIGHT=1.83, STAND_EYE=1.72, SEAT_EYE=1.26, SOFA_EYE=1.24, SOFA_TV_Y=1.38, SOFA_X=3.10, SOFA_Z=[1.285,1.955];
 const stops=[
 {name:'Corredor',p:[2.40,STAND_EYE,(D+ENTRY_B)/2],yaw:0,pitch:0,desc:'Corredor do Studio 1610. Aproxime-se da porta para interagir.'},
@@ -726,15 +732,18 @@ function updateStick(x,y){const dx=x-moveTouch.x,dy=y-moveTouch.y,dist=Math.hypo
 
 
 function setDesc(text){desc.textContent=text;if(actionInProgress)actionMessage=text;}
-let officeSeated=false,sofaSeated=null,seatMotion=null;
-function selectStop(i){officeSeated=false;sofaSeated=stops[i].name==='1610 · Sofá'?0:null;seatMotion=null;resetTouch();active=i;overview=false;const s=stops[i];eye=[...s.p];yaw=s.yaw;pitch=s.pitch;transition=null;updateToggleButtons();document.querySelectorAll('#stops button').forEach((b,j)=>b.classList.toggle('active',j===i));setDesc(s.desc);tourStart=performance.now();}
-function updateToggleButtons(){$('#standBtn').style.display=(officeSeated||sofaSeated!==null)&&!overview?'inline-flex':'none';document.body.classList.toggle('overview-mode',overview);$('#overviewBtn').classList.toggle('active',overview);$('#nightBtn').classList.toggle('active',night);$('#nightBtn').textContent=night?'☀ Dia':'☾ Noite';$('#menuNightBtn').textContent=night?'Modo dia':'Modo noite';$('#tourBtn').classList.toggle('active',auto);$('#tourBtn').textContent=auto?'■ Parar':'▶ Tour';$('#menuTourBtn').textContent=auto?'Parar tour':'Iniciar tour guiado';}
-function toggleOverview(){ resetTouch(); overview=!overview; if(overview && locked()) document.exitPointerLock(); if(overview)closeMenu(); auto=false; transition=null; setDesc(overview ? 'Vista geral sem teto: Studio 1610 e corredor.' : stops[active].desc); updateToggleButtons(); }
+let officeSeated=false,sofaSeated=null,seatMotion=null,jumpOffset=0,jumpVelocity=0,jumping=false;
+function cancelJump(){if(jumping)eye[1]=STAND_EYE;jumpOffset=0;jumpVelocity=0;jumping=false;}
+function tryJump(){if(jumping||officeSeated||sofaSeated!==null||seatMotion||overview||!overlay.classList.contains('hidden')||eye[1]<STAND_EYE-.01)return false;transition=null;auto=false;jumpOffset=0;jumpVelocity=JUMP_VELOCITY;jumping=true;updateToggleButtons();return true;}
+$('#jumpBtn').onclick=tryJump;
+function selectStop(i){cancelJump();officeSeated=false;sofaSeated=stops[i].name==='1610 · Sofá'?0:null;seatMotion=null;resetTouch();active=i;overview=false;const s=stops[i];eye=[...s.p];yaw=s.yaw;pitch=s.pitch;transition=null;updateToggleButtons();document.querySelectorAll('#stops button').forEach((b,j)=>b.classList.toggle('active',j===i));setDesc(s.desc);tourStart=performance.now();}
+function updateToggleButtons(){$('#jumpBtn').disabled=jumping||officeSeated||sofaSeated!==null||!!seatMotion||overview;$('#standBtn').style.display=(officeSeated||sofaSeated!==null)&&!overview?'inline-flex':'none';document.body.classList.toggle('overview-mode',overview);$('#overviewBtn').classList.toggle('active',overview);$('#nightBtn').classList.toggle('active',night);$('#nightBtn').textContent=night?'☀ Dia':'☾ Noite';$('#menuNightBtn').textContent=night?'Modo dia':'Modo noite';$('#tourBtn').classList.toggle('active',auto);$('#tourBtn').textContent=auto?'■ Parar':'▶ Tour';$('#menuTourBtn').textContent=auto?'Parar tour':'Iniciar tour guiado';}
+function toggleOverview(){ cancelJump();resetTouch(); overview=!overview; if(overview && locked()) document.exitPointerLock(); if(overview)closeMenu(); auto=false; transition=null; setDesc(overview ? 'Vista geral sem teto: Studio 1610 e corredor.' : stops[active].desc); updateToggleButtons(); }
 function toggleNight(){ night=!night; updateToggleButtons(); }
 function toggleTable(){if(officeSeated||sofaSeated!==null||seatMotion){setDesc('Levante-se antes de recolher a cadeira.');return;}if(isSplitUnit(zone())){const s=homeState(),offset=zone()==='D'?CX:0;if(s.chair&&(s.desk||s.deskAnim>.03)){setDesc('Recolha a extensão da bancada antes da cadeira.');return;}if(!s.chair&&eye[0]>offset+2.22&&Math.abs((zone()==='B'?END-eye[2]:eye[2])-.36)<.41){setDesc('Afaste-se da área de abertura da cadeira.');return;}s.chair=!s.chair;updateToggleButtons();setDesc(s.chair?'Cadeira aberta: acesso pela lateral.':'Cadeira recolhida: painel alinhado à bancada.');return;}if(zone()==='C'){toggleDesk();return;}if(zone()==='B'){setDesc('O 1611 não tem mesa de apoio.');return;}if(!opened&&eye[0]>.65&&eye[0]<1.28&&eye[2]>.43&&eye[2]<1.10&&eye[1]>1.2){setDesc('Afaste-se um pouco para puxar a cadeira.');return;}opened=!opened;updateToggleButtons();}
 // The opened chair has a separate interactive seat cushion.
 function toggleOfficeSit(){
- if(seatMotion||sofaSeated!==null)return;
+ if(seatMotion||jumping||sofaSeated!==null)return;
  if(!officeSeated&&(!oppositeState.chair||oppositeState.chairAnim<.98)){setDesc('Puxe a cadeira e aguarde a abertura completa.');return;}
  if(!officeSeated&&zone()!=='B')return;
  resetTouch();keys.clear();auto=false;transition=null;
@@ -747,7 +756,7 @@ function toggleOfficeSit(){
 }
 // Sit on either cushion and face the TV, or return to the clear aisle.
 function toggleSofaSit(index=sofaSeated??0){
- if(seatMotion||officeSeated||zone()!=='B')return;
+ if(seatMotion||jumping||officeSeated||zone()!=='B')return;
  const leaving=sofaSeated===index,seat=leaving?sofaSeated:index;
  resetTouch();keys.clear();auto=false;transition=null;sofaSeated=leaving?null:seat;
  const z=END-SOFA_Z[seat],target=[leaving?2.20:SOFA_X,leaving?STAND_EYE:SOFA_EYE,z];
@@ -782,15 +791,15 @@ function toggleWarm(){if(isSplitUnit(zone())){const s=homeState(),v=!s.ledSala;f
 const overlay=$('#overlay'), enterBtn=$('#enterBtn'), resumeBtn=$('#resumeBtn');
 let firstMenu=true,lastZone='';
 function locked(){ return document.pointerLockElement===canvas; }
-function openMenu(isPause){ resetTouch(); auto=false; transition=null; updateToggleButtons(); keys.clear(); if(locked()) document.exitPointerLock(); overlay.classList.remove('hidden'); firstMenu=!isPause; resumeBtn.style.display=isPause?'inline-flex':'none'; enterBtn.style.display=isPause?'none':'inline-flex'; }
-function closeMenu(){ overlay.classList.add('hidden'); }
+function openMenu(isPause){ cancelJump();$('#jumpBtn').hidden=true;resetTouch(); auto=false; transition=null; updateToggleButtons(); keys.clear(); if(locked()) document.exitPointerLock(); overlay.classList.remove('hidden'); firstMenu=!isPause; resumeBtn.style.display=isPause?'inline-flex':'none'; enterBtn.style.display=isPause?'none':'inline-flex'; }
+function closeMenu(){ overlay.classList.add('hidden');$('#jumpBtn').hidden=false;updateToggleButtons(); }
 function requestGameMode(useFree=false){resetTouch();freeMouse=!!useFree&&!touchOnly;if(overview)overview=false;updateToggleButtons();closeMenu();if(!touchOnly&&!freeMouse&&canvas.requestPointerLock){try{const res=canvas.requestPointerLock();if(res&&res.catch)res.catch(()=>{freeMouse=true;closeMenu();$('#status').textContent='Mouse livre: arraste para olhar e clique no objeto.';});}catch(e){freeMouse=true;closeMenu();}}else if(!touchOnly){$('#status').textContent='Mouse livre: arraste para olhar, clique no objeto ou use E na mira.';}}
 enterBtn.onclick=()=>requestGameMode(false);resumeBtn.onclick=()=>requestGameMode(freeMouse);$('#freeMouseBtn').onclick=()=>requestGameMode(true);
 canvas.addEventListener('click',e=>{if(locked()&&!overview&&overlay.classList.contains('hidden')){e.preventDefault();interactAt(.5,.5);}});
 
 document.addEventListener('pointerlockchange',()=>{ const now=locked(); document.body.classList.toggle('locked',now); if(now){ closeMenu(); } else if(!touchOnly && !overview){ openMenu(true); keys.clear(); } });
 document.addEventListener('pointerlockerror',()=>{ closeMenu(); freeMouse=true;$('#status').textContent='Mouse livre: arraste para olhar e clique no objeto. ESC abre o menu.'; });
-window.addEventListener('keydown',e=>{if(!e.repeat&&(officeSeated||sofaSeated!==null)&&!overview&&overlay.classList.contains('hidden')&&e.key.toLowerCase()==='f'){e.preventDefault();standUp();return;}if(e.key==='Escape'){if(locked())document.exitPointerLock();else openMenu(true);return;}if(overlay.classList.contains('hidden')&&!e.repeat&&!overview&&e.key.toLowerCase()==='e'){e.preventDefault();interactAt(.5,.5);}});
+window.addEventListener('keydown',e=>{if((e.code==='Space'||e.key===' ')&&overlay.classList.contains('hidden')&&!overview){e.preventDefault();if(!e.repeat)tryJump();return;}if(!e.repeat&&(officeSeated||sofaSeated!==null)&&!overview&&overlay.classList.contains('hidden')&&e.key.toLowerCase()==='f'){e.preventDefault();standUp();return;}if(e.key==='Escape'){if(locked())document.exitPointerLock();else openMenu(true);return;}if(overlay.classList.contains('hidden')&&!e.repeat&&!overview&&e.key.toLowerCase()==='e'){e.preventDefault();interactAt(.5,.5);}});
 
 function rotateCamera(dx,dy){ if(seatMotion||(!dx && !dy)) return; if(transition || auto){ transition=null; auto=false; updateToggleButtons(); } if(overview){ orbit -= dx*0.007; orbitY = Math.max(0.22,Math.min(1.48, orbitY + dy*0.006)); } else { yaw -= dx*0.005; pitch = Math.max(-1.4,Math.min(1.4,pitch - dy*0.005)); } }
 document.addEventListener('mousemove',e=>{ if(locked() && !overview){ rotateCamera(e.movementX||0,e.movementY||0); } });
@@ -933,8 +942,15 @@ if(t-lastAimAt>=55){lastAimAt=t;const sig=[...eye,yaw,pitch,aim.u,aim.v,locked()
 if(now>=feedbackUntil){const a=highlightHit?.action;el.textContent=a?(touchOnly?'Toque novamente · ':locked()?'E / clique · ':'Clique · ')+a.label:'';el.classList.toggle('shown',!!a);}
 }
 function frame(t){ const dt=Math.min(0.05, (t-last)/1000 || 0); last=t; for(const id of doors){const d=doorState[id],v=d.open?1:0;d.v=Math.abs(v-d.v)<.002?v:d.v+(v-d.v)*Math.min(1,dt*6);}for(const [prop,key] of [['chair','chairAnim'],['wardrobe','wardrobeAnim'],['bed','bedAnim'],['angle','angleAnim'],['upper','upperAnim'],['bedUpper','bedUpperAnim']]){bState[key]+=((bState[prop]?1:0)-bState[key])*Math.min(1,dt*7);cState[key]+=((cState[prop]?1:0)-cState[key])*Math.min(1,dt*7);dState[key]+=((dState[prop]?1:0)-dState[key])*Math.min(1,dt*7);aState[key]+=((aState[prop]?1:0)-aState[key])*Math.min(1,dt*7);oppositeState[key]+=((oppositeState[prop]?1:0)-oppositeState[key])*Math.min(1,dt*7);}dState.deskAnim+=((dState.desk?1:0)-dState.deskAnim)*Math.min(1,dt*7);dState.trayAnim+=((dState.tray?1:0)-dState.trayAnim)*Math.min(1,dt*7);for(const k of ['desk','tray','corner','wardOther'])for(const s of [aState,oppositeState])s[k+'Anim']+=((s[k]?1:0)-s[k+'Anim'])*Math.min(1,dt*7);for(const s of [aState,oppositeState]){for(const k of ['linen','blackout','window']){const a=k+'Anim',v=(k==='window'?s.windowOpen:s[k])?1:0;s[a]=Math.abs(s[a]-v)<.002?v:s[a]+(v-s[a])*Math.min(1,dt*5);}for(const k of cabinetIds){const a='anim_'+k,v=s['door_'+k]?1:0;s[a]=Math.abs(s[a]-v)<.002?v:s[a]+(v-s[a])*Math.min(1,dt*7);}s.dogPetLeft=Math.max(0,s.dogPetLeft-dt);s.dogTime+=dt;const active=s.dogPetLeft>0;s.dogWag=Math.sin(s.dogTime*(active?15:3))*(active?.72:.18);s.dogLook=Math.sin(s.dogTime*(active?4:1.1))*(active?.21:.08);}for(const k of ['dine','pantry'])cState[k+'Anim']+=((cState[k]?1:0)-cState[k+'Anim'])*Math.min(1,dt*7); chairAnim += ((opened?1:0)-chairAnim)*Math.min(1,dt*8); deskAnim += ((deskOpen?1:0)-deskAnim)*Math.min(1,dt*8); wardrobeAnim += ((wardrobeOpen?1:0)-wardrobeAnim)*Math.min(1,dt*8); tvUpperAnim += ((tvUpperOpen?1:0)-tvUpperAnim)*Math.min(1,dt*8); bedUpperAnim += ((bedUpperOpen?1:0)-bedUpperAnim)*Math.min(1,dt*8); bedBoxAnim += ((bedBoxOpen?1:0)-bedBoxAnim)*Math.min(1,dt*7); if(transition){ const k=Math.min(1,(t-transition.t)/700), s=k*k*(3-2*k); eye=transition.from.map((x,i)=>x+(transition.to[i]-x)*s); yaw=transition.y0+(transition.y1-transition.y0)*s; pitch=transition.p0+(transition.p1-transition.p0)*s; if(k===1) transition=null; }
-  if(seatMotion){const k=Math.max(0,Math.min(1,(t-seatMotion.t)/550)),v=k*k*(3-2*k);eye=seatMotion.from.map((x,i)=>x+(seatMotion.to[i]-x)*v);yaw=seatMotion.y0+(seatMotion.y1-seatMotion.y0)*v;pitch=seatMotion.p0+(seatMotion.p1-seatMotion.p0)*v;if(k===1)seatMotion=null;}
-  if(!officeSeated&&sofaSeated===null&&!seatMotion&&(keys.size||Math.abs(analogF)>0||Math.abs(analogR)>0) && !overview && overlay.classList.contains('hidden')){ if(eye[1]<1.2){const b=zone()==='B',z=eye[0]>1.8?.84:.58;eye=[eye[0]>1.8?2.13:1.52,STAND_EYE,b?END-z:z];}else eye[1]=STAND_EYE; transition=null; auto=false; updateToggleButtons(); const f=(keys.has('f')?1:0)-(keys.has('b')?1:0)+analogF, r=(keys.has('r')?1:0)-(keys.has('l')?1:0)+analogR, len=Math.max(1,Math.hypot(f,r)); const dx=(Math.sin(yaw)*f-Math.cos(yaw)*r)*dt*0.88/len, dz=(Math.cos(yaw)*f+Math.sin(yaw)*r)*dt*0.88/len; if(clearPoint(eye[0]+dx,eye[2])) eye[0]+=dx; if(clearPoint(eye[0],eye[2]+dz)) eye[2]+=dz; }
+  if(seatMotion){const k=Math.max(0,Math.min(1,(t-seatMotion.t)/550)),v=k*k*(3-2*k);eye=seatMotion.from.map((x,i)=>x+(seatMotion.to[i]-x)*v);yaw=seatMotion.y0+(seatMotion.y1-seatMotion.y0)*v;pitch=seatMotion.p0+(seatMotion.p1-seatMotion.p0)*v;if(k===1){seatMotion=null;updateToggleButtons();}}
+  if(!officeSeated&&sofaSeated===null&&!seatMotion&&(keys.size||Math.abs(analogF)>0||Math.abs(analogR)>0) && !overview && overlay.classList.contains('hidden')){ if(eye[1]<1.2){const b=zone()==='B',z=eye[0]>1.8?.84:.58;eye=[eye[0]>1.8?2.13:1.52,STAND_EYE,b?END-z:z];}else eye[1]=STAND_EYE+jumpOffset; transition=null; auto=false; updateToggleButtons(); const f=(keys.has('f')?1:0)-(keys.has('b')?1:0)+analogF, r=(keys.has('r')?1:0)-(keys.has('l')?1:0)+analogR, len=Math.max(1,Math.hypot(f,r)); const dx=(Math.sin(yaw)*f-Math.cos(yaw)*r)*dt*WALK_SPEED/len, dz=(Math.cos(yaw)*f+Math.sin(yaw)*r)*dt*WALK_SPEED/len; if(clearPoint(eye[0]+dx,eye[2])) eye[0]+=dx; if(clearPoint(eye[0],eye[2]+dz)) eye[2]+=dz; }
+  // Integrate vertical motion separately from the unchanged horizontal collision map.
+  // 24 cm jump keeps a 183 cm character below ordinary 210 cm door lintels.
+  if(jumping&&!overview&&overlay.classList.contains('hidden')){
+    jumpOffset+=jumpVelocity*dt-.5*JUMP_GRAVITY*dt*dt;jumpVelocity-=JUMP_GRAVITY*dt;
+    if(jumpOffset<=0&&jumpVelocity<0){cancelJump();updateToggleButtons();}
+    else eye[1]=STAND_EYE+Math.max(0,jumpOffset);
+  }
   const ratio=gl?Math.min(devicePixelRatio||1,touchOnly?1.25:1.5):Math.min(1,(touchOnly?420:600)/Math.max(canvas.clientWidth,canvas.clientHeight)), w=Math.round(canvas.clientWidth*ratio), h=Math.round(canvas.clientHeight*ratio); if(canvas.width!==w||canvas.height!==h){ canvas.width=w; canvas.height=h; }
   if(gl){ gl.viewport(0,0,w,h); gl.clearColor(night?0.13:0.62, night?0.14:0.63, night?0.15:0.60, 1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); }
   let e=eye, target=[eye[0]+Math.sin(yaw)*Math.cos(pitch), eye[1]+Math.sin(pitch), eye[2]+Math.cos(yaw)*Math.cos(pitch)];

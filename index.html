@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Studio 1610 · Tour FPS</title>
-<link rel="stylesheet" href="./css/style.css?v=1610-teca-xbox-v1">
+<link rel="stylesheet" href="./css/style.css?v=1610-controles-pulo-v1">
 </head>
 <body>
 <canvas id="scene"></canvas>
@@ -23,9 +23,9 @@
     <button id="standBtn" style="display:none">Levantar (F)</button>
     <button id="menuBtn">Menu</button>
   </div>
-  <div id="status" class="glass"><b>Controles:</b> clique em <b>Entrar</b> para capturar o mouse como em um jogo. <span class="desktopOnly">WASD anda · E ou clique interage · ESC abre o menu.</span></div>
+  <div id="status" class="glass"><b>Controles:</b> clique em <b>Entrar</b> para capturar o mouse como em um jogo. <span class="desktopOnly">WASD anda · Espaço pula · E ou clique interage · ESC abre o menu.</span></div>
   <div id="mapWrap" class="glass"><canvas id="map" width="202" height="181"></canvas><small>Studio 1610</small></div>
-  <div id="crosshair" aria-hidden="true"></div><div id="interactionHint" role="status" aria-live="polite"></div><div id="fpsHelp" class="glass">WASD · E ou clique para interagir · ESC menu</div>
+  <div id="crosshair" aria-hidden="true"></div><div id="interactionHint" role="status" aria-live="polite"></div><div id="fpsHelp" class="glass">WASD · Espaço pula · E ou clique para interagir · ESC menu</div>
   <div id="bottom">
     <div id="poiPanel" class="glass">
       <div class="eyebrow">Pontos de visita</div>
@@ -38,6 +38,7 @@
     </div>
   </div>
 </div>
+<button id="jumpBtn" aria-label="Pular">↑ Pular</button>
 <div id="touchGuide"><span>ESQUERDA · ANDAR</span><span>DIREITA · OLHAR</span></div>
 <div id="joystick" aria-hidden="true"><div id="joystickKnob"></div></div>
 <div id="overlay">
@@ -57,7 +58,7 @@
         <ul>
           <li>Quarto: portas independentes, nicho de apoio e dachshund interativo; madeira escura e iluminação quente.</li>
           <li>Computador próximo à janela, monitor fixado na parede, assento funcional e tampo extensível.</li>
-          <li>Sofá preto detalhado, dois assentos interativos, duas almofadas cinza-escuro, TV elevada, ripado teca e Xbox horizontal com dois controles; quadro original preservado.</li>
+          <li>Sofá preto detalhado, dois assentos interativos, duas almofadas cinza-escuro, TV elevada, ripado teca e Xbox horizontal; carregador duplo no escritório; quadro original preservado.</li>
           <li>Armários aéreos sobre a cama em formato de L, deixando o piso livre e a cabeceira mais acolhedora.</li>
           <li>Divisória ripada de 1,83 m de largura por 2,60 m de altura, quarto separado, gabinete elevado e nicho pet.</li>
         </ul>
@@ -67,9 +68,9 @@
         <ul>
           <li><b>Entrar</b>: começa o modo jogo.</li>
           <li><b>Mouse</b>: olha ao redor com rotação livre.</li>
-          <li><b>W A S D</b>: anda pelo ambiente.</li>
+          <li><b>W A S D</b>: anda pelo ambiente. <b>Espaço</b>: pula.</li>
           <li><b>Sofá:</b> interaja com um dos dois assentos para sentar. F ou Levantar para sair.</li><li><b>Assento do PC:</b> puxe a cadeira, aguarde e interaja com a almofada. F ou Levantar sai do assento.</li><li><b>ESC</b>: pausa e libera o cursor.</li>
-          <li><b>E ou clique:</b> aponte a mira + para o objeto e interaja.</li><li><b>Mouse livre:</b> arraste para olhar e clique diretamente no objeto.</li><li><b>Celular:</b> dois toques rápidos no objeto; arraste para andar ou olhar.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
+          <li><b>E ou clique:</b> aponte a mira + para o objeto e interaja.</li><li><b>Mouse livre:</b> arraste para olhar e clique diretamente no objeto.</li><li><b>Celular:</b> dois toques rápidos no objeto; arraste para andar ou olhar; botão Pular para saltar.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
         </ul>
       </div>
     </div>
@@ -90,6 +91,6 @@
   </div>
 </div>
 <div id="error" class="glass">Este navegador não disponibilizou WebGL. Abra o arquivo em Chrome, Edge ou Safari com WebGL habilitado.</div>
-<script src="./js/main.js?v=1610-teca-xbox-v1"></script>
+<script src="./js/main.js?v=1610-controles-pulo-v1"></script>
 </body>
 </html>

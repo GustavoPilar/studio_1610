@@ -103,3 +103,8 @@ body.overview-mode #objectHighlight{display:none}
 
 /* Single reflected studio: minimap matches its original corridor footprint. */
 #map{width:166px;height:149px}body.mobile-play #map{width:88px;height:79px}@media(max-width:640px){#map{width:108px;height:97px}body.mobile-play #map{width:88px;height:79px}}
+
+/* Mobile-only jump button, separate from the look and move gestures. */
+#jumpBtn{display:none;position:fixed;z-index:5;right:18px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 158px);min-width:70px;min-height:48px;border-radius:24px;background:#202622df;color:#fff;border:1px solid #ffffff90;touch-action:manipulation;pointer-events:auto;font-size:13px;font-weight:600;user-select:none;-webkit-user-select:none}body.mobile-play:not(.overview-mode) #jumpBtn:not(:disabled){display:block}body.mobile-play #jumpBtn:disabled{display:none}@media(orientation:landscape) and (max-height:550px){#jumpBtn{bottom:76px;right:22px}}
+
+#jumpBtn[hidden]{display:none!important}
