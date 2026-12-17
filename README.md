@@ -163,3 +163,7 @@ O forno e o painel central foram removidos. Módulo seco de 88 cm nominais, trê
 ## Cozinha — bancada integral e acabamento da pia
 
 Tampo auxiliar de 84 × 48 cm (40 cm de curso), alinhado à gaveta de talheres, com três trilhos ilustrativos, intertravamentos e colisão/mini-mapa atualizados. Área extra exposta de 0,336 m²; antes 0,192 m² (+75%). Módulo molhado fechado por frente de lixeira ampliada (45,6 × 38 cm), fascia superior de manutenção até o fundo do tampo, arremates e juntas recuadas; encanamento acessível na execução por painel removível. Proteção lavável de 61 × 60 cm, espessura 12 mm, entre pia e geladeira, sem invadir a folga existente ou o corredor; acabamento quartzoso ilustrativo. Tábua deslocada 2,5 cm para não encostar na proteção. Confirmar ventilação da geladeira, fixação, vedação, resistência à umidade e carga dos trilhos antes de fabricar. Não representa projeto executivo.
+
+## Divisória da cozinha até o teto
+
+O painel de proteção entre pia e geladeira agora vai do tampo (95,25 cm) ao teto (260 cm), com 164,75 cm de altura, 61 cm de profundidade e 12 mm de espessura nominal. Mantidos acabamento quartzoso ilustrativo, posição, projeção no piso e folgas existentes. Painel opaco, contínuo, sem nichos. Na execução real, validar material resistente à umidade, estabilidade, fixação superior e ventilação exigida pelo fabricante da geladeira.

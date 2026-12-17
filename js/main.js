@@ -574,10 +574,12 @@ box(2.978,.53,3.897,.016,.73,.005,kd,1);
 // Backing and end infills close side-view gaps without filling the pipe service cavity.
 box(3.245,.722,3.901,.60,.35,.018,kt,1);
 box(3.245,.722,3.429,.60,.35,.018,kt,1);
-// Washable 12 mm splash guard, inside the existing counter footprint (no aisle intrusion).
-current='kitchenSplashGuard';RB(3.245,1.2525,3.904,.61,.60,.012,.002,kq,2);
+// Full-height washable 12 mm partition from the countertop to ceiling.
+// Same footprint and finish; no intrusion into fridge clearance or aisle.
+const splashBase=.9525,splashHeight=H-splashBase,splashY=splashBase+splashHeight/2;
+current='kitchenSplashGuard';RB(3.245,splashY,3.904,.61,splashHeight,.012,.002,kq,2);
 box(3.245,.9575,3.896,.61,.010,.004,'#b5aa99',2);
-box(3.548,1.2525,3.896,.004,.60,.004,'#b5aa99',2);
+box(3.548,splashY,3.896,.004,splashHeight,.004,'#b5aa99',2);
 current='kitchenPlumbing';beam([3.30,.79,sz],[3.30,.68,sz],.023,'#c2c6c3',5);beam([3.30,.68,sz],[3.46,.68,sz],.023,'#c2c6c3',5);
 // Domino induction cooktop 30 x 52 cm; two independent full-surface hit areas.
 current='kitchenCooktop';RB(3.245,.958,2.78,.52,.018,.30,.005,'#171b1c',5);
