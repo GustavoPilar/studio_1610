@@ -205,3 +205,8 @@ Removidos os acionadores fixos da parede. A própria folha e os puxadores embuti
 ## Banheiro — box de duas folhas V9
 
 Box de 74 × 96 cm preservado, com duas folhas de vidro, uma fixa no trilho interno e outra deslizante no externo (curso de 43,5 cm). O vão livre fica em aproximadamente 44 cm no modelo, menor que no box telescópico anterior. A folha móvel é acionada diretamente por E/clique ou duplo toque; a folha fixa não aciona a porta. Puxador vertical no lado molhado e barra preta externa de 29 cm para toalha, integrados à malha móvel. Chuveiro quadrado preto fosco de 22 × 22 cm, com espalhador e jatos em grade. Organizador de canto em L (34 × 34 cm em planta, duas abas com profundidade de 12–13 cm), base drenante e grade de retenção de ~4 cm. LEDs, colisões e minimapa ajustados; ganchos fixos antigos removidos. Projeto conceitual: confirmar a ergonomia da passagem, ferragens, vidro, carga admissível do toalheiro e fixações com fabricante/profissional antes da execução. Prateleira ilustrativa baseada na descrição solicitada.
+
+
+## Banheiro — dois organizadores em L V10
+
+Dois organizadores iguais de canto (34 × 34 cm em planta), com bases drenantes, grades de retenção de aproximadamente 4 cm e frascos ilustrativos independentes. Bases a 1,20 m e 1,55 m, com distância vertical de 35 cm para acomodar os produtos do casal. Mantidos o LED sob a prateleira inferior, o chuveiro, a porta de duas folhas e o toalheiro. A segunda prateleira ocupa a mesma projeção horizontal, sem ampliar a área de colisão. Fixações conceituais; confirmar a instalação no revestimento e a compatibilidade com a parede antes da execução.
