@@ -5,7 +5,7 @@ const lifeSlots=Array(7).fill(null); // slot 0 = empty hands
 let lifeSelected=0,lifeUIReady=false,lifeHUDSignature='',cometaTime=0;
 const LIFE_NAMES=['frigideira pequena','frigideira grande','panela pequena','panela grande'];
 function heldItem(){return lifeSlots[lifeSelected]||null;}
-function lifeItemName(v){return !v?'Mão livre':v.type==='vessel'?LIFE_NAMES[v.id]:'Controle '+(v.id+1);}
+function lifeItemName(v){return !v?'Mão livre':v.type==='vessel'?LIFE_NAMES[v.id]:v.type==='prop'?HOUSE_PROPS[v.id].name:'Controle '+(v.id+1);}
 function selectLifeSlot(n){
  if(!Number.isInteger(n)||n<0||n>6)return;
  lifeSelected=n;
@@ -35,6 +35,7 @@ function placeVessel(slot){
  const i=item.id,v=COOKWARE[i],drawer='kitchenDrawer'+v.drawer;
  if(slot>=0&&COOKWARE.some((_,j)=>j!==i&&s['kitchenVessel'+j]===slot)){setDesc('Este lugar já está ocupado.');return;}
  if(slot>=0&&slot<2&&s['kitchenHob'+slot]){setDesc('Desligue a zona antes de colocar.');return;}
+ if(slot===2&&HOUSE_PROPS.some((p,i)=>propSlot(i)===2)){setDesc('Retire o objeto da bancada primeiro.');return;}
  if(slot===2&&s.kitchenFryerAtCounter){setDesc('Guarde a Air Fryer primeiro.');return;}
  if(slot===3&&(!s.kitchenTable||s.kitchenTableAnim<.95)){setDesc('Abra a bancada auxiliar completamente.');return;}
  if(slot===-1&&(!s[drawer]||s[drawer+'Anim']<.85)){setDesc('Abra totalmente o gavetão correspondente.');return;}
@@ -101,7 +102,7 @@ function updateLifeHUD(){
   const btn=document.getElementById('lifeSlot'+i),item=lifeSlots[i];
   btn.classList.toggle('chosen',i===lifeSelected);btn.classList.toggle('occupied',!!item);
   btn.setAttribute('aria-pressed',String(i===lifeSelected));btn.title=i===0?'Mão livre':item?lifeItemName(item):'Espaço vazio';
-  btn.querySelector('.slotSymbol').textContent=i===0?'✋':item?(item.type==='controller'?'🎮':COOKWARE[item.id].pot?'🍲':'🍳'):'·';
+  btn.querySelector('.slotSymbol').textContent=i===0?'✋':item?(item.type==='controller'?'🎮':item.type==='prop'?HOUSE_PROPS[item.id].symbol:COOKWARE[item.id].pot?'🍲':'🍳'):'·';
  }
  document.getElementById('lifeHeld').textContent=lifeItemName(active);
  document.getElementById('gameToggle').hidden=active?.type!=='controller';
@@ -134,8 +135,8 @@ function drawLifeAvatar(t,fov){
  }
  function box3(x,y,z,wx,hy,dz,c){prism([x,y-hy/2,z],[x,y+hy/2,z],wx,dz,c);}
  const stand=sofaSeated===null&&!officeSeated,walking=stand&&(keys.size||Math.abs(analogF)+Math.abs(analogR)>.08),sway=walking?Math.sin(t*.010)*.026:Math.sin(t*.002)*.003;
- const item=heldItem(),controller=item?.type==='controller',vessel=item?.type==='vessel';
- const skin='#d3a17d',sleeve='#a25b41',cuff='#824532',pants='#37474a',shoe='#37302c';
+ const item=heldItem(),controller=item?.type==='controller',vessel=item?.type==='vessel',prop=item?.type==='prop';
+ const skin='#d3a17d',sleeve=HOUSE_CLOTHES.top[oppositeState.lifeTop].color,cuff=sleeve,pants=HOUSE_CLOTHES.bottom[oppositeState.lifeBottom].color,shoe=HOUSE_CLOTHES.shoe[oppositeState.lifeShoe].color;
  // Body is anchored to the character, not the view: looking down reveals legs and boots.
  if(pitch<-.38){
   const cp=Math.cos(pitch),sp=Math.sin(pitch);
@@ -172,8 +173,11 @@ function drawLifeAvatar(t,fov){
   for(const [dx,dz,color] of [[.076,.012,'#87b76c'],[.046,.033,'#dbab4d'],[.100,.034,'#ba6d69'],[.076,.054,'#659bcf']])box3(dx*sideScale,cY+.043,cz+dz,.017,.009,.017,color);
   box3(-.045*sideScale,cY+.044,cz+.038,.048,.007,.013,'#41494b');box3(-.045*sideScale,cY+.046,cz+.038,.013,.008,.048,'#41494b');
  }else{
-  const hx=(vessel ? .28 : .36)*sideScale,hy=-.27+sway,hz=.76;
+  const hx=(vessel||prop ? .28 : .36)*sideScale,hy=-.27+sway,hz=.76;
   arm(1,hx,hy,hz);
+  if(prop){
+   const group='B:houseProp'+item.id,bb=groupBounds(group);if(bb){const center=bb.lo.map((v,i)=>(v+bb.hi[i])/2),scale=Math.min(1.7,.22/Math.max(...bb.hi.map((v,i)=>v-bb.lo[i]))),map=p=>[hx+(p[0]-center[0])*scale,hy+.11+(p[1]-center[1])*scale,hz+.065+(p[2]-center[2])*scale];for(const m of meshes){if(m.group!==group)continue;const d=m.pickData,hex='#'+m.col.map(a=>Math.round(a*255).toString(16).padStart(2,'0')).join('');for(let j=0;j<d.length;j+=24){const p=[map(d.slice(j,j+3)),map(d.slice(j+8,j+11)),map(d.slice(j+16,j+19))],n=norm(cross3(sub(p[1],p[0]),sub(p[2],p[0])));if(dot(n,p[0])>0)continue;poly(p,shade(hex,.8+.2*Math.abs(n[1])));}}}
+  }
   if(vessel){
    // Render the same cookware geometry in the hand, in camera-space; no world duplicate.
    const i=item.id,base='B:kitchenVessel'+i+'0',cx=hx-.040,cy=hy+.025,cz=hz+.095;

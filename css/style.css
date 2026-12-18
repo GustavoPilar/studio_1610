@@ -133,3 +133,5 @@ body.mobile-play #lifeSlots{gap:3px;padding:4px}
 body.locked .cometaControls{display:none}
 @media(max-width:420px){body.mobile-play #lifeHUD{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 85px)}.lifeSlot{width:37px;height:37px}.slotSymbol{font-size:20px}#cometaHUD{top:90px}}
 @media(orientation:landscape) and (max-height:550px){body.mobile-play #lifeHUD{bottom:62px}body.mobile-play .lifeSlot{width:37px;height:37px}#cometaHUD{top:8px}}
+
+#houseActions{pointer-events:auto;display:flex;gap:5px;justify-content:center}#houseActions[hidden]{display:none!important}#houseActions button{font-size:12px;padding:5px 10px;background:#36463c;border-radius:8px}

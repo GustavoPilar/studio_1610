@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Studio 1610 · Tour FPS</title>
-<link rel="stylesheet" href="./css/style.css?v=1610-vida-v18">
+<link rel="stylesheet" href="./css/style.css?v=1610-vida-v19">
 </head>
 <body>
 <canvas id="scene"></canvas>
@@ -26,7 +26,7 @@
   </div>
   <div id="status" class="glass"><b>Controles:</b> clique em <b>Entrar</b> para capturar o mouse como em um jogo. <span class="desktopOnly">WASD anda · Espaço pula · E ou clique interage · ESC abre o menu.</span></div>
   <div id="mapWrap" class="glass"><canvas id="map" width="202" height="181"></canvas><small>Studio 1610</small></div>
-  <div id="crosshair" aria-hidden="true"></div><div id="interactionHint" role="status" aria-live="polite"></div><div id="fpsHelp" class="glass">WASD · Espaço pula · E interage · 0–6 inventário · G joga · ESC menu</div>
+  <div id="crosshair" aria-hidden="true"></div><div id="interactionHint" role="status" aria-live="polite"></div><div id="fpsHelp" class="glass">WASD · Espaço pula · E interage · 0–6 inventário · U usa · R devolve · G joga · ESC menu</div>
   <div id="bottom">
     <div id="poiPanel" class="glass">
       <div class="eyebrow">Pontos de visita</div>
@@ -44,7 +44,7 @@
 <div id="joystick" aria-hidden="true"><div id="joystickKnob"></div></div>
 <div id="lifeHUD" hidden aria-label="Inventário">
   <div id="lifeTop"><span id="lifeHeld">Mão livre</span><button id="gameToggle" hidden>Jogar (G)</button></div>
-  <div id="lifeSlots"><button id="lifeSlot0" class="lifeSlot" aria-label="Mão livre"><span class="slotNumber">0</span><span class="slotSymbol">✋</span></button><button id="lifeSlot1" class="lifeSlot" aria-label="Inventário 1"><span class="slotNumber">1</span><span class="slotSymbol">·</span></button><button id="lifeSlot2" class="lifeSlot" aria-label="Inventário 2"><span class="slotNumber">2</span><span class="slotSymbol">·</span></button><button id="lifeSlot3" class="lifeSlot" aria-label="Inventário 3"><span class="slotNumber">3</span><span class="slotSymbol">·</span></button><button id="lifeSlot4" class="lifeSlot" aria-label="Inventário 4"><span class="slotNumber">4</span><span class="slotSymbol">·</span></button><button id="lifeSlot5" class="lifeSlot" aria-label="Inventário 5"><span class="slotNumber">5</span><span class="slotSymbol">·</span></button><button id="lifeSlot6" class="lifeSlot" aria-label="Inventário 6"><span class="slotNumber">6</span><span class="slotSymbol">·</span></button></div>
+  <div id="houseActions" hidden><button id="houseUse">Usar (U)</button><button id="houseReturn">Devolver (R)</button></div><div id="lifeSlots"><button id="lifeSlot0" class="lifeSlot" aria-label="Mão livre"><span class="slotNumber">0</span><span class="slotSymbol">✋</span></button><button id="lifeSlot1" class="lifeSlot" aria-label="Inventário 1"><span class="slotNumber">1</span><span class="slotSymbol">·</span></button><button id="lifeSlot2" class="lifeSlot" aria-label="Inventário 2"><span class="slotNumber">2</span><span class="slotSymbol">·</span></button><button id="lifeSlot3" class="lifeSlot" aria-label="Inventário 3"><span class="slotNumber">3</span><span class="slotSymbol">·</span></button><button id="lifeSlot4" class="lifeSlot" aria-label="Inventário 4"><span class="slotNumber">4</span><span class="slotSymbol">·</span></button><button id="lifeSlot5" class="lifeSlot" aria-label="Inventário 5"><span class="slotNumber">5</span><span class="slotSymbol">·</span></button><button id="lifeSlot6" class="lifeSlot" aria-label="Inventário 6"><span class="slotNumber">6</span><span class="slotSymbol">·</span></button></div>
 </div>
 <div id="cometaHUD" hidden aria-label="Controles do minigame">
   <div id="cometaScore"></div><div class="cometaControls"><button id="cometaLeft" aria-label="Mover à esquerda">◀</button><button id="cometaRight" aria-label="Mover à direita">▶</button><button id="cometaStop">Sair (G)</button></div>
@@ -78,7 +78,7 @@
           <li><b>Mouse</b>: olha ao redor com rotação livre.</li>
           <li><b>W A S D</b>: anda pelo ambiente. <b>Espaço</b>: pula.</li>
           <li><b>Sofá:</b> interaja com um dos dois assentos para sentar. F ou Levantar para sair.</li><li><b>Assento do PC:</b> puxe a cadeira, aguarde e interaja com a almofada. F ou Levantar sai do assento.</li><li><b>ESC</b>: pausa e libera o cursor.</li>
-          <li><b>E ou clique:</b> aponte a mira + para o objeto e interaja.</li><li><b>Mouse livre:</b> arraste para olhar e clique diretamente no objeto.</li><li><b>Celular:</b> dois toques rápidos no objeto; arraste para andar ou olhar; botão Pular para saltar.</li><li><b>Inventário:</b> E ou clique pega utensílios e controles. 0–6 seleciona a mão ou espaço; aponte para um apoio para colocar. No celular, toque os espaços.</li><li><b>Cometa:</b> ligue Xbox e TV, pegue um controle, sente-se no sofá e pressione G. A/D ou setas para jogar.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
+          <li><b>E ou clique:</b> aponte a mira + para o objeto e interaja.</li><li><b>Mouse livre:</b> arraste para olhar e clique diretamente no objeto.</li><li><b>Celular:</b> dois toques rápidos no objeto; arraste para andar ou olhar; botão Pular para saltar.</li><li><b>Inventário:</b> E ou clique pega utensílios e controles. 0–6 seleciona a mão ou espaço; aponte para um apoio para colocar. No celular, toque os espaços.</li><li><b>Roupas:</b> abra o roupeiro e escolha uma peça; confira o visual nas portas espelhadas.</li><li><b>Objetos:</b> U usa e R devolve perto do compartimento original (ou toque nos botões). Converse com a companheira e brinque com o cão.</li><li><b>Cometa:</b> ligue Xbox e TV, pegue um controle, sente-se no sofá e pressione G. A/D ou setas para jogar.</li><li><b>Visão geral</b>: abre a maquete sem teto.</li>
         </ul>
       </div>
     </div>
@@ -99,7 +99,8 @@
   </div>
 </div>
 <div id="error" class="glass">Este navegador não disponibilizou WebGL. Abra o arquivo em Chrome, Edge ou Safari com WebGL habilitado.</div>
-<script src="./js/life.js?v=1610-vida-v18"></script>
-<script src="./js/main.js?v=1610-vida-v18"></script>
+<script src="./js/household.js?v=1610-vida-v19"></script>
+<script src="./js/life.js?v=1610-vida-v19"></script>
+<script src="./js/main.js?v=1610-vida-v19"></script>
 </body>
 </html>
