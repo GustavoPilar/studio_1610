@@ -200,3 +200,8 @@ Tampa sólida de cantos arredondados independente do assento, fechada por padrã
 ## Banheiro — porta de correr com puxador V8
 
 Removidos os acionadores fixos da parede. A própria folha e os puxadores embutidos de ambos os lados acionam a abertura e o fechamento com E/clique ou duplo toque no celular. Curso de 56,5 cm para manter o puxador acessível mesmo com a porta aberta; a passagem livre no modelo fica ligeiramente menor (cerca de 53 cm entre batente e folha). Colisões e minimapa acompanham o novo curso. A geometria do banheiro e as demais interações foram preservadas.
+
+
+## Banheiro — box de duas folhas V9
+
+Box de 74 × 96 cm preservado, com duas folhas de vidro, uma fixa no trilho interno e outra deslizante no externo (curso de 43,5 cm). O vão livre fica em aproximadamente 44 cm no modelo, menor que no box telescópico anterior. A folha móvel é acionada diretamente por E/clique ou duplo toque; a folha fixa não aciona a porta. Puxador vertical no lado molhado e barra preta externa de 29 cm para toalha, integrados à malha móvel. Chuveiro quadrado preto fosco de 22 × 22 cm, com espalhador e jatos em grade. Organizador de canto em L (34 × 34 cm em planta, duas abas com profundidade de 12–13 cm), base drenante e grade de retenção de ~4 cm. LEDs, colisões e minimapa ajustados; ganchos fixos antigos removidos. Projeto conceitual: confirmar a ergonomia da passagem, ferragens, vidro, carga admissível do toalheiro e fixações com fabricante/profissional antes da execução. Prateleira ilustrativa baseada na descrição solicitada.
