@@ -960,9 +960,10 @@ for(let i=0;i<5;i++)for(let j=0;j<5;j++){
  current='bathShowerControl';cyl(x,1.988,z,.0035,.005,'#747b77',5,.0035,8);
  current='bathShowerWater';beam([x,1.984,z],[x,.07,z],.0013,'#a6c8d1',7);
 }
-// L-shaped draining corner shelf with 4 cm raised retaining bar on the exposed perimeter.
-current='bathShowerShelf';
-const shelfX=.025,shelfZ=3.128,shelfOutX=.365,shelfFarZ=3.465,shelfInnerX=.145,shelfInnerZ=3.255,shelfY=1.20;
+// Matching L-shaped draining corner shelves with a 4 cm retaining bar, one per person.
+function showerShelf(id,shelfY,bottles){
+current=id;
+const shelfX=.025,shelfZ=3.128,shelfOutX=.365,shelfFarZ=3.465,shelfInnerX=.145,shelfInnerZ=3.255;
 const shelfRect=(a,b,c,d,y,h)=>box((a+b)/2,y,(c+d)/2,b-a,h,d-c,metal,5);
 // Perimeter and spaced slats form a real open-bottom L, without two coincident corner faces.
 shelfRect(shelfX,shelfOutX,shelfZ,shelfZ+.012,shelfY,.014);
@@ -977,16 +978,19 @@ for(let i=0;i<edge.length;i++){
  if(i)beam([edge[i-1][0],shelfY+.043,edge[i-1][1]],[x,shelfY+.043,z],.004,metal,5);
 }
 // Discreet backing tabs and retaining rail against the two solid wall faces.
-for(const x of [.08,.29])RB(x,1.218,3.121,.055,.065,.015,.003,metal,5);
-for(const z of [3.19,3.40])RB(.019,1.218,z,.015,.065,.055,.003,metal,5);
+for(const x of [.08,.29])RB(x,shelfY+.018,3.121,.055,.065,.015,.003,metal,5);
+for(const z of [3.19,3.40])RB(.019,shelfY+.018,z,.015,.065,.055,.003,metal,5);
 beam([shelfX,shelfY+.043,shelfZ],[shelfOutX,shelfY+.043,shelfZ],.004,metal,5);
 beam([shelfX,shelfY+.043,shelfZ],[shelfX,shelfY+.043,shelfFarZ],.004,metal,5);
 // Shampoo and body-care bottles sit within both wings, right above the draining slats.
-for(const [x,z,h,w,c] of [[.205,3.192,.183,.067,'#a8ab8b'],[.30,3.192,.155,.067,'#c3a17c'],[.085,3.315,.20,.070,'#e0d6c5'],[.085,3.42,.135,.065,'#71857b']]){
- RB(x,1.208+h/2,z,w,h,.065,.010,c,2);
- RB(x,1.214+h,z,w*.65,.017,.041,.004,metal,5);
- box(x,1.208+h*.52,z+.033,w*.68,.048,.002,'#e4dbc8',2);
+for(const [x,z,h,w,c] of bottles){
+ RB(x,shelfY+.008+h/2,z,w,h,.065,.010,c,2);
+ RB(x,shelfY+.014+h,z,w*.65,.017,.041,.004,metal,5);
+ box(x,shelfY+.008+h*.52,z+.033,w*.68,.048,.002,'#e4dbc8',2);
 }
+}
+showerShelf('bathShowerShelf',1.20,[[.205,3.192,.183,.067,'#a8ab8b'],[.30,3.192,.155,.067,'#c3a17c'],[.085,3.315,.20,.070,'#e0d6c5'],[.085,3.42,.135,.065,'#71857b']]);
+showerShelf('bathShowerShelfUpper',1.55,[[.205,3.192,.202,.067,'#c8b5a9'],[.30,3.192,.165,.067,'#8f9e91'],[.085,3.315,.185,.070,'#d8c7a8'],[.085,3.42,.14,.065,'#b4a5b3']]);
 // Suspended compact WC concept: 36 x 48 cm bowl, concealed cistern/service frame behind a 15 cm panel.
 // The structure and plumbing are illustrative; confirm the real installation with the manufacturer and engineer.
 const wcX=1.34,wcWall=3.085,wcZ=3.325,wcPanelL=.815,wcPanelR=1.735;
