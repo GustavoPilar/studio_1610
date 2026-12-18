@@ -191,3 +191,7 @@ Torre lateral com profundidade nominal reduzida de 36 para 26 cm, recuo de 10 cm
 ## Banheiro — vaso suspenso V6
 
 Bacia suspensa compacta de aproximadamente 36 × 48 cm, com assento a cerca de 44 cm acima do piso acabado e vão livre inferior de cerca de 18 cm. Descarga de parede interativa, painel técnico ilustrativo de 15 cm de profundidade com tampo amadeirado. Lixeira quadrada de cantos arredondados, pedal e porta-escova combinando em grafite fosco, agrupados à esquerda do vaso. Armário superior de 92 cm de largura e 20 cm de profundidade de caixa, até o forro, duas portas articuladas, prateleira e folga para a porta de correr. Mantidos o cesto integrado de aproximadamente 50 L e a torre rasa V5. Suportes de toalha existentes preservados; sem aquecedor elétrico nesta revisão. Mini-mapa, colisões e animações revisados. O painel e a fixação são apenas conceituais: verificar espessura real do sistema, estrutura, prumadas, saída sanitária e manutenção com construtora, profissional habilitado e fabricante antes da execução.
+
+## Banheiro — tampa interativa V7
+
+Tampa sólida de cantos arredondados independente do assento, fechada por padrão. Abra e feche apontando para ela e usando E/clique no desktop ou dois toques no celular. Animação de articulação de 0° a 90°, com fechamento mais lento, e seleção pela geometria da tampa em cada posição. A descarga de parede permanece como interação separada. Layout e circulação da V6 preservados.
