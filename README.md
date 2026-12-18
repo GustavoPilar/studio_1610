@@ -240,3 +240,8 @@ Os dois gavetões contêm duas frigideiras e duas panelas com geometria vazada. 
 ## Sala — largura da prateleira superior da TV V16
 
 Prateleira superior centralizada na TV reduzida de 124 cm para 115 cm, com profundidade original de 32 cm e altura preservada. Antes, a extremidade próxima à passagem ultrapassava a divisória de sala/quarto em 3,5 cm; agora permanece 1 cm para dentro da parede no modelo. LED inferior reduzido proporcionalmente para 109 cm, preservando o recuo de 3 cm de cada extremidade. TV, Xbox, quadros, circulação e demais móveis inalterados. Medidas do simulador, não cotas executivas.
+
+
+## Sala — LED junto ao ripado e Xbox à frente V17
+
+LED de 109 cm deslocado 7,2 cm em direção ao painel ripado, com face posterior alinhada à face das ripas e à borda traseira da prateleira (sem vão nominal). Xbox Series S deslocado 5,5 cm para a frente, mantendo orientação, dimensões e centralização lateral. Frente do gabinete fica aproximadamente 1,15 cm antes da borda, com pés e detalhes inteiramente apoiados no modelo. Prateleira de 115 × 32 cm da V16 e demais objetos preservados. Posição ilustrativa; confirmar estabilidade, ventilação e gerenciamento dos cabos na execução real.
