@@ -195,3 +195,8 @@ Bacia suspensa compacta de aproximadamente 36 × 48 cm, com assento a cerca de 4
 ## Banheiro — tampa interativa V7
 
 Tampa sólida de cantos arredondados independente do assento, fechada por padrão. Abra e feche apontando para ela e usando E/clique no desktop ou dois toques no celular. Animação de articulação de 0° a 90°, com fechamento mais lento, e seleção pela geometria da tampa em cada posição. A descarga de parede permanece como interação separada. Layout e circulação da V6 preservados.
+
+
+## Banheiro — porta de correr com puxador V8
+
+Removidos os acionadores fixos da parede. A própria folha e os puxadores embutidos de ambos os lados acionam a abertura e o fechamento com E/clique ou duplo toque no celular. Curso de 56,5 cm para manter o puxador acessível mesmo com a porta aberta; a passagem livre no modelo fica ligeiramente menor (cerca de 53 cm entre batente e folha). Colisões e minimapa acompanham o novo curso. A geometria do banheiro e as demais interações foram preservadas.
