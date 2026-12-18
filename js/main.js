@@ -327,9 +327,10 @@ current='partition';box(1.865,H/2,1.95,.07,H,1.83,'#c9b79f',2);box(1.905,H/2,1.9
 {const before=new Map([...fourth].map(([k,a])=>[k,a.length]));
 current='tvFrame';RB(1.952,1.38,1.78,.048,.656,1.13,.012,black,5);
 current='tvLiving';box(1.979,1.38,1.78,.009,.623,1.107,'#1c2528',5);current='tvBed';box(1.979,1.38,1.78,.009,.623,1.107,'#456c70',4);
-// Existing upper media shelf, 124 x 32 cm, dark wood. No additional shelf.
-const mediaTop=2.13,mediaWood='#302a27';
-current='mediaShelf';RB(2.094,2.11,1.78,.32,.04,1.24,.004,mediaWood,1);
+// Upper media shelf, 115 x 32 cm, centered on the TV. After the existing -16 cm
+// translation, its nearest edge is 1 cm inside the partition, not in the bedroom passage.
+const mediaTop=2.13,mediaWidth=1.15,mediaWood='#302a27';
+current='mediaShelf';RB(2.094,2.11,1.78,.32,.04,mediaWidth,.004,mediaWood,1);
 // Horizontal Series S Robot White: 275 x 151 x 65 mm, front points +X.
 const xbX=2.112,xbZ=1.78,xbY=mediaTop+.0325,xbFront=xbX+.0755,xbTop=mediaTop+.065;
 current='xboxBody';RB(xbX,xbY,xbZ,.151,.065,.275,.003,'#eeeef0',5);
@@ -366,7 +367,7 @@ box(photoX-.014,photoY,photoZ,.004,.060,.080,'#383431',1);
 mediaGalleryFrame('mediaPhotoTop',1.65,['#aab8b3','#777f70','#e4d9b7','#8d9790','#5b6a64','#697d75'],.035,.105,.126);
 mediaGalleryFrame('mediaPhoto',1.38,['#d0a783','#66736b','#f0d7a2','#7e8177','#565f59','#4d625f'],.082,.120,.104);
 mediaGalleryFrame('mediaPhotoBottom',1.11,['#c5b69f','#8a7966','#e7d5ad','#9a8d7b','#6d6557','#777d6c'],.068,.133,.088);
-current='ledTV';box(2.01,2.089,1.78,.008,.002,1.18,'#ffe0a5',4);
+current='ledTV';box(2.01,2.089,1.78,.008,.002,mediaWidth-.06,'#ffe0a5',4);
 
 for(const [k,a] of fourth){for(let i=before.get(k)||0;i<a.length;i+=8)a[i+2]+=-0.16;}}
 {const before=new Map([...fourth].map(([k,a])=>[k,a.length]));
