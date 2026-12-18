@@ -332,7 +332,8 @@ current='tvLiving';box(1.979,1.38,1.78,.009,.623,1.107,'#1c2528',5);current='tvB
 const mediaTop=2.13,mediaWidth=1.15,mediaWood='#302a27';
 current='mediaShelf';RB(2.094,2.11,1.78,.32,.04,mediaWidth,.004,mediaWood,1);
 // Horizontal Series S Robot White: 275 x 151 x 65 mm, front points +X.
-const xbX=2.112,xbZ=1.78,xbY=mediaTop+.0325,xbFront=xbX+.0755,xbTop=mediaTop+.065;
+// Move the console forward 5.5 cm while keeping the shell, feet and ports inside the shelf edge.
+const xbX=2.167,xbZ=1.78,xbY=mediaTop+.0325,xbFront=xbX+.0755,xbTop=mediaTop+.065;
 current='xboxBody';RB(xbX,xbY,xbZ,.151,.065,.275,.003,'#eeeef0',5);
 for(const x of [xbX-.052,xbX+.052])for(const z of [xbZ-.108,xbZ+.108])box(x,mediaTop+.001,z,.015,.002,.021,'#c4c5c6',5);
 current='xboxVent';cyl(xbX,xbTop+.0009,xbZ+.060,.067,.0018,'#17191b',5,.067,48);
@@ -367,7 +368,8 @@ box(photoX-.014,photoY,photoZ,.004,.060,.080,'#383431',1);
 mediaGalleryFrame('mediaPhotoTop',1.65,['#aab8b3','#777f70','#e4d9b7','#8d9790','#5b6a64','#697d75'],.035,.105,.126);
 mediaGalleryFrame('mediaPhoto',1.38,['#d0a783','#66736b','#f0d7a2','#7e8177','#565f59','#4d625f'],.082,.120,.104);
 mediaGalleryFrame('mediaPhotoBottom',1.11,['#c5b69f','#8a7966','#e7d5ad','#9a8d7b','#6d6557','#777d6c'],.068,.133,.088);
-current='ledTV';box(2.01,2.089,1.78,.008,.002,mediaWidth-.06,'#ffe0a5',4);
+// Warm LED directly at the rear underside corner: rear face touches the slat plane at x=1.934.
+current='ledTV';box(1.938,2.089,1.78,.008,.002,mediaWidth-.06,'#ffe0a5',4);
 
 for(const [k,a] of fourth){for(let i=before.get(k)||0;i<a.length;i+=8)a[i+2]+=-0.16;}}
 {const before=new Map([...fourth].map(([k,a])=>[k,a.length]));
