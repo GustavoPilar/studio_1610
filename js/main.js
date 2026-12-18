@@ -923,32 +923,62 @@ for(const [id,x,z] of [['bathGlassFixed',.738,3.315],['bathGlassSlide1',.765,3.6
 current='bathShowerControl';RB(.025,1.08,3.62,.034,.14,.17,.007,metal,5);ell(.048,1.08,3.62,.012,.029,.029,'#707a76',5);beam([.025,2.03,3.63],[.28,2.03,3.63],.012,metal,5);cyl(.28,2.014,3.63,.107,.025,metal,5,.107,32);
 current='bathShowerWater';for(let i=0;i<18;i++){const a=i*2.399,r=.026+.07*(i%4)/3;beam([.28+r*Math.cos(a),1.99,3.63+r*Math.sin(a)],[.28+r*Math.cos(a),.10,3.63+r*Math.sin(a)],.0015,'#a6c8d1',7);}
 current='bathShowerShelf';box(.35,1.19,3.184,.50,.022,.058,dark,1);box(.35,1.207,3.212,.50,.012,.009,metal,5);for(const [x,h,c] of [[.18,.16,'#a8ab8b'],[.32,.19,'#c3a17c'],[.46,.13,'#e0d6c5']]){RB(x,1.21+h/2,3.188,.075,h,.045,.009,c,2);box(x,1.21+h,3.188,.055,.015,.036,metal,5);}
-// Premium compact skirted one-piece toilet with hollow ceramic bowl, slim seat and dual flush.
+// Suspended compact WC concept: 36 x 48 cm bowl, concealed cistern/service frame behind a 15 cm panel.
+// The structure and plumbing are illustrative; confirm the real installation with the manufacturer and engineer.
+const wcX=1.34,wcWall=3.085,wcZ=3.325,wcPanelL=.815,wcPanelR=1.735;
+current='bathWCPanel';
+box((wcPanelL+wcPanelR)/2,.570,(z0+wcWall)/2,wcPanelR-wcPanelL,1.066,wcWall-z0,sand,2);
+RB((wcPanelL+wcPanelR)/2,1.116,(z0+wcWall)/2,wcPanelR-wcPanelL,.026,wcWall-z0,.004,wood,1);
+// Discrete imitation grout joints and a slim dual-flush plate flush-mounted in the panel.
+box((wcPanelL+wcPanelR)/2,.564,wcWall+.0006,wcPanelR-wcPanelL-.004,.002,.001,'#b9ab9a',2);
+current='bathWCFlush';
+RB(wcX,.950,wcWall+.005,.162,.104,.012,.007,'#343a39',5);
+for(const [x,w] of [[wcX-.038,.066],[wcX+.040,.044]])RB(x,.950,wcWall+.013,w,.054,.006,.004,'#747d78',5);
 current='bathWC';
-RB(1.26,.205,3.235,.325,.34,.45,.075,white,5);
-RB(1.26,.56,3.068,.355,.45,.19,.040,white,5);
-RB(1.26,.793,3.068,.359,.026,.191,.009,white,5);
-function toiletRing(y,rx,rz,iy,irx,irz,c){
- const pt=(a,yy,xr,zr)=>[1.26+xr*Math.cos(a),yy,3.30+zr*Math.sin(a)];
- for(let i=0;i<48;i++){const a=i*Math.PI/24,b=(i+1)*Math.PI/24;quad(pt(a,y,rx,rz),pt(b,y,rx,rz),pt(b,iy,irx,irz),pt(a,iy,irx,irz),c,5);}
+// Sculpted glazed ceramic. Join a flat rear mounting section to the tapered bowl,
+// leaving the entire underside free; the inner surfaces form a real hollow basin.
+RB(wcX,.329,3.133,.305,.226,.106,.025,white,5);
+function wcRing(low,high,c,mat=5){
+ const pt=(a,r)=>{const [y,rx,rz,z]=r,p=.78,C=Math.cos(a),S=Math.sin(a);return [wcX+rx*Math.sign(C)*Math.pow(Math.abs(C),p),y,z+rz*Math.sign(S)*Math.pow(Math.abs(S),p)];};
+ for(let i=0;i<64;i++){const a=i*Math.PI/32,b=(i+1)*Math.PI/32;quad(pt(a,low),pt(a,high),pt(b,high),pt(b,low),c,mat);}
 }
-toiletRing(.31,.152,.206,.432,.192,.246,white);
-toiletRing(.432,.192,.246,.454,.130,.177,white);
-toiletRing(.454,.130,.177,.337,.068,.108,white);
-toiletRing(.462,.181,.233,.474,.128,.177,'#e9e7df');
-toiletRing(.474,.128,.177,.457,.125,.174,'#f7f5ee');
-toiletRing(.337,.068,.108,.326,.001,.001,'#bbc9c5');
-for(const x of [1.17,1.35])RB(x,.469,3.095,.047,.019,.038,.004,'#b6bfbb',5);
-current='bathWCFlush';RB(1.26,.812,3.068,.075,.012,.043,.006,'#aeb6b1',5);
-for(const x of [1.242,1.278])RB(x,.821,3.068,.031,.006,.032,.004,'#454b48',5);
-current='bathWCWater';ell(1.26,.339,3.30,.067,.003,.105,'#9db9be',7);
-current='bathBin';RB(.958,.157,3.10,.175,.275,.185,.021,'#303635',5);RB(.958,.304,3.10,.181,.022,.192,.010,'#424846',5);RB(.958,.034,3.21,.075,.025,.048,.005,'#9ca5a0',5);
-current='bathBrush';cyl(1.58,.105,3.11,.059,.18,'#303635',5,.059,36);cyl(1.58,.203,3.11,.058,.021,'#626965',5);beam([1.58,.21,3.11],[1.58,.405,3.11],.010,metal,5);RB(1.58,.415,3.11,.027,.045,.027,.008,metal,5);
-current='bathUpperCase';for(const y of [1.72,2.245])box(1.325,y,3.055,.804,.018,.22,wood,1);
-for(const x of [.914,1.736])box(x,1.9825,3.055,.018,.543,.22,wood,1);
-box(1.325,1.9825,2.958,.804,.507,.018,wood,1);box(1.325,1.98,3.055,.802,.018,.194,q,1);
-for(const [id,x] of [['bathUpperL',1.115],['bathUpperR',1.535]]){current=id;RB(x,1.98,3.176,.405,.505,.022,.006,'#ddd3c7',1);box(x,1.752,3.191,.13,.013,.009,dark,1);}
-current='bathUpperGoods';for(let i=0;i<3;i++)cyl(1.03+i*.15,1.79,3.065,.057,.12,white,3);for(let i=0;i<3;i++)RB(1.49,2.025+i*.045,3.06,.26,.042,.15,.008,['#e9e0d2','#d4c7b6','#a9b2a5'][i],3);
+const outer=[[.214,.001,.001,3.272],[.214,.108,.125,3.272],[.223,.132,.157,3.291],[.255,.151,.189,3.308],[.322,.169,.222,3.320],[.412,.180,.240,wcZ],[.446,.179,.239,wcZ],[.454,.174,.233,wcZ]];
+for(let i=0;i<outer.length-1;i++)wcRing(outer[i],outer[i+1],white);
+const inner=[[.454,.174,.233,wcZ],[.454,.132,.177,wcZ],[.427,.124,.168,wcZ],[.365,.091,.133,wcZ+.002],[.330,.057,.090,wcZ+.006],[.318,.001,.001,wcZ+.006]];
+for(let i=0;i<inner.length-1;i++)wcRing(inner[i],inner[i+1],i===inner.length-2?'#d5ded8':white);
+// Thin soft-close seat with an open center and a rounded, squared-off silhouette.
+const seat=[[.455,.174,.232,wcZ],[.461,.179,.237,wcZ],[.474,.178,.233,wcZ],[.480,.172,.228,wcZ],[.480,.131,.177,wcZ],[.474,.127,.173,wcZ],[.455,.129,.174,wcZ]];
+for(let i=0;i<seat.length-1;i++)wcRing(seat[i],seat[i+1],'#eeece6');
+for(const x of [wcX-.085,wcX+.085])RB(x,.478,3.111,.045,.012,.034,.004,'#c4c8c1',5);
+ell(wcX,.330,wcZ+.006,.052,.0015,.079,'#adbfbd',5);
+current='bathWCWater';ell(wcX,.336,wcZ+.006,.059,.003,.085,'#a8ccd1',7);
+// Matching matte graphite accessories, both to the left of the bowl.
+// Square rounded footprint, bin with pedal and removable brush case with drip tray.
+current='bathBin';
+RB(.968,.172,3.350,.170,.252,.174,.020,'#303635',5);
+RB(.968,.305,3.350,.176,.025,.180,.010,'#414744',5);
+RB(.968,.065,3.455,.080,.025,.045,.007,'#78847e',5);
+current='bathBrush';
+RB(.968,.156,3.160,.115,.222,.115,.017,'#303635',5);
+RB(.968,.274,3.160,.117,.021,.117,.009,'#414744',5);
+beam([.968,.284,3.160],[.968,.454,3.160],.008,metal,5);
+RB(.968,.452,3.160,.025,.037,.025,.009,'#414744',5);
+// Wall-to-wall usable span above the WC, stopping before the sliding door rail.
+// 92 cm outer width, 20 cm carcass depth plus fronts; ceiling-aligned.
+const upperL=.815,upperR=1.735,upperMid=(upperL+upperR)/2,upperZ=3.045;
+current='bathUpperCase';
+for(const y of [1.759,2.291])box(upperMid,y,upperZ,upperR-upperL,.018,.20,wood,1);
+for(const x of [upperL+.009,upperR-.009])box(x,2.025,upperZ,.018,.514,.20,wood,1);
+box(upperMid,2.025,2.954,upperR-upperL-.036,.514,.018,wood,1);
+box(upperMid,2.025,3.054,upperR-upperL-.036,.018,.180,q,1);
+for(const [id,x0,x1] of [['bathUpperL',upperL+.006,upperMid-.004],['bathUpperR',upperMid+.004,upperR-.006]]){
+ current=id;const x=(x0+x1)/2;
+ RB(x,2.025,3.157,x1-x0,.528,.022,.006,'#ddd3c7',1);
+ RB(x,1.793,3.171,.135,.012,.008,.003,metal,5);
+}
+current='bathUpperGoods';
+for(let i=0;i<3;i++)cyl(.935+i*.126,1.849,3.055,.052,.12,white,3);
+for(let i=0;i<3;i++)RB(1.49,2.065+i*.045,3.055,.33,.042,.16,.008,['#e9e0d2','#d4c7b6','#a9b2a5'][i],3);
 // New vanity: 90 cm overall after scale. Basin bay 56 cm, laundry tower 34 cm.
 const vx0=.835,vx1=1.815,vz=4.48,vfront=4.30,divider=1.445;
 const ivory='#ddd3c7';
@@ -1095,7 +1125,7 @@ const stops=[
 {name:'1610 · Cachorro',p:[1.60,1.38,.68],yaw:-1.8,pitch:-1.05,desc:'Aponte para o dachshund e faça carinho com E, clique ou dois toques.'},
 {name:'1610 · Cama',p:[.71,1.10,2.55],yaw:Math.PI,pitch:-.10,desc:'Cama baú, nicho de apoio com botão touch do LED e armários em L.'},
 {name:'1610 · Cozinha',p:[2.23,STAND_EYE,3.55],yaw:Math.PI/2,pitch:-.20,desc:'Cozinha Japandi: duas zonas de indução, gavetões amplos, Air Fryer portátil, preparo livre e pia perto da geladeira.'},
-{name:'1610 · Banheiro',p:[1.36,STAND_EYE,3.86],yaw:-.75,pitch:-.27,desc:'Banheiro Japandi: porta de correr interna, vaso reservado, brise ventilado, cesto integrado e LEDs.'} ];
+{name:'1610 · Banheiro',p:[1.36,STAND_EYE,3.86],yaw:-.75,pitch:-.27,desc:'Banheiro Japandi: vaso suspenso e descarga embutida, marcenaria ampla, cesto de 50 L, brise ventilado e LEDs.'} ];
 for(let i=1;i<stops.length;i++){const s=stops[i];stops[i]={...s,p:[s.p[0],s.p[1],END-s.p[2]],yaw:Math.PI-s.yaw};}
 let eye=[...stops[0].p], yaw=stops[0].yaw, pitch=stops[0].pitch, overview=false, night=false, opened=false, curtainShut=false, tvMode=0, active=0, auto=false, orbit=-0.15, orbitY=1.47, zoom=10.6, drag=null, last=0, tourStart=0, transition=null, deskOpen=false, wardrobeOpen=false, tvUpperOpen=false, bedUpperOpen=false, bedBoxOpen=false, chairAnim=0, deskAnim=0, wardrobeAnim=0, tvUpperAnim=0, bedUpperAnim=0, bedBoxAnim=0;
 const doorState={A:{open:false,v:0},B:{open:false,v:0},C:{open:false,v:0},D:{open:false,v:0}}, bState={chair:false,wardrobe:false,bed:false,tv:0,chairAnim:0,wardrobeAnim:0,bedAnim:0,angle:true,angleAnim:1,upper:false,upperAnim:0,bedUpper:false,bedUpperAnim:0};
@@ -1228,8 +1258,8 @@ document.querySelectorAll('[data-move]').forEach(btn=>{ btn.onpointerdown=e=>{ e
 
 function clearA(x,z){return clearD(x,z,aState);}
 
-function clearB(x,z){const r=.10,rects=[[.02,1.97,1.42,2.86],[.04,1.84,.06,1.14],[2.90,3.56,.02,1.26],[2.94,3.56,1.26,2.53],[2.90,3.56,2.53,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.215],[1.83,1.90,3.815,4.67],[0,.81,2.935,3.155],[0,.81,4.115,4.67],[1.068,1.452,4.059,4.652],[.835,1.395,2.945,3.335],[1.395,1.735,2.945,3.24],[.87,1.046,4.39,4.60],[1.52,1.64,4.435,4.555]];return !rects.some(q=>x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r);}
-function clearD(x,z,state=dState){let r=.10,rects=[[0,.51,0,.975],[.02,1.40,.98,2.86],[1.83,1.945,1.035,2.90],[1.42,1.83,2.415,2.865],[3.00,3.56,.025,.70],[2.48,3.56,.72,2.52],[3.00,3.56,2.52,2.55],[2.90,3.56,2.55,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.215],[1.83,1.90,3.815,4.67],[0,.81,2.935,3.155],[0,.81,4.115,4.67],[1.068,1.452,4.059,4.652],[.835,1.395,2.945,3.335],[1.395,1.735,2.945,3.24],[.87,1.046,4.39,4.60],[1.52,1.64,4.435,4.555]];{const p=.66*(state.bathDoorAnim??1);rects.push([1.775,1.811,3.196+p,3.834+p]);}rects.push([.724,.808,3.155,4.113-.64*(state.bathGlassAnim??0)]);if(state.bathHamperAnim>.03)rects.push([1.39,1.74,3.205,3.24+.29*state.bathHamperAnim]);
+function clearB(x,z){const r=.10,rects=[[.02,1.97,1.42,2.86],[.04,1.84,.06,1.14],[2.90,3.56,.02,1.26],[2.94,3.56,1.26,2.53],[2.90,3.56,2.53,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.215],[1.83,1.90,3.815,4.67],[0,.81,2.935,3.155],[0,.81,4.115,4.67],[.815,1.735,4.52,4.67],[1.16,1.52,4.04,4.52],[.835,1.395,2.945,3.335],[1.395,1.735,2.945,3.24],[.88,1.056,4.1275,4.345],[.9095,1.0265,4.3865,4.5035]];return !rects.some(q=>x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r);}
+function clearD(x,z,state=dState){let r=.10,rects=[[0,.51,0,.975],[.02,1.40,.98,2.86],[1.83,1.945,1.035,2.90],[1.42,1.83,2.415,2.865],[3.00,3.56,.025,.70],[2.48,3.56,.72,2.52],[3.00,3.56,2.52,2.55],[2.90,3.56,2.55,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.215],[1.83,1.90,3.815,4.67],[0,.81,2.935,3.155],[0,.81,4.115,4.67],[.815,1.735,4.52,4.67],[1.16,1.52,4.04,4.52],[.835,1.395,2.945,3.335],[1.395,1.735,2.945,3.24],[.88,1.056,4.1275,4.345],[.9095,1.0265,4.3865,4.5035]];{const p=.66*(state.bathDoorAnim??1);rects.push([1.775,1.811,3.196+p,3.834+p]);}rects.push([.724,.808,3.155,4.113-.64*(state.bathGlassAnim??0)]);if(state.bathHamperAnim>.03)rects.push([1.39,1.74,3.205,3.24+.29*state.bathHamperAnim]);
 for(const k of ['bathVanityDoorL','bathVanityDoorR','bathVanityTowerDoor'])if(state['anim_'+k]>.03){const h=dHinges[k],a=h.sign*1.24*state['anim_'+k],dir=k.endsWith('L')?1:-1,len=(k==='bathVanityTowerDoor'?.358:.295)*.90/.98,dx=dir*len*Math.cos(a),dz=-dir*len*Math.sin(a),t=Math.max(0,Math.min(1,((x-h.x)*dx+(z-h.z)*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-h.x-t*dx,z-h.z-t*dz)<.11)return false;}if(state.chairAnim>.03)rects.push([2.9875-.66*state.chairAnim,3.532-.66*state.chairAnim,.05,.67]);if(state.deskAnim>.03)rects.push([3.005-.15*state.deskAnim,3.52,.065,.655]);if(state.kitchenCutleryAnim>.03)rects.push([2.93-.34*state.kitchenCutleryAnim,2.98,2.57,3.41]);if(state.kitchenTableAnim>.03)rects.push([2.93-.40*state.kitchenTableAnim,2.96,2.57,3.41]);
 for(const [k,z0,z1] of [['kitchenDrawer0',2.57,3.41],['kitchenDrawer1',2.57,3.41],['kitchenBin',3.439,3.895]])if(state[k+'Anim']>.03)rects.push([2.93-(k==='kitchenBin'?.28:.34)*state[k+'Anim'],2.96,z0,z1]);
 for(const [k,hx,hz,len,sign] of [['kitchenFridgeLower',2.795,4.625,.69,1],['kitchenFridgeUpper',2.795,4.625,.69,1]])if(state['anim_'+k]>.03){const a=1.24*state['anim_'+k],dx=-len*Math.sin(a),dz=-sign*len*Math.cos(a),t=Math.max(0,Math.min(1,((x-hx)*dx+(z-hz)*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-hx-t*dx,z-hz-t*dz)<.12)return false;}return !rects.some(q=>x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r);}
@@ -1240,13 +1270,13 @@ const map=document.getElementById('map'), mc=map.getContext('2d');
 function drawMap(){const s=24,ox=12,oz=12-D*s;mc.clearRect(0,0,map.width,map.height);
 function r(x,z,w,d,c,b=false){mc.fillStyle=c;mc.fillRect(ox+x*s,oz+(b?END-z-d:z)*s,w*s,d*s);}
 r(0,D,WORLD_W,ENTRY_B-D,'#c9c0b3');
-for(const id of doors){const b=id==='B',st=b?oppositeState:aState;const R=(x,z,w,d,c)=>r(x,z,w,d,c,b);R(0,0,W,D,'#e8dfd0');R(0,2.935,1.83,1.735,'#e2d8c9');R(0,2.935,.81,.22,'#9e9689');R(0,4.115,.81,.555,'#9e9689');R(0,3.155,.74,.96,'#c3baac');R(1.068,4.059,.384,.593,'#f5f2ea');R(.835,2.945,.56,.36,'#e6dfd1');R(1.395,2.945,.34,.26,'#956f4e');R(.87,4.39,.176,.20,'#303635');R(1.52,4.435,.12,.12,'#303635');R(.724,3.155,.084,.958-.64*st.bathGlassAnim,'#829b98');R(1.775,3.196+.66*st.bathDoorAnim,.036,.638,'#956f4e');R(.92,0,1.4,.05,'#8bbdc7');R(.02,.98,1.38,1.88,'#36383c');R(0,0,.50,.975,'#302a27');R(1.83,1.035,.115,1.83,'#956f4e');R(1.42,2.415,.41,.45,'#302a27');R(2.48,.72,1.08,1.80,'#252728');R(3,.025,.56,.675,'#cdb38f');if(st.chairAnim>.03){R(3.002-.66*st.chairAnim,.08,.53,.56,'#cdb38f');R(3.04-.66*st.chairAnim,.135,.39,.45,'#4a4d4c');R(2.9875-.66*st.chairAnim,.05,.035,.62,'#a78b64');}R(2.94,2.55,.62,1.36,'#e6dfd1');R(2.985,2.63,.52,.30,'#202426');R(3.075,3.43,.34,.40,'#aeb4b3');if(st.kitchenFryerWork)R(3.085,3.04,.34,.28,'#272b2c');R(2.94,3.898,.61,.012,'#b5aa99');if(st.kitchenTableAnim>.03)R(2.93-.40*st.kitchenTableAnim,2.57,.40*st.kitchenTableAnim,.84,'#e6dfd1');R(2.80,3.93,.72,.70,'#a3afb0');mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+(b?ENTRY_B:0)*s,W*s,D*s);mc.font='bold 9px system-ui';mc.fillStyle='#3d473b';mc.fillText(unitName(id),ox+1.15*s,oz+(b?END-.2:.3)*s);const p=doorPose(id);mc.beginPath();mc.moveTo(ox+p.x*s,oz+p.z*s);mc.lineTo(ox+(p.x-.76*Math.cos(p.a))*s,oz+(p.z+.76*Math.sin(p.a))*s);mc.strokeStyle='#805b36';mc.stroke();}
+for(const id of doors){const b=id==='B',st=b?oppositeState:aState;const R=(x,z,w,d,c)=>r(x,z,w,d,c,b);R(0,0,W,D,'#e8dfd0');R(0,2.935,1.83,1.735,'#e2d8c9');R(0,2.935,.81,.22,'#9e9689');R(0,4.115,.81,.555,'#9e9689');R(0,3.155,.74,.96,'#c3baac');R(.815,4.52,.92,.15,'#d8cfc2');R(1.16,4.04,.36,.48,'#f5f2ea');R(.835,2.945,.56,.36,'#e6dfd1');R(1.395,2.945,.34,.26,'#956f4e');R(.88,4.1275,.176,.2175,'#303635');R(.9095,4.3865,.117,.117,'#303635');R(.724,3.155,.084,.958-.64*st.bathGlassAnim,'#829b98');R(1.775,3.196+.66*st.bathDoorAnim,.036,.638,'#956f4e');R(.92,0,1.4,.05,'#8bbdc7');R(.02,.98,1.38,1.88,'#36383c');R(0,0,.50,.975,'#302a27');R(1.83,1.035,.115,1.83,'#956f4e');R(1.42,2.415,.41,.45,'#302a27');R(2.48,.72,1.08,1.80,'#252728');R(3,.025,.56,.675,'#cdb38f');if(st.chairAnim>.03){R(3.002-.66*st.chairAnim,.08,.53,.56,'#cdb38f');R(3.04-.66*st.chairAnim,.135,.39,.45,'#4a4d4c');R(2.9875-.66*st.chairAnim,.05,.035,.62,'#a78b64');}R(2.94,2.55,.62,1.36,'#e6dfd1');R(2.985,2.63,.52,.30,'#202426');R(3.075,3.43,.34,.40,'#aeb4b3');if(st.kitchenFryerWork)R(3.085,3.04,.34,.28,'#272b2c');R(2.94,3.898,.61,.012,'#b5aa99');if(st.kitchenTableAnim>.03)R(2.93-.40*st.kitchenTableAnim,2.57,.40*st.kitchenTableAnim,.84,'#e6dfd1');R(2.80,3.93,.72,.70,'#a3afb0');mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+(b?ENTRY_B:0)*s,W*s,D*s);mc.font='bold 9px system-ui';mc.fillStyle='#3d473b';mc.fillText(unitName(id),ox+1.15*s,oz+(b?END-.2:.3)*s);const p=doorPose(id);mc.beginPath();mc.moveTo(ox+p.x*s,oz+p.z*s);mc.lineTo(ox+(p.x-.76*Math.cos(p.a))*s,oz+(p.z+.76*Math.sin(p.a))*s);mc.strokeStyle='#805b36';mc.stroke();}
 mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+D*s,WORLD_W*s,(ENTRY_B-D)*s);mc.fillStyle='#3d473b';mc.fillText('Corredor',ox+28,oz+(D+.8)*s);const x=ox+eye[0]*s,z=oz+eye[2]*s;mc.fillStyle='#974a2c';mc.beginPath();mc.arc(x,z,3.5,0,Math.PI*2);mc.fill();mc.beginPath();mc.moveTo(x,z);mc.lineTo(x+Math.sin(yaw)*11,z+Math.cos(yaw)*11);mc.strokeStyle='#974a2c';mc.stroke();}
 
 // CPU depth-buffer renderer: correct occlusion even without WebGL.
 let soft=[],lastSig='',depth=null,pixels=null;
 if(!gl){for(const m of drawMeshes){const d=m.data;for(let i=0;i<d.length;i+=24){let a=d.slice(i,i+3),b=d.slice(i+8,i+11),c=d.slice(i+16,i+19);let u=b.map((v,j)=>v-a[j]),v=c.map((v,j)=>v-a[j]),n=cross(u,v),len=Math.hypot(...n);if(len<1e-10)continue;let normals=[d.slice(i+3,i+6),d.slice(i+11,i+14),d.slice(i+19,i+22)];soft.push({a,b,c,n:normalize(n),normals,center:a.map((x,j)=>(x+b[j]+c[j])/3),m});}}}
-function poseGroup(g){if(/^door[AB]$/.test(g))return doorPose(g.slice(-1));if(!/^[AB]:/.test(g))return null;const b=g.startsWith('B:'),s=b?oppositeState:aState,k=g.slice(2);let p=null;if(k==='windowSlide')p={x:0,z:0,a:0,dx:-.646*s.windowAnim};else if(k==='wardSlide')p={x:0,z:0,a:0,dz:.465*s.wardrobeAnim};else if(k==='wardFixed')p={x:0,z:0,a:0,dz:-.465*s.wardOtherAnim};else if(k==='dogTail')p={x:1.08,z:.30,a:s.dogWag};else if(k==='dogHead')p={x:1.08,z:.59,a:s.dogLook};else if(k==='bathDoorSlide')p={x:0,z:0,a:0,dz:.66*s.bathDoorAnim};else if(k==='bathGlassSlide1')p={x:0,z:0,a:0,dz:-.32*s.bathGlassAnim};else if(k==='bathGlassSlide2')p={x:0,z:0,a:0,dz:-.64*s.bathGlassAnim};else if(k==='bathUpperL')p={x:.9125,z:4.429,a:1.20*s.bathUpperAnim};else if(k==='bathUpperR')p={x:1.7375,z:4.429,a:-1.20*s.bathUpperAnim};else if(k==='kitchenCutlery')p={x:0,z:0,a:0,dx:-.34*s.kitchenCutleryAnim};else if(k==='kitchenTableSlide')p={x:0,z:0,a:0,dx:-.40*s.kitchenTableAnim};else if(/^kitchen(?:Drawer[01]|Bin)$/.test(k))p={x:0,z:0,a:0,dx:-(k==='kitchenBin'?.28:.34)*s[k+'Anim']};else if(k==='kitchenFryerWorkBasket'||k==='kitchenFryerTray')p={x:0,z:0,a:0,dx:-.15*s.kitchenFryerBasketAnim};else if(k==='deskSlide')p={x:0,z:0,a:0,dx:-.15*s.deskAnim};else if(k==='seatSlide'||k==='seatCushion')p={x:0,z:0,a:0,dx:-.66*s.chairAnim};else {const h=dHinges[k];if(h)p={x:h.x,z:h.z,a:h.sign*1.24*s['anim_'+k]};}if(!p)return null;if(b)return {...p,z:END-p.z,a:-p.a,dz:-(p.dz||0)};return p;}
+function poseGroup(g){if(/^door[AB]$/.test(g))return doorPose(g.slice(-1));if(!/^[AB]:/.test(g))return null;const b=g.startsWith('B:'),s=b?oppositeState:aState,k=g.slice(2);let p=null;if(k==='windowSlide')p={x:0,z:0,a:0,dx:-.646*s.windowAnim};else if(k==='wardSlide')p={x:0,z:0,a:0,dz:.465*s.wardrobeAnim};else if(k==='wardFixed')p={x:0,z:0,a:0,dz:-.465*s.wardOtherAnim};else if(k==='dogTail')p={x:1.08,z:.30,a:s.dogWag};else if(k==='dogHead')p={x:1.08,z:.59,a:s.dogLook};else if(k==='bathDoorSlide')p={x:0,z:0,a:0,dz:.66*s.bathDoorAnim};else if(k==='bathGlassSlide1')p={x:0,z:0,a:0,dz:-.32*s.bathGlassAnim};else if(k==='bathGlassSlide2')p={x:0,z:0,a:0,dz:-.64*s.bathGlassAnim};else if(k==='bathUpperL')p={x:.821,z:4.448,a:1.20*s.bathUpperAnim};else if(k==='bathUpperR')p={x:1.729,z:4.448,a:-1.20*s.bathUpperAnim};else if(k==='kitchenCutlery')p={x:0,z:0,a:0,dx:-.34*s.kitchenCutleryAnim};else if(k==='kitchenTableSlide')p={x:0,z:0,a:0,dx:-.40*s.kitchenTableAnim};else if(/^kitchen(?:Drawer[01]|Bin)$/.test(k))p={x:0,z:0,a:0,dx:-(k==='kitchenBin'?.28:.34)*s[k+'Anim']};else if(k==='kitchenFryerWorkBasket'||k==='kitchenFryerTray')p={x:0,z:0,a:0,dx:-.15*s.kitchenFryerBasketAnim};else if(k==='deskSlide')p={x:0,z:0,a:0,dx:-.15*s.deskAnim};else if(k==='seatSlide'||k==='seatCushion')p={x:0,z:0,a:0,dx:-.66*s.chairAnim};else {const h=dHinges[k];if(h)p={x:h.x,z:h.z,a:h.sign*1.24*s['anim_'+k]};}if(!p)return null;if(b)return {...p,z:END-p.z,a:-p.a,dz:-(p.dz||0)};return p;}
  function modelGroup(g){const p=poseGroup(g);if(!p)return identity;const {x,z,a}=p,c=Math.cos(a),sn=Math.sin(a);return new Float32Array([c,0,-sn,0,0,1,0,0,sn,0,c,0,x-c*x-sn*z+(p.dx||0),0,z+sn*x-c*z+(p.dz||0),1]);}
  function renderSoftware(e,target,fov,w,h){const selected=highlightedGroup();const sig=[selected,...e,...target,fov,w,h,night,opened,overview,tvMode,deskAnim.toFixed(2),wardrobeAnim.toFixed(2),tvUpperAnim.toFixed(2),bedUpperAnim.toFixed(2),bedBoxAnim.toFixed(2),chairAnim.toFixed(2),doorState.A.v,doorState.B.v,bState.chair,bState.wardrobeAnim,bState.bedAnim,bState.tv,bState.angleAnim.toFixed(3),bState.chairAnim.toFixed(3),bState.upperAnim.toFixed(3),bState.bedUpperAnim.toFixed(3),doorState.C.v,...Object.values(cState),doorState.D.v,...Object.values(dState),...Object.values(aState),...Object.values(oppositeState)].join(',');if(sig===lastSig)return;lastSig=sig;
  if(!depth||depth.length!==w*h){depth=new Float64Array(w*h);pixels=ctx.createImageData(w,h)}depth.fill(0);let arr=pixels.data;let bg=night?[37,40,39]:[164,166,159];for(let i=0;i<arr.length;i+=4){arr[i]=bg[0];arr[i+1]=bg[1];arr[i+2]=bg[2];arr[i+3]=255;}
