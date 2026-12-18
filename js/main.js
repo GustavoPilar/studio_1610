@@ -2,6 +2,8 @@
 'use strict';
 const BATH_WC_LID_STEPS=32;
 const BATH_DOOR_TRAVEL=.565; // Leave the leading edge and recessed pull accessible from either side.
+const BATH_GLASS_FIXED={x:.742,z0:3.165,z1:3.638};
+const BATH_GLASS_SLIDE={x:.787,z0:3.621,z1:4.105,travel:.435}; // Expose the inner pull when the moving pane is parked.
 // Validate the current contextual UI, not the removed legacy action buttons.
 const requiredUI=['scene','overlay','menu','crosshair','interactionHint','objectHighlight','enterBtn','resumeBtn','freeMouseBtn','error'];
 const missingUI=requiredUI.filter(id=>!document.getElementById(id));
@@ -917,14 +919,74 @@ current='bathDoorSlide';RB(1.793,1.055,3.515,.036,2.06,.638,.005,wood,1);
 for(const z of [3.215,3.815])box(1.793,1.055,z,.037,2.045,.009,'#76543b',1);
 // Recessed pulls follow the leaf. Their position at the leading edge keeps them visible at full opening.
 for(const x of [1.772,1.814]){RB(x,1.04,3.233,.008,.14,.026,.003,metal,5);box(x+(x<1.793?-.005:.005),1.04,3.233,.002,.108,.016,dark,5);}
-// Shower recess 74 x 96 cm, sliding 3-panel glazing and linear drain.
+// Shower recess 74 x 96 cm, two-panel sliding enclosure and linear drain.
 current='bathShower';box(.37,.044,(sh0+sh1)/2,.74,.018,.96,'#c3baac',2);for(let z=sh0+.16;z<sh1;z+=.16)box(.37,.055,z,.735,.001,.002,'#a69c8c',2);quad([.016,.04,sh0],[.016,2.30,sh0],[.016,2.30,sh1],[.016,.04,sh1],'#bdb3a6',2);for(let y=.45;y<2.3;y+=.45)box(.019,y,(sh0+sh1)/2,.002,.002,.956,'#a69c8c',2);
 current='bathDrain';RB(.37,.056,4.055,.58,.006,.048,.002,metal,5);for(let i=0;i<22;i++)box(.10+i*.025,.060,4.055,.007,.001,.033,'#b5bdb8',5);
-current='bathGlassTrack';for(const y of [.055,2.08])box(.765,y,(sh0+sh1)/2,.074,.025,.96,frame,5);for(const z of [sh0,sh1])box(.765,1.067,z,.074,2.00,.018,frame,5);
-for(const [id,x,z] of [['bathGlassFixed',.738,3.315],['bathGlassSlide1',.765,3.635],['bathGlassSlide2',.792,3.955]]){current=id;box(x,1.067,z,.008,1.984,.304,glass,7);for(const zz of [z-.151,z+.151])box(x,1.067,zz,.014,2.00,.010,frame,5);for(const y of [.067,2.067])box(x,y,z,.014,.012,.292,frame,5);if(id==='bathGlassSlide2')for(const xx of [x-.019,x+.019])beam([xx,.93,z+.10],[xx,1.13,z+.10],.010,metal,5);}
-current='bathShowerControl';RB(.025,1.08,3.62,.034,.14,.17,.007,metal,5);ell(.048,1.08,3.62,.012,.029,.029,'#707a76',5);beam([.025,2.03,3.63],[.28,2.03,3.63],.012,metal,5);cyl(.28,2.014,3.63,.107,.025,metal,5,.107,32);
-current='bathShowerWater';for(let i=0;i<18;i++){const a=i*2.399,r=.026+.07*(i%4)/3;beam([.28+r*Math.cos(a),1.99,3.63+r*Math.sin(a)],[.28+r*Math.cos(a),.10,3.63+r*Math.sin(a)],.0015,'#a6c8d1',7);}
-current='bathShowerShelf';box(.35,1.19,3.184,.50,.022,.058,dark,1);box(.35,1.207,3.212,.50,.012,.009,metal,5);for(const [x,h,c] of [[.18,.16,'#a8ab8b'],[.32,.19,'#c3a17c'],[.46,.13,'#e0d6c5']]){RB(x,1.21+h/2,3.188,.075,h,.045,.009,c,2);box(x,1.21+h,3.188,.055,.015,.036,metal,5);}
+// Two parallel tracks: fixed inner glass, one moving outer glass. No folding joints.
+current='bathGlassTrack';
+for(const y of [.055,2.08]){
+ box(.765,y,(sh0+sh1)/2,.074,.025,.96,frame,5);
+ for(const x of [BATH_GLASS_FIXED.x,BATH_GLASS_SLIDE.x])box(x,y+(y<1?.014:-.014),(sh0+sh1)/2,.012,.004,.95,'#515956',5);
+}
+for(const z of [sh0+.005,sh1-.005])box(.765,1.067,z,.074,2.00,.010,frame,5);
+for(const [id,{x,z0:a,z1:b}] of [['bathGlassFixed',BATH_GLASS_FIXED],['bathGlassSlide',BATH_GLASS_SLIDE]]){
+ current=id;
+ const z=(a+b)/2,w=b-a;
+ box(x,1.067,z,.008,1.984,w-.012,glass,7);
+ for(const zz of [a+.005,b-.005])box(x,1.067,zz,.014,2.00,.010,frame,5);
+ for(const y of [.067,2.067])box(x,y,z,.014,.012,w-.020,frame,5);
+}
+// Hardware belongs to the moving group, including the external towel rail and internal pull.
+current='bathGlassSlide';
+const slideX=BATH_GLASS_SLIDE.x,railX=.834,railA=3.735,railB=4.025;
+for(const z of [railA,railB]){
+ RB(slideX+.013,1.105,z,.019,.040,.026,.004,metal,5);
+ beam([slideX+.019,1.105,z],[railX,1.105,z],.008,metal,5);
+}
+beam([railX,1.105,railA],[railX,1.105,railB],.009,metal,5);
+// Slim vertical pull on the wet side, positioned near the trailing edge to remain reachable when open.
+for(const y of [.967,1.177])beam([slideX-.006,y,4.086],[.766,y,4.086],.006,metal,5);
+beam([.766,.967,4.086],[.766,1.177,4.086],.007,metal,5);
+// Square matte black rainfall shower, with a matching control and visible nozzles.
+current='bathShowerControl';
+RB(.025,1.08,3.62,.034,.14,.17,.007,metal,5);ell(.048,1.08,3.62,.012,.029,.029,'#707a76',5);
+RB(.026,2.03,3.63,.032,.058,.058,.006,metal,5);
+box(.153,2.03,3.63,.246,.024,.024,'#272c2b',5);
+box(.28,2.016,3.63,.026,.028,.026,metal,5);
+RB(.28,2.001,3.63,.22,.022,.22,.006,'#272c2b',5);
+current='bathShowerWater';
+for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+ const x=.28+(i-2)*.041,z=3.63+(j-2)*.041;
+ current='bathShowerControl';cyl(x,1.988,z,.0035,.005,'#747b77',5,.0035,8);
+ current='bathShowerWater';beam([x,1.984,z],[x,.07,z],.0013,'#a6c8d1',7);
+}
+// L-shaped draining corner shelf with 4 cm raised retaining bar on the exposed perimeter.
+current='bathShowerShelf';
+const shelfX=.025,shelfZ=3.128,shelfOutX=.365,shelfFarZ=3.465,shelfInnerX=.145,shelfInnerZ=3.255,shelfY=1.20;
+const shelfRect=(a,b,c,d,y,h)=>box((a+b)/2,y,(c+d)/2,b-a,h,d-c,metal,5);
+// Perimeter and spaced slats form a real open-bottom L, without two coincident corner faces.
+shelfRect(shelfX,shelfOutX,shelfZ,shelfZ+.012,shelfY,.014);
+shelfRect(shelfX,shelfOutX,shelfInnerZ-.012,shelfInnerZ,shelfY,.014);
+shelfRect(shelfX,shelfX+.012,shelfInnerZ,shelfFarZ,shelfY,.014);
+shelfRect(shelfInnerX-.012,shelfInnerX,shelfInnerZ,shelfFarZ,shelfY,.014);
+for(let x=shelfX+.010;x<shelfOutX-.006;x+=.018)box(x,shelfY,(shelfZ+shelfInnerZ)/2,.009,.010,shelfInnerZ-shelfZ-.024,metal,5);
+for(let z=shelfInnerZ+.010;z<shelfFarZ-.004;z+=.018)box((shelfX+shelfInnerX)/2,shelfY,z,shelfInnerX-shelfX-.024,.010,.009,metal,5);
+const edge=[[shelfOutX,shelfZ],[shelfOutX,shelfInnerZ],[shelfInnerX,shelfInnerZ],[shelfInnerX,shelfFarZ],[shelfX,shelfFarZ]];
+for(let i=0;i<edge.length;i++){
+ const [x,z]=edge[i];beam([x,shelfY,z],[x,shelfY+.043,z],.004,metal,5);
+ if(i)beam([edge[i-1][0],shelfY+.043,edge[i-1][1]],[x,shelfY+.043,z],.004,metal,5);
+}
+// Discreet backing tabs and retaining rail against the two solid wall faces.
+for(const x of [.08,.29])RB(x,1.218,3.121,.055,.065,.015,.003,metal,5);
+for(const z of [3.19,3.40])RB(.019,1.218,z,.015,.065,.055,.003,metal,5);
+beam([shelfX,shelfY+.043,shelfZ],[shelfOutX,shelfY+.043,shelfZ],.004,metal,5);
+beam([shelfX,shelfY+.043,shelfZ],[shelfX,shelfY+.043,shelfFarZ],.004,metal,5);
+// Shampoo and body-care bottles sit within both wings, right above the draining slats.
+for(const [x,z,h,w,c] of [[.205,3.192,.183,.067,'#a8ab8b'],[.30,3.192,.155,.067,'#c3a17c'],[.085,3.315,.20,.070,'#e0d6c5'],[.085,3.42,.135,.065,'#71857b']]){
+ RB(x,1.208+h/2,z,w,h,.065,.010,c,2);
+ RB(x,1.214+h,z,w*.65,.017,.041,.004,metal,5);
+ box(x,1.208+h*.52,z+.033,w*.68,.048,.002,'#e4dbc8',2);
+}
 // Suspended compact WC concept: 36 x 48 cm bowl, concealed cistern/service frame behind a 15 cm panel.
 // The structure and plumbing are illustrative; confirm the real installation with the manufacturer and engineer.
 const wcX=1.34,wcWall=3.085,wcZ=3.325,wcPanelL=.815,wcPanelR=1.735;
@@ -1090,10 +1152,10 @@ for(const [x,c] of [[.99,'#b9c2ae'],[1.22,'#c2b096']])RB(x,2.177,4.55,.14,.09,.1
 // Concealed warm LED below top cabinet, and below suspended vanity.
 current='ledBathMirror';box((vx0+divider-.010)/2,1.9035,4.469,divider-vx0-.049,.003,.008,'#ffe0a5',4);
 current='ledBathVanity';box((vx0+divider)/2,.177,4.34,divider-vx0-.028,.002,.008,'#ffe0a5',4);box((divider+vx1)/2,.177,4.44,vx1-divider-.028,.002,.008,'#ffe0a5',4);
-current='ledBathShower';box(.35,2.275,3.21,.60,.002,.008,'#ffe0a5',4);box(.35,1.177,3.20,.48,.002,.008,'#ffe0a5',4);
+current='ledBathShower';box(.35,2.275,3.21,.60,.002,.008,'#ffe0a5',4);box(.194,1.188,3.14,.322,.003,.008,'#ffe0a5',4);box(.038,1.188,3.355,.008,.003,.19,'#ffe0a5',4);
 current='bathLightFixture';for(const [x,z] of [[1.32,3.65],[.37,3.63]])cyl(x,2.283,z,.065,.034,white,5,.065,20);current='ledBathMain';for(const [x,z] of [[1.32,3.65],[.37,3.63]])cyl(x,2.264,z,.048,.008,'#ffe0a5',4,.048,20);
 for(const [i,key] of ['ledBathMain','ledBathMirror','ledBathVanity','ledBathShower'].entries()){current='switch_'+key;RB(1.907,1.17+i*.055,3.945,.006,.040,.043,.003,dark,2);box(1.912,1.17+i*.055,3.945,.002,.008,.008,'#baa98f',2);}
-current='bathAccessories';for(const z of [3.64,3.80]){beam([.825,1.51,z],[.879,1.51,z],.010,metal,5);RB(.86,1.28,z,.035,.38,.105,.009,z<3.7?'#dcd1bf':'#b2bfb9',3);}
+// Previous static towel hooks removed; the external towel rail is mounted on bathGlassSlide.
 // Swap dry-zone ends, keeping shower and opening where they are. Reverse winding for reflection.
 // Vanity narrows from 98 to 90 cm, leaving clearance for the internal sliding leaf.
 const built=groups;groups=scene;
@@ -1278,7 +1340,7 @@ document.querySelectorAll('[data-move]').forEach(btn=>{ btn.onpointerdown=e=>{ e
 function clearA(x,z){return clearD(x,z,aState);}
 
 function clearB(x,z){const r=.10,rects=[[.02,1.97,1.42,2.86],[.04,1.84,.06,1.14],[2.90,3.56,.02,1.26],[2.94,3.56,1.26,2.53],[2.90,3.56,2.53,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.215],[1.83,1.90,3.815,4.67],[0,.81,2.935,3.155],[0,.81,4.115,4.67],[.815,1.735,4.52,4.67],[1.16,1.52,4.04,4.52],[.835,1.395,2.945,3.335],[1.395,1.735,2.945,3.24],[.88,1.056,4.1275,4.345],[.9095,1.0265,4.3865,4.5035]];return !rects.some(q=>x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r);}
-function clearD(x,z,state=dState){let r=.10,rects=[[0,.51,0,.975],[.02,1.40,.98,2.86],[1.83,1.945,1.035,2.90],[1.42,1.83,2.415,2.865],[3.00,3.56,.025,.70],[2.48,3.56,.72,2.52],[3.00,3.56,2.52,2.55],[2.90,3.56,2.55,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.215],[1.83,1.90,3.815,4.67],[0,.81,2.935,3.155],[0,.81,4.115,4.67],[.815,1.735,4.52,4.67],[1.16,1.52,4.04,4.52],[.835,1.395,2.945,3.335],[1.395,1.735,2.945,3.24],[.88,1.056,4.1275,4.345],[.9095,1.0265,4.3865,4.5035]];{const p=BATH_DOOR_TRAVEL*(state.bathDoorAnim??1);rects.push([1.775,1.811,3.196+p,3.834+p]);}rects.push([.724,.808,3.155,4.113-.64*(state.bathGlassAnim??0)]);if(state.bathHamperAnim>.03)rects.push([1.39,1.74,3.205,3.24+.29*state.bathHamperAnim]);
+function clearD(x,z,state=dState){let r=.10,rects=[[0,.51,0,.975],[.02,1.40,.98,2.86],[1.83,1.945,1.035,2.90],[1.42,1.83,2.415,2.865],[3.00,3.56,.025,.70],[2.48,3.56,.72,2.52],[3.00,3.56,2.52,2.55],[2.90,3.56,2.55,3.91],[2.75,3.56,3.93,4.64],[0,1.83,2.865,2.935],[1.83,1.90,2.935,3.215],[1.83,1.90,3.815,4.67],[0,.81,2.935,3.155],[0,.81,4.115,4.67],[.815,1.735,4.52,4.67],[1.16,1.52,4.04,4.52],[.835,1.395,2.945,3.335],[1.395,1.735,2.945,3.24],[.88,1.056,4.1275,4.345],[.9095,1.0265,4.3865,4.5035]];{const p=BATH_DOOR_TRAVEL*(state.bathDoorAnim??1);rects.push([1.775,1.811,3.196+p,3.834+p]);}{const a=BATH_GLASS_FIXED,b=BATH_GLASS_SLIDE,d=b.travel*(state.bathGlassAnim??0);rects.push([a.x-.007,a.x+.007,a.z0,a.z1],[b.x-.019,b.x+.007,b.z0-d,b.z1-d],[b.x+.006,.843,3.726-d,4.034-d]);}rects.push([.025,.365,3.128,3.255],[.025,.145,3.255,3.465]);if(state.bathHamperAnim>.03)rects.push([1.39,1.74,3.205,3.24+.29*state.bathHamperAnim]);
 for(const k of ['bathVanityDoorL','bathVanityDoorR','bathVanityTowerDoor'])if(state['anim_'+k]>.03){const h=dHinges[k],a=h.sign*1.24*state['anim_'+k],dir=k.endsWith('L')?1:-1,len=(k==='bathVanityTowerDoor'?.358:.295)*.90/.98,dx=dir*len*Math.cos(a),dz=-dir*len*Math.sin(a),t=Math.max(0,Math.min(1,((x-h.x)*dx+(z-h.z)*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-h.x-t*dx,z-h.z-t*dz)<.11)return false;}if(state.chairAnim>.03)rects.push([2.9875-.66*state.chairAnim,3.532-.66*state.chairAnim,.05,.67]);if(state.deskAnim>.03)rects.push([3.005-.15*state.deskAnim,3.52,.065,.655]);if(state.kitchenCutleryAnim>.03)rects.push([2.93-.34*state.kitchenCutleryAnim,2.98,2.57,3.41]);if(state.kitchenTableAnim>.03)rects.push([2.93-.40*state.kitchenTableAnim,2.96,2.57,3.41]);
 for(const [k,z0,z1] of [['kitchenDrawer0',2.57,3.41],['kitchenDrawer1',2.57,3.41],['kitchenBin',3.439,3.895]])if(state[k+'Anim']>.03)rects.push([2.93-(k==='kitchenBin'?.28:.34)*state[k+'Anim'],2.96,z0,z1]);
 for(const [k,hx,hz,len,sign] of [['kitchenFridgeLower',2.795,4.625,.69,1],['kitchenFridgeUpper',2.795,4.625,.69,1]])if(state['anim_'+k]>.03){const a=1.24*state['anim_'+k],dx=-len*Math.sin(a),dz=-sign*len*Math.cos(a),t=Math.max(0,Math.min(1,((x-hx)*dx+(z-hz)*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-hx-t*dx,z-hz-t*dz)<.12)return false;}return !rects.some(q=>x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r);}
@@ -1289,13 +1351,13 @@ const map=document.getElementById('map'), mc=map.getContext('2d');
 function drawMap(){const s=24,ox=12,oz=12-D*s;mc.clearRect(0,0,map.width,map.height);
 function r(x,z,w,d,c,b=false){mc.fillStyle=c;mc.fillRect(ox+x*s,oz+(b?END-z-d:z)*s,w*s,d*s);}
 r(0,D,WORLD_W,ENTRY_B-D,'#c9c0b3');
-for(const id of doors){const b=id==='B',st=b?oppositeState:aState;const R=(x,z,w,d,c)=>r(x,z,w,d,c,b);R(0,0,W,D,'#e8dfd0');R(0,2.935,1.83,1.735,'#e2d8c9');R(0,2.935,.81,.22,'#9e9689');R(0,4.115,.81,.555,'#9e9689');R(0,3.155,.74,.96,'#c3baac');R(.815,4.52,.92,.15,'#d8cfc2');R(1.16,4.04,.36,.48,'#f5f2ea');R(.835,2.945,.56,.36,'#e6dfd1');R(1.395,2.945,.34,.26,'#956f4e');R(.88,4.1275,.176,.2175,'#303635');R(.9095,4.3865,.117,.117,'#303635');R(.724,3.155,.084,.958-.64*st.bathGlassAnim,'#829b98');R(1.775,3.196+BATH_DOOR_TRAVEL*st.bathDoorAnim,.036,.638,'#956f4e');R(.92,0,1.4,.05,'#8bbdc7');R(.02,.98,1.38,1.88,'#36383c');R(0,0,.50,.975,'#302a27');R(1.83,1.035,.115,1.83,'#956f4e');R(1.42,2.415,.41,.45,'#302a27');R(2.48,.72,1.08,1.80,'#252728');R(3,.025,.56,.675,'#cdb38f');if(st.chairAnim>.03){R(3.002-.66*st.chairAnim,.08,.53,.56,'#cdb38f');R(3.04-.66*st.chairAnim,.135,.39,.45,'#4a4d4c');R(2.9875-.66*st.chairAnim,.05,.035,.62,'#a78b64');}R(2.94,2.55,.62,1.36,'#e6dfd1');R(2.985,2.63,.52,.30,'#202426');R(3.075,3.43,.34,.40,'#aeb4b3');if(st.kitchenFryerWork)R(3.085,3.04,.34,.28,'#272b2c');R(2.94,3.898,.61,.012,'#b5aa99');if(st.kitchenTableAnim>.03)R(2.93-.40*st.kitchenTableAnim,2.57,.40*st.kitchenTableAnim,.84,'#e6dfd1');R(2.80,3.93,.72,.70,'#a3afb0');mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+(b?ENTRY_B:0)*s,W*s,D*s);mc.font='bold 9px system-ui';mc.fillStyle='#3d473b';mc.fillText(unitName(id),ox+1.15*s,oz+(b?END-.2:.3)*s);const p=doorPose(id);mc.beginPath();mc.moveTo(ox+p.x*s,oz+p.z*s);mc.lineTo(ox+(p.x-.76*Math.cos(p.a))*s,oz+(p.z+.76*Math.sin(p.a))*s);mc.strokeStyle='#805b36';mc.stroke();}
+for(const id of doors){const b=id==='B',st=b?oppositeState:aState;const R=(x,z,w,d,c)=>r(x,z,w,d,c,b);R(0,0,W,D,'#e8dfd0');R(0,2.935,1.83,1.735,'#e2d8c9');R(0,2.935,.81,.22,'#9e9689');R(0,4.115,.81,.555,'#9e9689');R(0,3.155,.74,.96,'#c3baac');R(.815,4.52,.92,.15,'#d8cfc2');R(1.16,4.04,.36,.48,'#f5f2ea');R(.835,2.945,.56,.36,'#e6dfd1');R(1.395,2.945,.34,.26,'#956f4e');R(.88,4.1275,.176,.2175,'#303635');R(.9095,4.3865,.117,.117,'#303635');{const a=BATH_GLASS_FIXED,b=BATH_GLASS_SLIDE,d=b.travel*st.bathGlassAnim;R(a.x-.007,a.z0,.014,a.z1-a.z0,'#829b98');R(b.x-.007,b.z0-d,.014,b.z1-b.z0,'#597a77');R(.825,3.735-d,.018,.29,'#343a39');}R(1.775,3.196+BATH_DOOR_TRAVEL*st.bathDoorAnim,.036,.638,'#956f4e');R(.92,0,1.4,.05,'#8bbdc7');R(.02,.98,1.38,1.88,'#36383c');R(0,0,.50,.975,'#302a27');R(1.83,1.035,.115,1.83,'#956f4e');R(1.42,2.415,.41,.45,'#302a27');R(2.48,.72,1.08,1.80,'#252728');R(3,.025,.56,.675,'#cdb38f');if(st.chairAnim>.03){R(3.002-.66*st.chairAnim,.08,.53,.56,'#cdb38f');R(3.04-.66*st.chairAnim,.135,.39,.45,'#4a4d4c');R(2.9875-.66*st.chairAnim,.05,.035,.62,'#a78b64');}R(2.94,2.55,.62,1.36,'#e6dfd1');R(2.985,2.63,.52,.30,'#202426');R(3.075,3.43,.34,.40,'#aeb4b3');if(st.kitchenFryerWork)R(3.085,3.04,.34,.28,'#272b2c');R(2.94,3.898,.61,.012,'#b5aa99');if(st.kitchenTableAnim>.03)R(2.93-.40*st.kitchenTableAnim,2.57,.40*st.kitchenTableAnim,.84,'#e6dfd1');R(2.80,3.93,.72,.70,'#a3afb0');mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+(b?ENTRY_B:0)*s,W*s,D*s);mc.font='bold 9px system-ui';mc.fillStyle='#3d473b';mc.fillText(unitName(id),ox+1.15*s,oz+(b?END-.2:.3)*s);const p=doorPose(id);mc.beginPath();mc.moveTo(ox+p.x*s,oz+p.z*s);mc.lineTo(ox+(p.x-.76*Math.cos(p.a))*s,oz+(p.z+.76*Math.sin(p.a))*s);mc.strokeStyle='#805b36';mc.stroke();}
 mc.strokeStyle='#51584d';mc.strokeRect(ox,oz+D*s,WORLD_W*s,(ENTRY_B-D)*s);mc.fillStyle='#3d473b';mc.fillText('Corredor',ox+28,oz+(D+.8)*s);const x=ox+eye[0]*s,z=oz+eye[2]*s;mc.fillStyle='#974a2c';mc.beginPath();mc.arc(x,z,3.5,0,Math.PI*2);mc.fill();mc.beginPath();mc.moveTo(x,z);mc.lineTo(x+Math.sin(yaw)*11,z+Math.cos(yaw)*11);mc.strokeStyle='#974a2c';mc.stroke();}
 
 // CPU depth-buffer renderer: correct occlusion even without WebGL.
 let soft=[],lastSig='',depth=null,pixels=null;
 if(!gl){for(const m of drawMeshes){const d=m.data;for(let i=0;i<d.length;i+=24){let a=d.slice(i,i+3),b=d.slice(i+8,i+11),c=d.slice(i+16,i+19);let u=b.map((v,j)=>v-a[j]),v=c.map((v,j)=>v-a[j]),n=cross(u,v),len=Math.hypot(...n);if(len<1e-10)continue;let normals=[d.slice(i+3,i+6),d.slice(i+11,i+14),d.slice(i+19,i+22)];soft.push({a,b,c,n:normalize(n),normals,center:a.map((x,j)=>(x+b[j]+c[j])/3),m});}}}
-function poseGroup(g){if(/^door[AB]$/.test(g))return doorPose(g.slice(-1));if(!/^[AB]:/.test(g))return null;const b=g.startsWith('B:'),s=b?oppositeState:aState,k=g.slice(2);let p=null;if(k==='windowSlide')p={x:0,z:0,a:0,dx:-.646*s.windowAnim};else if(k==='wardSlide')p={x:0,z:0,a:0,dz:.465*s.wardrobeAnim};else if(k==='wardFixed')p={x:0,z:0,a:0,dz:-.465*s.wardOtherAnim};else if(k==='dogTail')p={x:1.08,z:.30,a:s.dogWag};else if(k==='dogHead')p={x:1.08,z:.59,a:s.dogLook};else if(k==='bathDoorSlide')p={x:0,z:0,a:0,dz:BATH_DOOR_TRAVEL*s.bathDoorAnim};else if(k==='bathGlassSlide1')p={x:0,z:0,a:0,dz:-.32*s.bathGlassAnim};else if(k==='bathGlassSlide2')p={x:0,z:0,a:0,dz:-.64*s.bathGlassAnim};else if(k==='bathUpperL')p={x:.821,z:4.448,a:1.20*s.bathUpperAnim};else if(k==='bathUpperR')p={x:1.729,z:4.448,a:-1.20*s.bathUpperAnim};else if(k==='kitchenCutlery')p={x:0,z:0,a:0,dx:-.34*s.kitchenCutleryAnim};else if(k==='kitchenTableSlide')p={x:0,z:0,a:0,dx:-.40*s.kitchenTableAnim};else if(/^kitchen(?:Drawer[01]|Bin)$/.test(k))p={x:0,z:0,a:0,dx:-(k==='kitchenBin'?.28:.34)*s[k+'Anim']};else if(k==='kitchenFryerWorkBasket'||k==='kitchenFryerTray')p={x:0,z:0,a:0,dx:-.15*s.kitchenFryerBasketAnim};else if(k==='deskSlide')p={x:0,z:0,a:0,dx:-.15*s.deskAnim};else if(k==='seatSlide'||k==='seatCushion')p={x:0,z:0,a:0,dx:-.66*s.chairAnim};else {const h=dHinges[k];if(h)p={x:h.x,z:h.z,a:h.sign*1.24*s['anim_'+k]};}if(!p)return null;if(b)return {...p,z:END-p.z,a:-p.a,dz:-(p.dz||0)};return p;}
+function poseGroup(g){if(/^door[AB]$/.test(g))return doorPose(g.slice(-1));if(!/^[AB]:/.test(g))return null;const b=g.startsWith('B:'),s=b?oppositeState:aState,k=g.slice(2);let p=null;if(k==='windowSlide')p={x:0,z:0,a:0,dx:-.646*s.windowAnim};else if(k==='wardSlide')p={x:0,z:0,a:0,dz:.465*s.wardrobeAnim};else if(k==='wardFixed')p={x:0,z:0,a:0,dz:-.465*s.wardOtherAnim};else if(k==='dogTail')p={x:1.08,z:.30,a:s.dogWag};else if(k==='dogHead')p={x:1.08,z:.59,a:s.dogLook};else if(k==='bathDoorSlide')p={x:0,z:0,a:0,dz:BATH_DOOR_TRAVEL*s.bathDoorAnim};else if(k==='bathGlassSlide')p={x:0,z:0,a:0,dz:-BATH_GLASS_SLIDE.travel*s.bathGlassAnim};else if(k==='bathUpperL')p={x:.821,z:4.448,a:1.20*s.bathUpperAnim};else if(k==='bathUpperR')p={x:1.729,z:4.448,a:-1.20*s.bathUpperAnim};else if(k==='kitchenCutlery')p={x:0,z:0,a:0,dx:-.34*s.kitchenCutleryAnim};else if(k==='kitchenTableSlide')p={x:0,z:0,a:0,dx:-.40*s.kitchenTableAnim};else if(/^kitchen(?:Drawer[01]|Bin)$/.test(k))p={x:0,z:0,a:0,dx:-(k==='kitchenBin'?.28:.34)*s[k+'Anim']};else if(k==='kitchenFryerWorkBasket'||k==='kitchenFryerTray')p={x:0,z:0,a:0,dx:-.15*s.kitchenFryerBasketAnim};else if(k==='deskSlide')p={x:0,z:0,a:0,dx:-.15*s.deskAnim};else if(k==='seatSlide'||k==='seatCushion')p={x:0,z:0,a:0,dx:-.66*s.chairAnim};else {const h=dHinges[k];if(h)p={x:h.x,z:h.z,a:h.sign*1.24*s['anim_'+k]};}if(!p)return null;if(b)return {...p,z:END-p.z,a:-p.a,dz:-(p.dz||0)};return p;}
  function modelGroup(g){const p=poseGroup(g);if(!p)return identity;const {x,z,a}=p,c=Math.cos(a),sn=Math.sin(a);return new Float32Array([c,0,-sn,0,0,1,0,0,sn,0,c,0,x-c*x-sn*z+(p.dx||0),0,z+sn*x-c*z+(p.dz||0),1]);}
  function renderSoftware(e,target,fov,w,h){const selected=highlightedGroup();const sig=[selected,...e,...target,fov,w,h,night,opened,overview,tvMode,deskAnim.toFixed(2),wardrobeAnim.toFixed(2),tvUpperAnim.toFixed(2),bedUpperAnim.toFixed(2),bedBoxAnim.toFixed(2),chairAnim.toFixed(2),doorState.A.v,doorState.B.v,bState.chair,bState.wardrobeAnim,bState.bedAnim,bState.tv,bState.angleAnim.toFixed(3),bState.chairAnim.toFixed(3),bState.upperAnim.toFixed(3),bState.bedUpperAnim.toFixed(3),doorState.C.v,...Object.values(cState),doorState.D.v,...Object.values(dState),...Object.values(aState),...Object.values(oppositeState)].join(',');if(sig===lastSig)return;lastSig=sig;
  if(!depth||depth.length!==w*h){depth=new Float64Array(w*h);pixels=ctx.createImageData(w,h)}depth.fill(0);let arr=pixels.data;let bg=night?[37,40,39]:[164,166,159];for(let i=0;i<arr.length;i+=4){arr[i]=bg[0];arr[i+1]=bg[1];arr[i+2]=bg[2];arr[i+3]=255;}
@@ -1316,7 +1378,7 @@ function hitTriangles(o,d,a,limit){let best=limit;const [ox,oy,oz]=o,[dx,dy,dz]=
 function actionFor(group){const door=/^door([ABCD])$/.exec(group);if(door){const id=door[1];if(!doors.includes(id))return null;return{key:'door:'+id,label:(doorState[id].open?'Fechar ':'Abrir ')+'porta '+unitName(id),run:()=>toggleDoor(id)};}
  const pref=/^([ABCD]):/.exec(group),id=pref?pref[1]:'A',k=pref?group.slice(2):group;if(zone()!==id)return null;const state=homeState(),make=(key,label,run)=>({key:id+':'+key,label,run});
  if(k==='bathDoorSlide')return make('bathDoor',state.bathDoorOpen?'Fechar porta do banheiro':'Abrir porta do banheiro',()=>{const z=END-eye[2];if(Math.abs(eye[0]-1.793)<.15&&z>3.08&&z<4.62){setDesc('Afaste-se da passagem para fechar.');return;}state.bathDoorOpen=!state.bathDoorOpen;});
- if(k==='bathGlassFixed'||k==='bathGlassSlide1'||k==='bathGlassSlide2')return make('bathGlass',state.bathGlassOpen?'Fechar box':'Abrir box',()=>{if(state.bathGlassOpen&&Math.abs(eye[0]-.765)<.18&&END-eye[2]>3.45&&END-eye[2]<4.22){setDesc('Afaste-se da passagem do box.');return;}state.bathGlassOpen=!state.bathGlassOpen;});
+ if(k==='bathGlassSlide')return make('bathGlass',state.bathGlassOpen?'Fechar box':'Abrir box',()=>{const z=END-eye[2];if(state.bathGlassOpen&&eye[0]>.65&&eye[0]<.95&&z>3.55&&z<4.22){setDesc('Afaste-se da passagem do box.');return;}state.bathGlassOpen=!state.bathGlassOpen;});
  if(/^bathHamper\d+$/.test(k))return make('bathHamper',state.bathHamper?'Recolher cesto de roupas':'Abrir cesto de roupas',()=>{if(!state.bathHamper&&eye[0]>1.29&&eye[0]<1.84&&END-eye[2]>3.15&&END-eye[2]<3.64){setDesc('Afaste-se para abrir o cesto.');return;}state.bathHamper=!state.bathHamper;});
  if(/^bath(?:VanityDoor[LR]|VanityTowerDoor|MirrorTop[LR])$/.test(k)){const prop='door_'+k;return make(k,(state[prop]?'Fechar ':'Abrir ')+(k==='bathVanityTowerDoor'?'armário vertical':k.startsWith('bathMirrorTop')?'armário superior':'gabinete da pia'),()=>{const h=dHinges[k];if(!state[prop]&&(k.startsWith('bathVanityDoor')||k==='bathVanityTowerDoor')&&Math.abs(eye[0]-h.x)<.34&&END-eye[2]<3.67&&END-eye[2]>3.24){setDesc('Afaste-se um pouco para abrir.');return;}state[prop]=!state[prop];});}
  if(k==='bathUpperL'||k==='bathUpperR')return make('bathUpper',state.bathUpper?'Fechar armário de toalhas':'Abrir armário de toalhas',()=>{state.bathUpper=!state.bathUpper;});
