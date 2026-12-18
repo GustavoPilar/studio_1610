@@ -1025,6 +1025,10 @@ const lidY=.486,lidZ=3.123,lidCenter=3.335;
 current='bathWCLid0';
 const lidProfile=[[.4815,0,0,lidCenter],[.4815,.163,.209,lidCenter],[.484,.172,.217,lidCenter],[.490,.174,.220,lidCenter],[.497,.171,.217,lidCenter],[.500,.162,.207,lidCenter],[.500,0,0,lidCenter]];
 for(let i=0;i<lidProfile.length-1;i++)wcRing(lidProfile[i],lidProfile[i+1],'#f1efe9');
+// Snug blue textile lid cover with a white inset band. Same animated pick group as the lid.
+const bathBlue='#2c82b5',bathWhite='#ffffff';
+const lidCover=[[.487,.176,.223,lidCenter],[.496,.179,.226,lidCenter],[.505,.176,.223,lidCenter],[.512,.167,.213,lidCenter],[.513,.160,.206,lidCenter],[.5135,.153,.199,lidCenter],[.5135,0,0,lidCenter]];
+for(let i=0;i<lidCover.length-1;i++)wcRing(lidCover[i],lidCover[i+1],i===4?bathWhite:bathBlue,3);
 // Precompute the same hinge rotation for rendered geometry, normals and ray picking.
 // At 90 degrees the lid clears the cistern panel and leaves the flush buttons reachable.
 for(const [k,a] of [...groups])if(k.startsWith('bathWCLid0|'))for(let n=1;n<=BATH_WC_LID_STEPS;n++){
@@ -1037,6 +1041,44 @@ for(const [k,a] of [...groups])if(k.startsWith('bathWCLid0|'))for(let n=1;n<=BAT
  groups.set(k.replace('bathWCLid0','bathWCLid'+n),data);
 }
 current='bathWCWater';ell(wcX,.336,wcZ+.006,.059,.003,.085,'#a8ccd1',7);
+// Thin textile bath mats, with rounded borders and a true U-shaped toilet cutout.
+// Curves are sampled into matching contours so the white trim is a real inlaid surface, not overlapping decals.
+function matArc(out,cx,cz,r,a,b,n=12){for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;out.push([cx+r*Math.cos(t),cz+r*Math.sin(t)]);}}
+function matRoundedRect(x0,x1,z0,z1,r,inset){
+ x0+=inset;x1-=inset;z0+=inset;z1-=inset;r-=inset;
+ const p=[];matArc(p,x1-r,z0+r,r,-Math.PI/2,0);matArc(p,x1-r,z1-r,r,0,Math.PI/2);matArc(p,x0+r,z1-r,r,Math.PI/2,Math.PI);matArc(p,x0+r,z0+r,r,Math.PI,Math.PI*1.5);return p;
+}
+function matWCContour(inset){
+ // Built in the WC's local orientation; the existing WC transformation mirrors the mat with its bowl.
+ const x0=wcX-.27+inset,x1=wcX+.27-inset,z0=3.22+inset,z1=3.80-inset,r=.043-inset,notch=.162+inset;
+ const p=[[wcX-notch,z0]];matArc(p,wcX,3.405,notch,Math.PI,0,24);p.push([wcX+notch,z0]);
+ matArc(p,x1-r,z0+r,r,-Math.PI/2,0);matArc(p,x1-r,z1-r,r,0,Math.PI/2);matArc(p,x0+r,z1-r,r,Math.PI/2,Math.PI);matArc(p,x0+r,z0+r,r,Math.PI,Math.PI*1.5);return p;
+}
+// Ear clipping for the concave U-shaped textile surface; preserves the empty cutout.
+function matFill(p,y,color){
+ const cross2=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const inside=(p,a,b,c)=>cross2(a,b,p)>=-1e-10&&cross2(b,c,p)>=-1e-10&&cross2(c,a,p)>=-1e-10;
+ const ids=p.map((_,i)=>i),v=q=>[q[0],y,q[1]];let guard=ids.length**2;
+ while(ids.length>3&&guard--){let clipped=false;for(let i=0;i<ids.length;i++){
+  const a=ids[(i+ids.length-1)%ids.length],b=ids[i],c=ids[(i+1)%ids.length];
+  if(cross2(p[a],p[b],p[c])<=1e-10||ids.some(j=>j!==a&&j!==b&&j!==c&&inside(p[j],p[a],p[b],p[c])))continue;
+  tri(v(p[a]),v(p[c]),v(p[b]),color,3);ids.splice(i,1);clipped=true;break;
+ }if(!clipped)throw Error('Unable to tessellate bath mat');}
+ if(ids.length===3)tri(v(p[ids[0]]),v(p[ids[2]]),v(p[ids[1]]),color,3);
+}
+function bathMat(id,contour){
+ current=id;const outlines=[contour(0),contour(.008),contour(.015),contour(.021)],heights=[.046,.0495,.050,.050],v=(p,y)=>[p[0],y,p[1]];
+ const a=outlines[0];
+ for(let i=0;i<a.length;i++){const j=(i+1)%a.length;quad(v(a[i],.038),v(a[i],heights[0]),v(a[j],heights[0]),v(a[j],.038),bathBlue,3);}
+ for(let k=0;k<outlines.length-1;k++){
+  const a=outlines[k],b=outlines[k+1],c=k===1?bathWhite:bathBlue;
+  for(let i=0;i<a.length;i++){const j=(i+1)%a.length;quad(v(a[i],heights[k]),v(b[i],heights[k+1]),v(b[j],heights[k+1]),v(a[j],heights[k]),c,3);}
+ }
+ matFill(outlines[outlines.length-1],heights[heights.length-1],bathBlue);
+}
+bathMat('bathWCMat',matWCContour);
+// Place the sink rug directly in the final bathroom coordinates (not mirrored with the cabinets).
+bathMat('bathSinkMat',d=>matRoundedRect(.86,1.42,3.365,3.745,.045,d));
 // Matching matte graphite accessories, both to the left of the bowl.
 // Square rounded footprint, bin with pedal and removable brush case with drip tray.
 current='bathBin';
