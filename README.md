@@ -235,3 +235,8 @@ O armário aéreo que continha o organizador de louças interno passa a ter um n
 ## Cozinha — utensílios e cooktop interativos V15
 
 Os dois gavetões contêm duas frigideiras e duas panelas com geometria vazada. A seleção do utensílio com o gavetão totalmente aberto o transfere para a primeira zona disponível do cooktop; cada zona aceita um utensílio de cada vez. As panelas têm tampas removíveis/recolocáveis por interação. Os dois controles frontais de indução permanecem acessíveis com as zonas ocupadas; a indicação luminosa mostra o acionamento fictício, bloqueado quando a zona está vazia. Para guardar o utensílio, desligar a zona, abrir o gavetão correspondente e selecionar o corpo do utensílio. Minimap atualizado. Diâmetros externos ilustrativos reduzidos para aproximadamente 20–23 cm, permitindo ocupar as duas zonas sem sobreposição dos corpos. A simulação não calcula temperatura, calor residual, cozimento ou compatibilidade real com indução; confirmar medidas e instruções do fabricante para uso real. Mantidos nichos V14, bancada e pia.
+
+
+## Sala — largura da prateleira superior da TV V16
+
+Prateleira superior centralizada na TV reduzida de 124 cm para 115 cm, com profundidade original de 32 cm e altura preservada. Antes, a extremidade próxima à passagem ultrapassava a divisória de sala/quarto em 3,5 cm; agora permanece 1 cm para dentro da parede no modelo. LED inferior reduzido proporcionalmente para 109 cm, preservando o recuo de 3 cm de cada extremidade. TV, Xbox, quadros, circulação e demais móveis inalterados. Medidas do simulador, não cotas executivas.
