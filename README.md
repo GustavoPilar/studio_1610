@@ -210,3 +210,8 @@ Box de 74 × 96 cm preservado, com duas folhas de vidro, uma fixa no trilho inte
 ## Banheiro — dois organizadores em L V10
 
 Dois organizadores iguais de canto (34 × 34 cm em planta), com bases drenantes, grades de retenção de aproximadamente 4 cm e frascos ilustrativos independentes. Bases a 1,20 m e 1,55 m, com distância vertical de 35 cm para acomodar os produtos do casal. Mantidos o LED sob a prateleira inferior, o chuveiro, a porta de duas folhas e o toalheiro. A segunda prateleira ocupa a mesma projeção horizontal, sem ampliar a área de colisão. Fixações conceituais; confirmar a instalação no revestimento e a compatibilidade com a parede antes da execução.
+
+
+## Banheiro — conjunto têxtil azul V11
+
+Três peças em azul #2c82b5 com detalhes brancos #ffffff: tapete de contorno em U do vaso (54 × 58 cm), tapete retangular arredondado diante da pia e do espelho (56 × 38 cm) e capa têxtil ajustada à tampa do vaso. A capa pertence ao mesmo grupo animado da tampa, acompanhando a abertura e fechamento e preservando a seleção interativa; os tapetes finos não alteram as colisões ou o layout do box. Medidas ilustrativas; na execução, escolher tapetes antiderrapantes e laváveis.
